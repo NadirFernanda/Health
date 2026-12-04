@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAuthSession } from "@/lib/api-auth";
-import { checkModuleAccess } from "@/lib/admin-permissions";
+import { requireAdminAccess } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { createAuditLog } from "@/lib/audit-logger";
 
@@ -8,11 +7,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await getAuthSession();
-  if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
-
-  const canAccess = await checkModuleAccess(session.id, (session as { adminRole?: string | null }).adminRole ?? null, "financeiro", "write");
-  if (!canAccess) return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
+  const auth = await requireAdminAccess("financeiro", "write");
+  if (auth instanceof Response) return auth;
+  const { session } = auth;
 
   const { id } = await params;
   const body = await request.json() as { acao: "APROVAR" | "REJEITAR"; motivo?: string };

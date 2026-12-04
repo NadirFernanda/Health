@@ -1,272 +1,109 @@
 "use client";
+
 import { useState } from "react";
-import { TipoSala, ZonaLuanda, Equipamentos } from "@/lib/mock-data";
-import { TopBar } from "@/components/nav";
 import { useRouter } from "next/navigation";
-import { Building2, DoorOpen, MapPin, Banknote, Wrench, Check, ChevronLeft, ChevronRight, Square, CheckSquare, Info } from "lucide-react";
+import { TopBar } from "@/components/nav";
 
-const zonaOpcoes: ZonaLuanda[] = ["Centralidade Horizonte", "Talatona", "Miramar", "Alvalade", "Kilamba"];
-const tipoOpcoes: { key: TipoSala; label: string; desc: string }[] = [
-  { key: "CONSULTORIO", label: "Consultório", desc: "Consultas gerais e especializadas" },
-  { key: "OBSERVACAO", label: "Observação", desc: "Observação e monitorização de doentes" },
-  { key: "PROCEDIMENTOS", label: "Procedimentos", desc: "Procedimentos cirúrgicos menores" },
-];
+const tipos = [
+  ["CONSULTORIO", "Consultório"],
+  ["OBSERVACAO", "Observação"],
+  ["PROCEDIMENTOS", "Procedimentos"],
+  ["SALA_CURATIVO", "Sala de curativo"],
+  ["OUTRO", "Outro"],
+] as const;
 
-const equipamentosOpcoes: { key: keyof Equipamentos; label: string }[] = [
-  { key: "maca", label: "Maca" },
-  { key: "estetoscopio", label: "Estetoscópio" },
-  { key: "tensiometro", label: "Tensiômetro" },
-  { key: "termometro", label: "Termómetro" },
-  { key: "computador", label: "Computador / Tablet" },
-  { key: "materiaisBasicos", label: "Materiais básicos de penso" },
-  { key: "nebulizador", label: "Nebulizador" },
-  { key: "oximetro", label: "Oxímetro" },
-  { key: "glucometro", label: "Glucómetro" },
-  { key: "desfibrilador", label: "Desfibrilador (AED)" },
-];
+const equipamentos = [
+  ["maca", "Maca"], ["estetoscopio", "Estetoscópio"],
+  ["tensiometro", "Tensiómetro"], ["termometro", "Termómetro"],
+  ["computador", "Computador"], ["materiaisBasicos", "Materiais básicos"],
+  ["nebulizador", "Nebulizador"], ["oximetro", "Oxímetro"],
+  ["glucometro", "Glucómetro"], ["desfibrilador", "Desfibrilador"],
+] as const;
 
-const equipamentosIniciais: Equipamentos = {
-  maca: false, estetoscopio: false, tensiometro: false, termometro: false,
-  computador: false, materiaisBasicos: false, nebulizador: false,
-  oximetro: false, glucometro: false, desfibrilador: false,
-};
-
-export default function NovaSala() {
+export default function NovaSalaClinica() {
   const router = useRouter();
-  const [passo, setPasso] = useState(1);
-  const [done, setDone] = useState(false);
-
-  // Passo 1
   const [nome, setNome] = useState("");
-  const [tipo, setTipo] = useState<TipoSala | "">("");
+  const [tipo, setTipo] = useState<(typeof tipos)[number][0]>("CONSULTORIO");
   const [preco, setPreco] = useState("");
-  const [zona, setZona] = useState<ZonaLuanda | "">("");
-
-  // Passo 2
-  const [equip, setEquip] = useState<Equipamentos>(equipamentosIniciais);
-
-  // Passo 3
+  const [zona, setZona] = useState("");
   const [descricao, setDescricao] = useState("");
+  const [equip, setEquip] = useState<Record<string, boolean>>({});
+  const [loading, setLoading] = useState(false);
+  const [erro, setErro] = useState("");
 
-  const toggleEquip = (key: keyof Equipamentos) => {
-    setEquip((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
-
-  const passo1Valido = nome.trim() && tipo && preco && zona;
-  const equipCount = Object.values(equip).filter(Boolean).length;
-
-  if (done) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#f7f8fa] px-6 text-center">
-        <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-4">
-          <Building2 size={40} strokeWidth={1.5} className="text-green-500" />
-        </div>
-        <h2 className="text-xl font-bold text-gray-900">Sala Publicada!</h2>
-        <p className="text-gray-500 mt-2 text-sm leading-6">
-          O seu consultório está visível para profissionais de saúde em Luanda.<br />
-          Receberá notificação quando houver uma reserva.
-        </p>
-        <div className="mt-6 bg-white rounded-2xl border border-gray-100 p-4 text-left w-full max-w-xs space-y-2 text-sm text-gray-700">
-          <p className="inline-flex items-center gap-1"><DoorOpen size={14} strokeWidth={1.75} /> <strong>{nome}</strong></p>
-          <p className="inline-flex items-center gap-1"><MapPin size={14} strokeWidth={1.75} /> {zona}</p>
-          <p className="inline-flex items-center gap-1"><Banknote size={14} strokeWidth={1.75} /> {Number(preco).toLocaleString("pt-AO")} AOA/hora</p>
-          <p className="inline-flex items-center gap-1"><Wrench size={14} strokeWidth={1.75} /> {equipCount} equipamento(s)</p>
-        </div>
-        <button
-          onClick={() => router.push("/clinica/salas")}
-          className="mt-6 bg-brand-500 text-white font-bold px-8 py-3 rounded-2xl w-full max-w-xs"
-        >
-          Ver minhas salas
-        </button>
-        <button onClick={() => router.push("/clinica")} className="mt-2 text-gray-400 text-sm py-2">
-          Voltar ao início
-        </button>
-      </div>
-    );
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (loading) return;
+    setLoading(true);
+    setErro("");
+    try {
+      const response = await fetch("/api/clinica/salas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome: nome.trim(),
+          tipo,
+          precoPorHora: Number(preco),
+          zona: zona.trim(),
+          descricao: descricao.trim(),
+          ...equip,
+        }),
+      });
+      const result = await response.json() as { id?: string; error?: string };
+      if (!response.ok || !result.id) {
+        setErro(result.error ?? "Não foi possível publicar a sala.");
+        return;
+      }
+      router.push(`/clinica/salas/${result.id}`);
+    } catch {
+      setErro("Erro de ligação. Tente novamente.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <div>
-      <TopBar titulo="Nova Sala" back="/clinica/salas" />
-
-      {/* Progress bar */}
-      <div className="px-4 pt-4">
-        <div className="flex gap-2">
-          {[1, 2, 3].map((n) => (
-            <div
-              key={n}
-              className={`h-1 flex-1 rounded-full transition-colors ${n <= passo ? "bg-brand-500" : "bg-gray-200"}`}
-            />
-          ))}
+      <TopBar titulo="Nova sala" back="/clinica/salas" />
+      <form onSubmit={submit} className="mx-auto max-w-xl space-y-5 px-4 py-5">
+        <div className="space-y-2">
+          <label htmlFor="sala-nome" className="block text-sm font-semibold text-gray-700">Nome da sala</label>
+          <input id="sala-nome" required minLength={2} maxLength={120} value={nome} onChange={(e) => setNome(e.target.value)} className="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm" />
         </div>
-        <p className="text-xs text-gray-400 mt-1.5">Passo {passo} de 3</p>
-      </div>
-
-      {/* Passo 1: Informações básicas */}
-      {passo === 1 && (
-        <div className="px-4 pt-6 space-y-5">
-          <h2 className="text-lg font-bold text-gray-900">Informações da Sala</h2>
-
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-1.5">Nome da sala *</label>
-            <input
-              value={nome}
-              onChange={(e) => setNome(e.target.value)}
-              placeholder="ex: Consultório A"
-              className="w-full border border-gray-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-brand-500"
-            />
-          </div>
-
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Tipo de sala *</label>
-            <div className="space-y-2">
-              {tipoOpcoes.map((t) => (
-                <button
-                  key={t.key}
-                  onClick={() => setTipo(t.key)}
-                  className={`w-full flex items-start gap-3 p-3 rounded-xl border-2 text-left transition-colors ${
-                    tipo === t.key ? "border-brand-500 bg-brand-50" : "border-gray-100 bg-white"
-                  }`}
-                >
-                  <div>
-                    <p className="font-semibold text-sm text-gray-900">{t.label}</p>
-                    <p className="text-xs text-gray-500 mt-0.5">{t.desc}</p>
-                  </div>
-                  {tipo === t.key && <Check size={16} strokeWidth={2.5} className="ml-auto text-brand-500" />}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-1.5">Preço por hora (AOA) *</label>
-            <input
-              type="number"
-              value={preco}
-              onChange={(e) => setPreco(e.target.value)}
-              placeholder="ex: 5000"
-              min={1000}
-              className="w-full border border-gray-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-brand-500"
-            />
-            {preco && <p className="text-xs text-gray-400 mt-1">Comissão MedFreela (10%): {Math.round(Number(preco) * 0.10).toLocaleString()} AOA já incluída</p>}
-          </div>
-
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-2">Zona *</label>
-            <div className="flex flex-wrap gap-2">
-              {zonaOpcoes.map((z) => (
-                <button
-                  key={z}
-                  onClick={() => setZona(z)}
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold border-2 transition-colors ${
-                    zona === z ? "border-brand-500 bg-brand-50 text-brand-600" : "border-gray-200 bg-white text-gray-600"
-                  }`}
-                >
-                  {z}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <button
-            disabled={!passo1Valido}
-            onClick={() => setPasso(2)}
-            className="w-full bg-brand-500 disabled:bg-gray-300 text-white font-bold py-4 rounded-2xl transition-colors inline-flex items-center justify-center gap-1"
-          >
-            Continuar <ChevronRight size={16} strokeWidth={2} />
-          </button>
+        <div className="space-y-2">
+          <label htmlFor="sala-tipo" className="block text-sm font-semibold text-gray-700">Tipo</label>
+          <select id="sala-tipo" value={tipo} onChange={(e) => setTipo(e.target.value as (typeof tipos)[number][0])} className="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm">
+            {tipos.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
         </div>
-      )}
-
-      {/* Passo 2: Equipamentos */}
-      {passo === 2 && (
-        <div className="px-4 pt-6 space-y-5 pb-8">
-          <h2 className="text-lg font-bold text-gray-900">Equipamentos Disponíveis</h2>
-          <p className="text-sm text-gray-500">Selecione os equipamentos que a sala oferece. Isto ajuda os profissionais a encontrar a sala certa.</p>
-
-          <div className="space-y-2">
-            {equipamentosOpcoes.map((e) => (
-              <button
-                key={e.key}
-                onClick={() => toggleEquip(e.key)}
-                className={`w-full flex items-center gap-3 p-3.5 rounded-xl border-2 text-left transition-colors ${
-                  equip[e.key] ? "border-success-500 bg-success-50" : "border-gray-100 bg-white"
-                }`}
-              >
-                <span className="text-lg">{equip[e.key] ? <CheckSquare size={18} strokeWidth={2} /> : <Square size={18} strokeWidth={2} />}</span>
-                <span className={`text-sm font-semibold ${equip[e.key] ? "text-success-700" : "text-gray-700"}`}>{e.label}</span>
-              </button>
+        <div className="space-y-2">
+          <label htmlFor="sala-zona" className="block text-sm font-semibold text-gray-700">Localização / zona</label>
+          <input id="sala-zona" required minLength={2} maxLength={100} value={zona} onChange={(e) => setZona(e.target.value)} className="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm" />
+        </div>
+        <div className="space-y-2">
+          <label htmlFor="sala-preco" className="block text-sm font-semibold text-gray-700">Preço por hora (AOA)</label>
+          <input id="sala-preco" type="number" required min={500} max={5000000} step={1} value={preco} onChange={(e) => setPreco(e.target.value)} className="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm" />
+        </div>
+        <fieldset className="rounded-2xl border border-gray-100 bg-white p-4">
+          <legend className="px-2 text-sm font-semibold text-gray-700">Equipamentos disponíveis</legend>
+          <div className="grid grid-cols-2 gap-3">
+            {equipamentos.map(([key, label]) => (
+              <label key={key} className="flex items-center gap-2 text-sm text-gray-700">
+                <input type="checkbox" checked={Boolean(equip[key])} onChange={(e) => setEquip((current) => ({ ...current, [key]: e.target.checked }))} />
+                {label}
+              </label>
             ))}
           </div>
-
-          <p className="text-xs text-gray-400">{equipCount} equipamento(s) selecionado(s)</p>
-          <div className="flex gap-3">
-            <button onClick={() => setPasso(1)} className="flex-1 border-2 border-gray-200 text-gray-600 font-bold py-3.5 rounded-2xl inline-flex items-center justify-center gap-1">
-              <ChevronLeft size={16} strokeWidth={2} /> Voltar
-            </button>
-            <button onClick={() => setPasso(3)} className="flex-1 bg-brand-500 text-white font-bold py-3.5 rounded-2xl inline-flex items-center justify-center gap-1">
-              Continuar <ChevronRight size={16} strokeWidth={2} />
-            </button>
-          </div>
+        </fieldset>
+        <div className="space-y-2">
+          <label htmlFor="sala-descricao" className="block text-sm font-semibold text-gray-700">Descrição (opcional)</label>
+          <textarea id="sala-descricao" maxLength={2000} rows={4} value={descricao} onChange={(e) => setDescricao(e.target.value)} className="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm" />
         </div>
-      )}
-
-      {/* Passo 3: Descrição + confirmar */}
-      {passo === 3 && (
-        <div className="px-4 pt-6 space-y-5 pb-8">
-          <h2 className="text-lg font-bold text-gray-900">Descrição & Confirmação</h2>
-
-          <div>
-            <label className="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-1.5">Descrição da sala (opcional)</label>
-            <textarea
-              value={descricao}
-              onChange={(e) => setDescricao(e.target.value)}
-              rows={4}
-              placeholder="Descreva o espaço, acesso, parking, regras de utilização..."
-              className="w-full border border-gray-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-brand-500 resize-none"
-            />
-          </div>
-
-          {/* Resumo */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-4 space-y-2.5">
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">Resumo</p>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-500">Nome</span>
-              <span className="font-semibold text-gray-900">{nome}</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-500">Tipo</span>
-              <span className="font-semibold text-gray-900">{tipoOpcoes.find((t) => t.key === tipo)?.label}</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-500">Zona</span>
-              <span className="font-semibold text-gray-900">{zona}</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-500">Preço / hora</span>
-              <span className="font-bold text-brand-600">{Number(preco).toLocaleString()} AOA</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-500">Equipamentos</span>
-              <span className="font-semibold text-gray-900">{equipCount} itens</span>
-            </div>
-          </div>
-
-          <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 text-xs text-[#0B3C74]">
-            <p className="font-bold mb-1 inline-flex items-center gap-1"><Info size={13} strokeWidth={2} /> Como funciona</p>
-            <p>A sua sala ficará visível na pesquisa de profissionais. Receberá {Math.round(Number(preco) * 0.90).toLocaleString()} AOA por hora (após comissão MedFreela de 10%).</p>
-          </div>
-
-          <div className="flex gap-3">
-            <button onClick={() => setPasso(2)} className="flex-1 border-2 border-gray-200 text-gray-600 font-bold py-3.5 rounded-2xl inline-flex items-center justify-center gap-1">
-              <ChevronLeft size={16} strokeWidth={2} /> Voltar
-            </button>
-            <button onClick={() => setDone(true)} className="flex-1 bg-success-500 text-white font-bold py-3.5 rounded-2xl inline-flex items-center justify-center gap-1">
-              <Check size={16} strokeWidth={2.5} /> PUBLICAR
-            </button>
-          </div>
-        </div>
-      )}
+        {erro && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{erro}</p>}
+        <button type="submit" disabled={loading} className="w-full rounded-2xl bg-[#0B3C74] py-4 text-sm font-bold text-white disabled:opacity-50">
+          {loading ? "A publicar..." : "Publicar sala"}
+        </button>
+      </form>
     </div>
   );
 }

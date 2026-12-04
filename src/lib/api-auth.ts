@@ -86,9 +86,12 @@ export async function requireAdminAccess(
 
   const user = await prisma.user.findUnique({
     where: { id: session.id },
-    select: { adminRole: true },
+    select: { adminRole: true, role: true },
   });
-  const adminRole = user?.adminRole ?? null; // null = master
+  if (!user || user.role !== "ADMIN") {
+    return Response.json({ error: "Sem permissão" }, { status: 403 });
+  }
+  const adminRole = user.adminRole; // null = master
 
   const allowed = await checkModuleAccess(session.id, adminRole, module, minAccess);
   if (!allowed) {
@@ -108,9 +111,9 @@ export async function requireMaster(): Promise<{ session: SessionPayload } | Res
 
   const user = await prisma.user.findUnique({
     where: { id: session.id },
-    select: { adminRole: true },
+    select: { adminRole: true, role: true },
   });
-  if (user?.adminRole !== null && user?.adminRole !== undefined) {
+  if (!user || user.role !== "ADMIN" || user.adminRole !== null) {
     return Response.json({ error: "Acesso restrito ao master admin" }, { status: 403 });
   }
   return { session };

@@ -87,6 +87,9 @@ export async function POST(request: NextRequest) {
     maca, estetoscopio, tensiometro, termometro, computador,
     materiaisBasicos, nebulizador, oximetro, glucometro, desfibrilador,
   } = parsed.data;
+  if (metodo !== "TRANSFERENCIA_BANCARIA") {
+    return Response.json({ error: "Pagamento automático indisponível. Escolha transferência bancária." }, { status: 400 });
+  }
 
   const inicio = new Date(dataInicio);
   const fim = new Date(dataFim);

@@ -2,7 +2,7 @@
  * Unit tests — authentication crypto layer.
  * No database, no Next.js runtime required.
  */
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   createSessionToken,
   verifySessionToken,
@@ -83,6 +83,27 @@ describe("Token verification", () => {
     const token = await createSessionToken(VALID_ID, VALID_EMAIL, "MEDICO");
     const [payload] = token.split(".");
     expect(await verifySessionToken(`${payload}.badhex`)).toBe(false);
+  });
+
+  it("rejects a signed token older than the session lifetime", async () => {
+    const token = await createSessionToken(VALID_ID, VALID_EMAIL, "MEDICO");
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + (COOKIE_MAX_AGE + 1) * 1000);
+    try {
+      expect(await verifySessionToken(token)).toBe(false);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  it("rejects a signed token issued in the future", async () => {
+    const token = await createSessionToken(VALID_ID, VALID_EMAIL, "MEDICO");
+    const now = Date.now();
+    vi.spyOn(Date, "now").mockReturnValue(now - 1000);
+    try {
+      expect(await verifySessionToken(token)).toBe(false);
+    } finally {
+      vi.restoreAllMocks();
+    }
   });
 });
 

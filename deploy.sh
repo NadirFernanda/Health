@@ -18,11 +18,11 @@ cd "$APP_DIR"
 echo "==> A puxar as últimas alterações do repositório..."
 git pull origin main
 
+echo "==> A migrar documentos de verificação para armazenamento privado..."
+node scripts/migrate-private-uploads.mjs
+
 echo "==> A instalar dependências..."
 npm ci --production=false
-
-echo "==> A gerar cliente Prisma..."
-npx prisma generate
 
 echo "==> A aplicar alterações ao schema da base de dados..."
 npx prisma db push

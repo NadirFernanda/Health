@@ -19,6 +19,9 @@
 
 # production
 /build
+/private/uploads/
+/medfreela_dump.sql
+/*.sql.gz
 
 # misc
 .DS_Store

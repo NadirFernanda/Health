@@ -15,70 +15,6 @@ interface Notificacao {
   criadoEm: string;
 }
 
-const notificacoesMock: Notificacao[] = [
-  {
-    id: "n-001",
-    tipo: "CANDIDATURA",
-    titulo: "Candidatura Aceite!",
-    corpo: "A Clínica Horizonte aceitou a sua candidatura para o turno de Medicina Geral dia 26/04.",
-    href: "/medico/plantoes/plt-001",
-    lida: false,
-    criadoEm: "2026-04-24T09:30:00",
-  },
-  {
-    id: "n-002",
-    tipo: "PLANTAO",
-    titulo: "Lembrete: Turno Amanhã",
-    corpo: "Tem um turno marcado para amanhã, 25/04 às 08:00 na Clínica Central. Não se esqueça!",
-    href: "/medico/plantoes/plt-002",
-    lida: false,
-    criadoEm: "2026-04-24T07:00:00",
-  },
-  {
-    id: "n-003",
-    tipo: "PAGAMENTO",
-    titulo: "Pagamento Recebido",
-    corpo: "Foi creditado 15.000 AOA na sua carteira referente ao turno de 20/04 na Clínica Saúde+.",
-    href: "/medico/ganhos",
-    lida: false,
-    criadoEm: "2026-04-22T14:00:00",
-  },
-  {
-    id: "n-004",
-    tipo: "CONTRATO",
-    titulo: "Reserva de Sala Confirmada",
-    corpo: "A sua reserva do Consultório A (Clínica Horizonte) para 26/04 às 09:00 foi confirmada. Código: MF-2026-0042",
-    href: "/medico/minhas-reservas",
-    lida: true,
-    criadoEm: "2026-04-23T10:15:00",
-  },
-  {
-    id: "n-005",
-    tipo: "MENSAGEM",
-    titulo: "Nova Avaliação (5 estrelas)",
-    corpo: "A Clínica Horizonte avaliou o seu desempenho com 5 estrelas: «Excelente profissional, pontual e muito atencioso.»",
-    href: "/medico/perfil",
-    lida: true,
-    criadoEm: "2026-04-21T16:30:00",
-  },
-  {
-    id: "n-006",
-    tipo: "CANDIDATURA",
-    titulo: "Candidatura não seleccionada",
-    corpo: "A Clínica Santa Maria não seleccionou a sua candidatura para o turno de Pediatria de 18/04. Continue a candidatar-se!",
-    lida: true,
-    criadoEm: "2026-04-18T11:00:00",
-  },
-  {
-    id: "n-007",
-    tipo: "VERIFICACAO_CONCLUIDA",
-    titulo: "Perfil Verificado",
-    corpo: "A sua Verificação Express foi concluída com sucesso. Já pode candidatar-se a todos os plantões disponíveis.",
-    href: "/medico/perfil",
-    lida: true,
-    criadoEm: "2026-04-10T09:00:00",
-  },
-];
 
 const iconeMap: Record<string, LucideIcon> = {
   // Real DB values
@@ -135,6 +71,7 @@ export default function Notificacoes() {
   const router = useRouter();
   const [lista, setLista] = useState<Notificacao[]>([]);
   const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState(false);
   const [pushPermission, setPushPermission] = useState<NotificationPermission | null>(null);
   const naoLidas = lista.filter((n) => !n.lida).length;
 
@@ -146,9 +83,9 @@ export default function Notificacoes() {
     fetch("/api/notificacoes")
       .then((res) => res.ok ? res.json() : Promise.reject())
       .then((data: Notificacao[]) => {
-        setLista(Array.isArray(data) ? data : notificacoesMock);
+        setLista(Array.isArray(data) ? data : []);
       })
-      .catch(() => setLista(notificacoesMock))
+      .catch(() => setErro(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -201,6 +138,8 @@ export default function Notificacoes() {
           ) : undefined
         }
       />
+
+      {erro && <p role="alert" className="mx-4 mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">Não foi possível carregar as notificações. Actualize a página para tentar novamente.</p>}
 
       {pushPermission === "default" && (
         <div className="mx-4 mt-3 flex items-start gap-3 bg-blue-50 border border-blue-100 rounded-2xl px-4 py-3">

@@ -240,6 +240,14 @@ export default async function DetalhePlantaoClinica({
                   </div>
                 );
               })()}
+              {plantao.estado === "CONCLUIDO" && ["ACEITE", "CONCLUIDO"].includes(c.estado) && (
+                <Link
+                  href={`/clinica/plantoes/${id}/avaliar?profissional=${c.profissional.id}`}
+                  className="mt-2 block rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-center text-xs font-semibold text-[#0B3C74]"
+                >
+                  Avaliar profissional
+                </Link>
+              )}
             </div>
           );
         })}

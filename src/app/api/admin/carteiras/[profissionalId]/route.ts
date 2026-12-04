@@ -1,17 +1,13 @@
 import { NextResponse } from "next/server";
-import { getAuthSession } from "@/lib/api-auth";
-import { checkModuleAccess } from "@/lib/admin-permissions";
+import { requireAdminAccess } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ profissionalId: string }> }
 ) {
-  const session = await getAuthSession();
-  if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
-
-  const canAccess = await checkModuleAccess(session.id, (session as { adminRole?: string | null }).adminRole ?? null, "financeiro", "read");
-  if (!canAccess) return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
+  const auth = await requireAdminAccess("financeiro", "read");
+  if (auth instanceof Response) return auth;
 
   const { profissionalId } = await params;
 

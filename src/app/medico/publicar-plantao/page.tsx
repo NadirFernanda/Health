@@ -29,7 +29,7 @@ export default function PublicarPlantaoMedico() {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState("");
-  const [metodo, setMetodo] = useState<MetodoPagamento>("MULTICAIXA_EXPRESS");
+  const [metodo, setMetodo] = useState<MetodoPagamento>("TRANSFERENCIA_BANCARIA");
   const [pagamentoInfo, setPagamentoInfo] = useState<{
     pagamentoId: string;
     valorKwanzas: number;

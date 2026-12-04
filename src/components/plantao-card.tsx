@@ -1,4 +1,4 @@
-﻿import { Plantao, formatAOA, formatData, formatHora, calcularDuracao } from "@/lib/mock-data";
+import { Plantao, formatAOA, formatData, formatHora, calcularDuracao } from "@/lib/plantao-format";
 import Link from "next/link";
 import { MapPin, Calendar, Clock, BadgeCheck, UserRound } from "lucide-react";
 

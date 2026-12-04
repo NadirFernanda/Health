@@ -572,6 +572,11 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
               >
                 Ver carteira
               </Link>
+              {plantao.clinicaId && (
+                <Link href={`/medico/plantoes/${plantao.id}/avaliar`} className="block w-full rounded-2xl border border-gray-200 bg-white py-3 text-center text-sm font-semibold text-[#0B3C74]">
+                  Avaliar clínica
+                </Link>
+              )}
             </>
           )}
 
@@ -622,6 +627,11 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
               >
                 Ver carteira
               </Link>
+              {plantao.estado === "CONCLUIDO" && plantao.clinicaId && (
+                <Link href={`/medico/plantoes/${plantao.id}/avaliar`} className="block w-full rounded-2xl border border-gray-200 bg-white py-3 text-center text-sm font-semibold text-[#0B3C74]">
+                  Avaliar clínica
+                </Link>
+              )}
             </>
           )}
 

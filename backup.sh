@@ -4,12 +4,14 @@
 #   crontab -e
 #   0 3 * * * /var/www/medfreela/backup.sh >> /var/log/medfreela-backup.log 2>&1
 
-set -e
+set -eo pipefail
+umask 077
 
 BACKUP_DIR="/var/backups/medfreela"
 RETENTION_DAYS=30
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
 BACKUP_FILE="$BACKUP_DIR/medfreela_$TIMESTAMP.sql.gz"
+UPLOAD_BACKUP="$BACKUP_DIR/uploads_$TIMESTAMP.tar.gz"
 
 # Ler variáveis de ambiente do ficheiro .env da aplicação
 ENV_FILE="/var/www/medfreela/.env"
@@ -47,8 +49,22 @@ PGPASSWORD="$DB_PASS" pg_dump \
 TAMANHO=$(du -h "$BACKUP_FILE" | cut -f1)
 echo "[$(date)] Backup concluído: $BACKUP_FILE ($TAMANHO)"
 
+# A base de dados contém referências para documentos e fotografias;
+# ambos precisam de ser guardados para uma restauração completa.
+UPLOAD_PATHS=()
+for item in private/uploads public/uploads/fotos; do
+  if [ -d "/var/www/medfreela/$item" ]; then
+    UPLOAD_PATHS+=("$item")
+  fi
+done
+if [ "${#UPLOAD_PATHS[@]}" -gt 0 ]; then
+  tar -czf "$UPLOAD_BACKUP" -C /var/www/medfreela "${UPLOAD_PATHS[@]}"
+  echo "[$(date)] Ficheiros guardados: $UPLOAD_BACKUP"
+fi
+
 # Remover backups mais antigos que RETENTION_DAYS dias
 REMOVIDOS=$(find "$BACKUP_DIR" -name "medfreela_*.sql.gz" -mtime +$RETENTION_DAYS -print -delete | wc -l)
+find "$BACKUP_DIR" -name "uploads_*.tar.gz" -mtime +$RETENTION_DAYS -delete
 if [ "$REMOVIDOS" -gt 0 ]; then
   echo "[$(date)] $REMOVIDOS backup(s) antigo(s) removido(s) (mais de $RETENTION_DAYS dias)"
 fi

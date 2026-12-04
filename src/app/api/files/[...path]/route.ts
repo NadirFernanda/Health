@@ -1,8 +1,9 @@
 import { NextRequest } from "next/server";
 import fs from "fs/promises";
 import path from "path";
+import { privateDocumentPath } from "@/lib/private-files";
 import { prisma } from "@/lib/db";
-import { getAuthSession } from "@/lib/api-auth";
+import { getAuthSession, requireAdminAccess } from "@/lib/api-auth";
 
 const MIME: Record<string, string> = {
   ".pdf":  "application/pdf",
@@ -39,11 +40,14 @@ export async function GET(
     if (session.role === "CLINICA") {
       const clinica = await prisma.clinica.findUnique({ where: { userId: session.id }, select: { id: true } });
       if (clinica?.id !== ownerId) return new Response("Proibido", { status: 403 });
-    } else if (session.role !== "ADMIN") {
+    } else if (session.role === "ADMIN") {
+      const admin = await requireAdminAccess("profissionais", "read");
+      if (admin instanceof Response) return admin;
+    } else {
       return new Response("Proibido", { status: 403 });
     }
 
-    const filePath = path.join(process.cwd(), "public", "uploads", "clinicas", ownerId, filename);
+    const filePath = privateDocumentPath("clinicas", ownerId, filename);
     try {
       const buffer = await fs.readFile(filePath);
       const ext = path.extname(filename).toLowerCase();
@@ -65,11 +69,12 @@ export async function GET(
 
   // Look up in DB to determine visibility
   const doc = await prisma.documento.findFirst({
-    where: { profissionalId: profId, ficheiro: { endsWith: filename } },
+    where: { profissionalId: profId, ficheiro: `/uploads/medicos/${profId}/${filename}` },
     select: { tipo: true },
   });
 
   const isPublic = doc?.tipo === "CURRICULO";
+  if (!doc) return new Response("Ficheiro não encontrado", { status: 404 });
 
   if (!isPublic) {
     const session = await getAuthSession();
@@ -81,12 +86,15 @@ export async function GET(
         select: { id: true },
       });
       if (prof?.id !== profId) return new Response("Proibido", { status: 403 });
-    } else if (session.role !== "ADMIN") {
+    } else if (session.role === "ADMIN") {
+      const admin = await requireAdminAccess("profissionais", "read");
+      if (admin instanceof Response) return admin;
+    } else {
       return new Response("Proibido", { status: 403 });
     }
   }
 
-  const filePath = path.join(process.cwd(), "public", "uploads", "medicos", profId, filename);
+  const filePath = privateDocumentPath("medicos", profId, filename);
 
   try {
     const buffer = await fs.readFile(filePath);

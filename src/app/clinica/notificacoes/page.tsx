@@ -15,61 +15,6 @@ interface Notificacao {
   criadoEm: string;
 }
 
-const notificacoesMock: Notificacao[] = [
-  {
-    id: "nc-001",
-    tipo: "CANDIDATURA_RECEBIDA",
-    titulo: "Nova Candidatura Recebida",
-    corpo: "Dr. João Silva candidatou-se ao turno de Medicina Geral de 26/04. Analise o perfil e decida.",
-    href: "/clinica/plantoes/plt-001",
-    lida: false,
-    criadoEm: "2026-04-24T08:45:00",
-  },
-  {
-    id: "nc-002",
-    tipo: "RESERVA_SALA",
-    titulo: "Nova Reserva de Sala",
-    corpo: "O Consultório A foi reservado para 26/04 às 09:00 (4h). Código: MF-2026-0042. Receberá 17.000 AOA.",
-    href: "/clinica/salas/sala-001",
-    lida: false,
-    criadoEm: "2026-04-23T10:15:00",
-  },
-  {
-    id: "nc-003",
-    tipo: "TURNO_HOJE",
-    titulo: "Turno a decorrer hoje",
-    corpo: "Turno de Pediatria começa hoje às 14:00 com Enf.ª Maria Costa. Certifique-se que a sala está preparada.",
-    href: "/clinica/plantoes",
-    lida: true,
-    criadoEm: "2026-04-24T07:00:00",
-  },
-  {
-    id: "nc-004",
-    tipo: "PAGAMENTO_PENDENTE",
-    titulo: "Pagamento Pendente",
-    corpo: "O turno de 20/04 com Dr.ª Ana Ferreira ainda não foi pago. Regularize para manter o acesso à plataforma.",
-    href: "/clinica/faturacao",
-    lida: true,
-    criadoEm: "2026-04-21T09:00:00",
-  },
-  {
-    id: "nc-005",
-    tipo: "AVALIACAO_RECEBIDA",
-    titulo: "Avaliação da Clínica (4 estrelas)",
-    corpo: "Dr. João Silva avaliou a experiência na vossa clínica com 4 estrelas: «Bom ambiente, organização a melhorar.»",
-    href: "/clinica",
-    lida: true,
-    criadoEm: "2026-04-20T17:00:00",
-  },
-  {
-    id: "nc-006",
-    tipo: "PROFISSIONAL_VERIFICADO",
-    titulo: "Candidato Verificado",
-    corpo: "Dr.ª Luísa Mbinda acaba de receber o badge VERIFICADO SINOME. O seu perfil está disponível para contratação.",
-    lida: true,
-    criadoEm: "2026-04-18T14:30:00",
-  },
-];
 
 const iconeMap: Record<string, LucideIcon> = {
   // Real DB values
@@ -126,6 +71,7 @@ export default function NotificacoesClinica() {
   const router = useRouter();
   const [lista, setLista] = useState<Notificacao[]>([]);
   const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState(false);
   const [pushPermission, setPushPermission] = useState<NotificationPermission | null>(null);
   const naoLidas = lista.filter((n) => !n.lida).length;
 
@@ -136,8 +82,8 @@ export default function NotificacoesClinica() {
   useEffect(() => {
     fetch("/api/notificacoes")
       .then((res) => res.ok ? res.json() : Promise.reject())
-      .then((data: Notificacao[]) => setLista(Array.isArray(data) ? data : notificacoesMock))
-      .catch(() => setLista(notificacoesMock))
+      .then((data: Notificacao[]) => setLista(Array.isArray(data) ? data : []))
+      .catch(() => setErro(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -186,6 +132,8 @@ export default function NotificacoesClinica() {
           ) : undefined
         }
       />
+
+      {erro && <p role="alert" className="mx-4 mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">Não foi possível carregar as notificações. Actualize a página para tentar novamente.</p>}
 
       {pushPermission === "default" && (
         <div className="mx-4 mt-3 flex items-start gap-3 bg-blue-50 border border-blue-100 rounded-2xl px-4 py-3">

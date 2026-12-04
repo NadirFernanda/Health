@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import fs from "fs/promises";
 import path from "path";
+import { privateDocumentPath } from "@/lib/private-files";
 import { requireSession, getClinicaFromSession } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { validateFileMagicBytes, sanitizeFilename, ALLOWED_DOC_MIMES, ALLOWED_DOC_EXTS } from "@/lib/file-validation";
@@ -80,7 +81,7 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "Extensão de ficheiro não permitida." }, { status: 400 });
   }
 
-  const uploadsDir = path.join(process.cwd(), "public", "uploads", "clinicas", clinica.id);
+  const uploadsDir = privateDocumentPath("clinicas", clinica.id);
   await fs.mkdir(uploadsDir, { recursive: true });
   const filename = `${Date.now()}-${safeBasename}`;
   const filePath = path.join(uploadsDir, filename);

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireAdminAccess } from "@/lib/api-auth";
+import { requireMaster } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { createSessionToken, COOKIE_NAME, COOKIE_MAX_AGE } from "@/lib/auth";
 import { cookies } from "next/headers";
@@ -19,7 +19,7 @@ const DASHBOARDS: Record<string, string> = {
 };
 
 export async function POST(req: NextRequest) {
-  const auth = await requireAdminAccess("profissionais", "read");
+  const auth = await requireMaster();
   if (auth instanceof Response) return auth;
   const { session: adminSession } = auth;
 

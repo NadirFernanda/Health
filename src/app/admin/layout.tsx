@@ -12,10 +12,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   const user = await prisma.user.findUnique({
     where: { id: auth.id },
-    select: { adminRole: true },
+    select: { adminRole: true, role: true },
   });
 
-  if (!user) {
+  if (!user || user.role !== "ADMIN") {
     redirect("/admin/login");
   }
 

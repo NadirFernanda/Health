@@ -67,12 +67,17 @@ export async function verifySessionToken(token: string): Promise<boolean> {
     const sig = token.slice(dot + 1);
     if (!payload || !sig || sig.length !== 64) return false;
     const key = await getHmacKey();
-    return await crypto.subtle.verify(
+    const validSignature = await crypto.subtle.verify(
       "HMAC",
       key,
       fromHex(sig),
       encoder.encode(payload)
     );
+    if (!validSignature) return false;
+    const session = getPayloadFromToken(token);
+    if (!session) return false;
+    const age = Date.now() - session.iat;
+    return age >= 0 && age <= COOKIE_MAX_AGE * 1000;
   } catch {
     return false;
   }
@@ -81,7 +86,7 @@ export async function verifySessionToken(token: string): Promise<boolean> {
 /**
  * Extrai o payload completo do token sem verificar a assinatura (só usar após verifySessionToken).
  */
-export function getPayloadFromToken(token: string): { id: string; sub: string; role: UserRole } | null {
+export function getPayloadFromToken(token: string): { id: string; sub: string; role: UserRole; iat: number } | null {
   try {
     const dot = token.lastIndexOf(".");
     if (dot === -1) return null;
@@ -90,7 +95,13 @@ export function getPayloadFromToken(token: string): { id: string; sub: string; r
     const rem = padded.length % 4;
     const json = atob(rem === 0 ? padded : padded + "====".slice(rem));
     const parsed = JSON.parse(json);
-    if (!parsed.id || !parsed.sub || !parsed.role) return null;
+    if (
+      typeof parsed.id !== "string" ||
+      typeof parsed.sub !== "string" ||
+      !["ADMIN", "MEDICO", "CLINICA", "PROFISSIONAL", "PROPRIETARIO_SALA"].includes(parsed.role) ||
+      !Number.isSafeInteger(parsed.iat) ||
+      parsed.iat <= 0
+    ) return null;
     return parsed;
   } catch {
     return null;
@@ -98,9 +109,8 @@ export function getPayloadFromToken(token: string): { id: string; sub: string; r
 }
 
 /**
- * Extrai e valida o payload sem verificar HMAC — uso apenas no middleware (Edge).
- * O cookie httpOnly já garante que não pode ser adulterado pelo cliente.
+ * Extrai o payload sem verificar HMAC. Não usar para autenticação.
  */
-export function decodeToken(token: string): { id: string; sub: string; role: UserRole } | null {
+export function decodeToken(token: string): { id: string; sub: string; role: UserRole; iat: number } | null {
   return getPayloadFromToken(token);
 }

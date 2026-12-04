@@ -1,131 +1,139 @@
-﻿"use client";
-import { plantoesMock, plantoesDaClinica, formatAOA, formatData, formatHora } from "@/lib/mock-data";
-import { useState } from "react";
+import { prisma } from "@/lib/db";
+import { requireAdminAccess } from "@/lib/api-auth";
 
-const todosPlantoes = [...plantoesMock, ...plantoesDaClinica];
+const estados = [
+  "AGUARDANDO_PAGAMENTO",
+  "ABERTO",
+  "FECHADO",
+  "EM_ANDAMENTO",
+  "CONCLUIDO",
+  "CANCELADO",
+] as const;
 
-type EstadoFiltro = "TODOS" | "ABERTO" | "CONCLUIDO" | "CANCELADO" | "EM_ANDAMENTO";
+type Estado = (typeof estados)[number];
 
-const estadoLabel: Record<string, { cls: string; label: string }> = {
-  ABERTO:        { cls: "bg-green-100 text-green-700",  label: "Aberto"       },
-  FECHADO:       { cls: "bg-blue-100 text-blue-700",    label: "Fechado"      },
-  EM_ANDAMENTO:  { cls: "bg-yellow-100 text-yellow-700", label: "Em andamento" },
-  CONCLUIDO:     { cls: "bg-gray-100 text-gray-600",    label: "Concluído"    },
-  CANCELADO:     { cls: "bg-red-100 text-red-600",      label: "Cancelado"    },
+const labels: Record<Estado, string> = {
+  AGUARDANDO_PAGAMENTO: "Aguarda pagamento",
+  ABERTO: "Aberto",
+  FECHADO: "Fechado",
+  EM_ANDAMENTO: "Em andamento",
+  CONCLUIDO: "Concluído",
+  CANCELADO: "Cancelado",
 };
 
-export default function AdminPlantoes() {
-  const [filtro, setFiltro] = useState<EstadoFiltro>("TODOS");
-  const [busca,  setBusca]  = useState("");
+const dataFormat = new Intl.DateTimeFormat("pt-AO", { dateStyle: "medium", timeStyle: "short" });
+const moneyFormat = new Intl.NumberFormat("pt-AO", { style: "currency", currency: "AOA", maximumFractionDigits: 0 });
 
-  const lista = todosPlantoes.filter((p) => {
-    const matchEstado = filtro === "TODOS" || p.estado === filtro;
-    const matchBusca  = busca === "" ||
-      p.especialidade.toLowerCase().includes(busca.toLowerCase()) ||
-      p.clinica.nome.toLowerCase().includes(busca.toLowerCase());
-    return matchEstado && matchBusca;
+export default async function AdminPlantoes({
+  searchParams,
+}: {
+  searchParams: Promise<{ estado?: string; busca?: string }>;
+}) {
+  const auth = await requireAdminAccess("plantoes", "read");
+  if (auth instanceof Response) {
+    return <p className="p-6 text-sm text-red-700">Sem permissão para consultar plantões.</p>;
+  }
+
+  const params = await searchParams;
+  const estado = estados.find((item) => item === params.estado) ?? null;
+  const busca = typeof params.busca === "string" ? params.busca.trim().slice(0, 100) : "";
+
+  const plantoes = await prisma.plantao.findMany({
+    where: {
+      ...(estado ? { estado } : {}),
+      ...(busca ? {
+        OR: [
+          { especialidade: { contains: busca, mode: "insensitive" as const } },
+          { clinica: { nome: { contains: busca, mode: "insensitive" as const } } },
+          { profissionalPublicador: { nome: { contains: busca, mode: "insensitive" as const } } },
+        ],
+      } : {}),
+    },
+    select: {
+      id: true,
+      especialidade: true,
+      estado: true,
+      dataInicio: true,
+      dataFim: true,
+      vagas: true,
+      vagasPreenchidas: true,
+      valorKwanzas: true,
+      clinica: { select: { nome: true, cidade: true } },
+      profissionalPublicador: { select: { nome: true } },
+      _count: { select: { candidaturas: true } },
+    },
+    orderBy: { dataInicio: "desc" },
+    take: 100,
   });
 
-  const count = (f: EstadoFiltro) =>
-    f === "TODOS"
-      ? todosPlantoes.length
-      : todosPlantoes.filter((p) => p.estado === f).length;
-
-  const totalValor = lista.reduce((s, p) => s + p.valorKwanzas, 0);
-  const totalComissao = Math.round(totalValor * 0.1);
-
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-2xl mx-auto">
-      {/* Header */}
+    <div className="p-4 space-y-4 pb-10 max-w-3xl mx-auto">
       <div className="flex items-center justify-between">
-        <h1 className="text-base font-bold text-gray-900">Gestão de Plantões</h1>
-        <span className="bg-teal-50 text-teal-700 text-xs font-bold px-2.5 py-1 rounded-full">{todosPlantoes.length} total</span>
+        <h1 className="text-base font-bold text-gray-900">Gestão de plantões</h1>
+        <span className="bg-teal-50 text-teal-700 text-xs font-bold px-2.5 py-1 rounded-full">
+          {plantoes.length} resultado(s)
+        </span>
       </div>
 
-      {/* Busca */}
-      <input
-        type="text"
-        placeholder="Buscar por especialidade ou clínica..."
-        value={busca}
-        onChange={(e) => setBusca(e.target.value)}
-        className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-[#0B3C74] bg-white"
-      />
+      <form method="GET" className="flex gap-2 flex-wrap">
+        <label className="sr-only" htmlFor="busca-plantoes">Pesquisar plantões</label>
+        <input
+          id="busca-plantoes"
+          name="busca"
+          type="search"
+          defaultValue={busca}
+          placeholder="Especialidade, clínica ou profissional"
+          className="flex-1 min-w-48 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+        />
+        <label className="sr-only" htmlFor="estado-plantoes">Filtrar por estado</label>
+        <select
+          id="estado-plantoes"
+          name="estado"
+          defaultValue={estado ?? ""}
+          className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm"
+        >
+          <option value="">Todos os estados</option>
+          {estados.map((item) => <option key={item} value={item}>{labels[item]}</option>)}
+        </select>
+        <button type="submit" className="rounded-xl bg-[#0B3C74] px-4 py-2 text-sm font-semibold text-white">
+          Filtrar
+        </button>
+      </form>
 
-      {/* Filtros */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        {(["TODOS", "ABERTO", "EM_ANDAMENTO", "CONCLUIDO", "CANCELADO"] as EstadoFiltro[]).map((f) => (
-          <button
-            key={f}
-            onClick={() => setFiltro(f)}
-            className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-              filtro === f ? "bg-[#0B3C74] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-            }`}
-          >
-            {f === "EM_ANDAMENTO" ? "Em andamento" : f.charAt(0) + f.slice(1).toLowerCase()} ({count(f)})
-          </button>
-        ))}
-      </div>
-
-      {/* Resumo financeiro */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-4">
-        <p className="text-xs text-gray-400 uppercase font-bold tracking-wide mb-3">Resumo ({lista.length} plantões)</p>
-        <div className="grid grid-cols-3 gap-3 text-center">
-          <div>
-            <p className="text-sm font-bold text-gray-900">{formatAOA(totalValor)}</p>
-            <p className="text-xs text-gray-400 mt-0.5">Valor total</p>
-          </div>
-          <div>
-            <p className="text-sm font-bold text-[#00A99D]">{formatAOA(totalValor - totalComissao)}</p>
-            <p className="text-xs text-gray-400 mt-0.5">Pago médicos</p>
-          </div>
-          <div>
-            <p className="text-sm font-bold text-[#0B3C74]">{formatAOA(totalComissao)}</p>
-            <p className="text-xs text-gray-400 mt-0.5">Comissão Medfreela</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Lista */}
+      <p className="text-xs text-gray-500">Mostram-se até 100 plantões recentes por pesquisa. Os valores apresentados são valores previstos, não pagamentos recebidos.</p>
       <div className="space-y-2">
-        {lista.map((p) => {
-          const badge = estadoLabel[p.estado] ?? { cls: "bg-gray-100 text-gray-600", label: p.estado };
-          return (
-            <div key={p.id} className="bg-white rounded-2xl border border-gray-100 p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-semibold text-sm text-gray-900">{p.especialidade}</p>
-                    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${badge.cls}`}>
-                      {badge.label}
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-500 mt-0.5 flex items-center gap-1.5">
-                    <span className="font-medium text-gray-700">{p.clinica.nome}</span>
-                    <span className="text-gray-300">·</span>
-                    {p.clinica.cidade}
-                  </p>
-                  <p className="text-xs text-gray-400 mt-0.5">
-                    {formatData(p.dataInicio)} · {formatHora(p.dataInicio)} – {formatHora(p.dataFim)}
-                  </p>
+        {plantoes.map((plantao) => (
+          <article key={plantao.id} className="rounded-2xl border border-gray-100 bg-white p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="font-semibold text-sm text-gray-900">{plantao.especialidade}</h2>
+                  <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-semibold text-[#0B3C74]">
+                    {labels[plantao.estado]}
+                  </span>
                 </div>
-                <div className="text-right shrink-0">
-                  <p className="text-sm font-bold text-[#0B3C74]">{formatAOA(p.valorKwanzas)}</p>
-                  <p className="text-xs text-gray-400">{p.vagas} vaga(s)</p>
-                </div>
+                <p className="mt-1 text-xs text-gray-600">
+                  {plantao.clinica?.nome ?? plantao.profissionalPublicador?.nome ?? "Publicador indisponível"}
+                  {plantao.clinica?.cidade ? ` · ${plantao.clinica.cidade}` : ""}
+                </p>
+                <p className="mt-1 text-xs text-gray-500">
+                  {dataFormat.format(plantao.dataInicio)} – {dataFormat.format(plantao.dataFim)}
+                </p>
               </div>
-              <div className="flex items-center gap-4 mt-2.5 pt-2.5 border-t border-gray-50">
-                <span className="text-xs text-gray-500">{p.candidatos ?? 0} candidato(s)</span>
-                <span className="text-xs text-gray-500">comissão: {formatAOA(Math.round(p.valorKwanzas * 0.1))}</span>
-                <span className="text-xs font-mono text-gray-300 ml-auto">{p.id}</span>
+              <div className="text-right">
+                <p className="font-bold text-sm text-[#0B3C74]">{moneyFormat.format(plantao.valorKwanzas)}</p>
+                <p className="text-xs text-gray-500">{plantao.vagasPreenchidas}/{plantao.vagas} vaga(s)</p>
               </div>
             </div>
-          );
-        })}
-
-        {lista.length === 0 && (
-          <div className="text-center py-12 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100">
+            <div className="mt-3 border-t border-gray-100 pt-2 text-xs text-gray-500">
+              {plantao._count.candidaturas} candidatura(s) · ID: {plantao.id}
+            </div>
+          </article>
+        ))}
+        {plantoes.length === 0 && (
+          <p className="rounded-2xl border border-gray-100 bg-white py-12 text-center text-sm text-gray-500">
             Nenhum plantão encontrado.
-          </div>
+          </p>
         )}
       </div>
     </div>

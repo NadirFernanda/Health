@@ -71,6 +71,14 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  // No real payment provider is integrated. A simulated approval must never
+  // change a production payment or wallet balance.
+  if (process.env.NODE_ENV === "production" || process.env.PAYMENT_SIMULATION_ENABLED !== "true") {
+    return Response.json(
+      { error: "Pagamento automático indisponível. Contacte o suporte para transferência bancária." },
+      { status: 503 },
+    );
+  }
   const session = await getAuthSession();
   if (!session) return Response.json({ error: "Não autorizado" }, { status: 401 });
 

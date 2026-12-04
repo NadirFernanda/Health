@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { decodeToken, COOKIE_NAME } from "@/lib/auth";
+import { verifySessionToken, getPayloadFromToken, COOKIE_NAME } from "@/lib/auth";
 import {
   Stethoscope, Building2, BadgeCheck, Banknote, BedDouble, ChevronRight, LogOut, DoorOpen,
 } from "lucide-react";
@@ -9,7 +9,8 @@ async function getSession() {
   const cookieStore = await cookies();
   const token = cookieStore.get(COOKIE_NAME)?.value;
   if (!token) return null;
-  return decodeToken(token);
+  if (!(await verifySessionToken(token))) return null;
+  return getPayloadFromToken(token);
 }
 
 export default async function Home() {
@@ -47,21 +48,13 @@ export default async function Home() {
         </p>
       </div>
 
-      {/* Stats */}
-      <div className="bg-white border-b border-gray-100 px-6 py-5 grid grid-cols-3 gap-4 text-center">
-        <div>
-          <p className="text-2xl font-bold text-[#0B3C74]">41</p>
-          <p className="text-xs text-gray-500 mt-0.5">Turnos realizados</p>
-        </div>
-        <div>
-          <p className="text-2xl font-bold text-[#00A99D]">20+</p>
-          <p className="text-xs text-gray-500 mt-0.5">Profissionais verificados</p>
-        </div>
-        <div>
-          <p className="text-2xl font-bold text-[#0B3C74]">5</p>
-          <p className="text-xs text-gray-500 mt-0.5">Clínicas parceiras</p>
-        </div>
-      </div>
+      {/* Como funciona */}
+      <section className="bg-white border-b border-gray-100 px-6 py-5 text-center">
+        <h2 className="text-sm font-semibold text-[#0B3C74]">Do anúncio ao pagamento, num só lugar</h2>
+        <p className="text-xs text-gray-500 mt-1 leading-5">
+          Clínicas publicam turnos, profissionais candidatam-se e a plataforma organiza a seleção e o pagamento.
+        </p>
+      </section>
 
       {/* Conteúdo principal */}
       <div className="flex-1 px-6 py-8 flex flex-col gap-4">
@@ -159,8 +152,8 @@ export default async function Home() {
         {/* Diferenciais */}
         <div className="mt-4 space-y-3">
           {[
-            { icon: BadgeCheck, title: "Profissionais verificados", desc: "Credenciais validadas via SINOME/OMA antes de cada turno" },
-            { icon: Banknote, title: "Pagamento garantido", desc: "Via Multicaixa Express, sem atrasos ou informalidade" },
+            { icon: BadgeCheck, title: "Verificação de profissionais", desc: "Documentos profissionais submetidos para análise da equipa" },
+            { icon: Banknote, title: "Acompanhamento do pagamento", desc: "Consulte o estado da confirmação no seu painel" },
             { icon: BedDouble, title: "Equipamentos declarados", desc: "Saiba exatamente o que há na sala antes de aceitar" },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-3 bg-gray-50 rounded-xl p-3">

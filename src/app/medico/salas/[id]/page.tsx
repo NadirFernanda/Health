@@ -69,7 +69,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
   const [horaInicio, setHoraInicio] = useState("");
   const [duracao, setDuracao] = useState(2);
   const [contratoAceite, setContratoAceite] = useState(false);
-  const [metodo, setMetodo] = useState<MetodoPagamento>("MULTICAIXA_EXPRESS");
+  const [metodo, setMetodo] = useState<MetodoPagamento>("TRANSFERENCIA_BANCARIA");
   const [pagamentoInfo, setPagamentoInfo] = useState<PagamentoInfo | null>(null);
   const [reservaId, setReservaId] = useState<string | null>(null);
   const [reservandoLoading, setReservandoLoading] = useState(false);

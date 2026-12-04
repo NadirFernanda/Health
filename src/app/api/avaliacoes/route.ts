@@ -25,81 +25,60 @@ export async function POST(request: NextRequest) {
   const { estrelas, comentario, alvoClinicaId, alvoMedicoId, salaId, plantaoId, tipo } = parsed.data;
 
   let autorId: string | undefined;
-
   if (session.role === "MEDICO") {
     const prof = await getProfissionalFromSession(session);
     if (!prof) return Response.json({ error: "Perfil não encontrado" }, { status: 404 });
     autorId = prof.id;
 
-    // Verificar que o médico trabalhou neste plantão/reservou esta sala
-    if (plantaoId && alvoClinicaId) {
-      const candidaturaValida = await prisma.candidatura.findFirst({
+    if (salaId && !plantaoId && !alvoClinicaId && !alvoMedicoId && (!tipo || tipo === "SALA")) {
+      const reserva = await prisma.reservaSala.findFirst({
+        where: { salaId, profissionalId: prof.id, estado: "CONCLUIDA" },
+        select: { id: true },
+      });
+      if (!reserva) return Response.json({ error: "Só podes avaliar uma sala após concluir a reserva" }, { status: 403 });
+    } else if (plantaoId && alvoClinicaId && !salaId && !alvoMedicoId && (!tipo || tipo === "TURNO")) {
+      const candidatura = await prisma.candidatura.findFirst({
         where: {
           plantaoId,
           profissionalId: prof.id,
-          estado: "ACEITE",
-          plantao: { estado: "CONCLUIDO" },
+          estado: { in: ["ACEITE", "CONCLUIDO"] },
+          plantao: { clinicaId: alvoClinicaId, estado: "CONCLUIDO" },
         },
+        select: { id: true },
       });
-      if (!candidaturaValida) {
-        return Response.json(
-          { error: "Só podes avaliar após concluir o plantão" },
-          { status: 403 }
-        );
-      }
+      if (!candidatura) return Response.json({ error: "Só podes avaliar a clínica após concluir o plantão" }, { status: 403 });
+    } else {
+      return Response.json({ error: "Destino da avaliação inválido" }, { status: 400 });
     }
 
-    if (salaId) {
-      const reservaValida = await prisma.reservaSala.findFirst({
-        where: { salaId, profissionalId: prof.id, estado: "CONCLUIDA" },
-      });
-      if (!reservaValida) {
-        return Response.json(
-          { error: "Só podes avaliar após concluir a reserva" },
-          { status: 403 }
-        );
-      }
-    }
-
-    // Impedir avaliação duplicada
     const duplicado = await prisma.avaliacao.findFirst({
-      where: {
-        autorId: prof.id,
-        ...(plantaoId && { plantaoId }),
-        ...(salaId && { salaId }),
-      },
+      where: { autorId: prof.id, ...(salaId ? { salaId } : { plantaoId, alvoClinicaId }) },
+      select: { id: true },
     });
-    if (duplicado) {
-      return Response.json({ error: "Já avaliaste este plantão/sala" }, { status: 409 });
-    }
+    if (duplicado) return Response.json({ error: "Já avaliaste este serviço" }, { status: 409 });
   } else if (session.role === "CLINICA") {
-    // Clínica avalia o médico que trabalhou num plantão seu
-    if (alvoMedicoId && plantaoId) {
-      const clinica = await getClinicaFromSession(session);
-      if (!clinica) return Response.json({ error: "Clínica não encontrada" }, { status: 404 });
-
-      const candidaturaValida = await prisma.candidatura.findFirst({
-        where: {
-          plantaoId,
-          profissionalId: alvoMedicoId,
-          estado: "ACEITE",
-          plantao: { clinicaId: clinica.id, estado: "CONCLUIDO" },
-        },
-      });
-      if (!candidaturaValida) {
-        return Response.json(
-          { error: "Só podes avaliar após o plantão ser concluído" },
-          { status: 403 }
-        );
-      }
-
-      const duplicado = await prisma.avaliacao.findFirst({
-        where: { alvoMedicoId, plantaoId },
-      });
-      if (duplicado) {
-        return Response.json({ error: "Este médico já foi avaliado neste plantão" }, { status: 409 });
-      }
+    if (!alvoMedicoId || !plantaoId || salaId || alvoClinicaId || (tipo && tipo !== "TURNO")) {
+      return Response.json({ error: "Destino da avaliação inválido" }, { status: 400 });
     }
+    const clinica = await getClinicaFromSession(session);
+    if (!clinica) return Response.json({ error: "Clínica não encontrada" }, { status: 404 });
+    const candidatura = await prisma.candidatura.findFirst({
+      where: {
+        plantaoId,
+        profissionalId: alvoMedicoId,
+        estado: { in: ["ACEITE", "CONCLUIDO"] },
+        plantao: { clinicaId: clinica.id, estado: "CONCLUIDO" },
+      },
+      select: { id: true },
+    });
+    if (!candidatura) return Response.json({ error: "Só podes avaliar após o plantão ser concluído" }, { status: 403 });
+    const duplicado = await prisma.avaliacao.findFirst({
+      where: { alvoMedicoId, plantaoId },
+      select: { id: true },
+    });
+    if (duplicado) return Response.json({ error: "Este profissional já foi avaliado neste plantão" }, { status: 409 });
+  } else {
+    return Response.json({ error: "Sem permissão para avaliar" }, { status: 403 });
   }
 
   const avaliacao = await prisma.avaliacao.create({
@@ -107,6 +86,7 @@ export async function POST(request: NextRequest) {
       estrelas,
       comentario,
       autorId,
+      avaliadorUserId: session.id,
       alvoClinicaId,
       alvoMedicoId,
       salaId,

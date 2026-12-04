@@ -40,6 +40,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  turbopack: { root: process.cwd() },
   serverExternalPackages: ["web-push", "ioredis", "nodemailer", "pg", "pg-connection-string", "pgpass"],
   async headers() {
     return [

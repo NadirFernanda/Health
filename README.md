@@ -119,7 +119,7 @@ O script `deploy.sh` faz automaticamente:
 
 ```bash
 # 1. Instalar dependências do sistema
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt-get install -y nodejs redis-server
 sudo npm install -g pm2
 
@@ -193,7 +193,9 @@ bash /var/www/medfreela/backup.sh
 ```
 
 O script exporta a base de dados para `/var/backups/medfreela/medfreela_YYYYMMDD_HHMMSS.sql.gz`
-e remove automaticamente backups com mais de 30 dias.
+e guarda também os documentos privados e fotografias em `uploads_YYYYMMDD_HHMMSS.tar.gz`.
+Ambos são necessários para uma restauração completa. Os ficheiros são criados
+com permissões restritas e removidos automaticamente após 30 dias.
 
 ---
 
@@ -295,6 +297,11 @@ server {
     ssl_certificate     /etc/letsencrypt/live/medfreela.ao/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/medfreela.ao/privkey.pem;
 
+    # Documentos de verificação são servidos apenas por /api/files após autenticação.
+    # Estas regras também protegem ficheiros legados que ainda estejam em public/uploads.
+    location ^~ /uploads/medicos/ { return 404; }
+    location ^~ /uploads/clinicas/ { return 404; }
+
     location /uploads/ {
         alias /var/www/medfreela/public/uploads/;
         expires 1d;
@@ -314,6 +321,19 @@ server {
     }
 }
 ```
+
+No primeiro deploy desta alteração, `deploy.sh` move os documentos de
+`public/uploads/{medicos,clinicas}` para `private/uploads` antes do restart.
+As referências na base de dados continuam válidas pela rota `/api/files`.
+Actualize também o Nginx com as duas regras de bloqueio acima e execute
+`nginx -t && systemctl reload nginx`. Não exponha `private/uploads` no servidor web.
+
+Os pagamentos automáticos Multicaixa Express e TPA ficam desactivados até existir
+uma integração real com um prestador. O endpoint de simulação responde 503 em produção.
+Para mostrar dados de transferência, configure e confirme os valores
+`NEXT_PUBLIC_PAYMENT_BANK_NIB`, `NEXT_PUBLIC_PAYMENT_BANK_HOLDER` e
+`NEXT_PUBLIC_PAYMENT_BANK_NAME` antes de compilar. Sem estes valores, a aplicação
+orienta o utilizador a contactar o suporte e não apresenta dados bancários fictícios.
 
 ```bash
 # Activar e recarregar

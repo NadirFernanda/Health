@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { getAuthSession } from "@/lib/api-auth";
+import { getAuthSession, requireAdminAccess } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 
 function buildNumero(id: string, criadoEm: Date) {
@@ -12,6 +12,10 @@ export async function GET(
 ) {
   const session = await getAuthSession();
   if (!session) return Response.json({ error: "Não autorizado" }, { status: 401 });
+  if (session.role === "ADMIN") {
+    const admin = await requireAdminAccess("financeiro", "read");
+    if (admin instanceof Response) return admin;
+  }
 
   const { id } = await params;
 

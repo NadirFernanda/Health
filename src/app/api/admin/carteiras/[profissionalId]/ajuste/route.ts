@@ -1,17 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAuthSession } from "@/lib/api-auth";
-import { checkModuleAccess } from "@/lib/admin-permissions";
+import { requireAdminAccess } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ profissionalId: string }> }
 ) {
-  const session = await getAuthSession();
-  if (!session || session.role !== "ADMIN") return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
-
-  const canAccess = await checkModuleAccess(session.id, (session as { adminRole?: string | null }).adminRole ?? null, "financeiro", "write");
-  if (!canAccess) return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
+  const auth = await requireAdminAccess("financeiro", "write");
+  if (auth instanceof Response) return auth;
+  const { session } = auth;
 
   const { profissionalId } = await params;
   const body = await request.json() as { tipo: "CREDITO" | "DEBITO"; valor: number; motivo: string };
@@ -19,7 +16,7 @@ export async function POST(
   if (!["CREDITO", "DEBITO"].includes(body.tipo)) {
     return NextResponse.json({ error: "Tipo inválido" }, { status: 400 });
   }
-  if (!body.valor || body.valor <= 0) {
+  if (typeof body.valor !== "number" || !Number.isFinite(body.valor) || body.valor <= 0 || !Number.isSafeInteger(Math.round(body.valor * 100))) {
     return NextResponse.json({ error: "Valor inválido" }, { status: 400 });
   }
   if (!body.motivo?.trim()) {

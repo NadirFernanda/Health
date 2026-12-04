@@ -70,6 +70,9 @@ export async function POST(request: NextRequest) {
   if (!parsed.success) return Response.json({ error: parsed.error.issues[0]?.message ?? "Dados inválidos" }, { status: 400 });
 
   const { salaId, data, horaInicio, duracaoHoras, metodo: metodoFinal } = parsed.data;
+  if (metodoFinal !== "TRANSFERENCIA_BANCARIA") {
+    return Response.json({ error: "Pagamento automático indisponível. Escolha transferência bancária." }, { status: 400 });
+  }
 
   const sala = await prisma.sala.findUnique({ where: { id: salaId } });
   if (!sala || !sala.disponivel) {
