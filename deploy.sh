@@ -34,7 +34,7 @@ echo "==> A reiniciar o processo PM2..."
 if pm2 describe "$APP_NAME" > /dev/null 2>&1; then
   pm2 restart "$APP_NAME"
 else
-  pm2 start node_modules/.bin/next --name "$APP_NAME" -- start
+  pm2 start node_modules/.bin/next --name "$APP_NAME" -- start --hostname 127.0.0.1
   pm2 save
 fi
 

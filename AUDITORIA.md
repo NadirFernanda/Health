@@ -49,6 +49,7 @@ Prisma, rotas de API, páginas públicas e configuração de deploy.
 | Média | Operação e recuperação | Testar uma restauração completa do PostgreSQL e dos ficheiros, verificar permissões de `private/uploads`, logs, alertas e a execução do cron no VPS. |
 | Média | Conteúdo legal e mensagens financeiras | Rever com a equipa responsável as afirmações de escrow, comissões, compensações e prazos para que correspondam ao fluxo bancário efectivamente utilizado. |
 | Média | Dependência transitiva do Prisma | Retirar o override de `effect` quando `@prisma/config` incluir a versão corrigida e repetir o build e os testes. |
+| Alta | Porta interna do Next.js | O exemplo de arranque anterior escutava em todas as interfaces. O README e o arranque inicial do PM2 foram corrigidos para `127.0.0.1`; verificar e corrigir o `start-server.sh` já existente no VPS. |
 
 ## Validação realizada
 

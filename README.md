@@ -145,7 +145,7 @@ cat > start-server.sh << 'EOF'
 #!/bin/bash
 set -e
 cd /var/www/medfreela
-exec node_modules/.bin/next start --port 3000
+exec node_modules/.bin/next start --hostname 127.0.0.1 --port 3000
 EOF
 chmod +x start-server.sh
 
@@ -327,6 +327,9 @@ No primeiro deploy desta alteração, `deploy.sh` move os documentos de
 As referências na base de dados continuam válidas pela rota `/api/files`.
 Actualize também o Nginx com as duas regras de bloqueio acima e execute
 `nginx -t && systemctl reload nginx`. Não exponha `private/uploads` no servidor web.
+O processo Next.js deve escutar apenas em `127.0.0.1:3000`; confirme com
+`ss -ltnp | grep ':3000'`. Se escutar em `0.0.0.0`, o acesso directo à porta
+pode contornar as regras do Nginx quando a firewall permitir essa ligação.
 
 Os pagamentos automáticos Multicaixa Express e TPA ficam desactivados até existir
 uma integração real com um prestador. O endpoint antigo responde sempre 503.
