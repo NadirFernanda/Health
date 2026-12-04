@@ -167,7 +167,7 @@ export default async function Home() {
         </div>
 
         <p className="text-center text-xs text-gray-400 mt-4">
-          A operar em Luanda · Centralidade Horizonte
+          Criada para profissionais e instituições de saúde em Angola
         </p>
 
         <div className="flex justify-center gap-4 text-xs text-gray-400 mt-1">

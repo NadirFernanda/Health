@@ -329,7 +329,7 @@ Actualize também o Nginx com as duas regras de bloqueio acima e execute
 `nginx -t && systemctl reload nginx`. Não exponha `private/uploads` no servidor web.
 
 Os pagamentos automáticos Multicaixa Express e TPA ficam desactivados até existir
-uma integração real com um prestador. O endpoint de simulação responde 503 em produção.
+uma integração real com um prestador. O endpoint antigo responde sempre 503.
 Para mostrar dados de transferência, configure e confirme os valores
 `NEXT_PUBLIC_PAYMENT_BANK_NIB`, `NEXT_PUBLIC_PAYMENT_BANK_HOLDER` e
 `NEXT_PUBLIC_PAYMENT_BANK_NAME` antes de compilar. Sem estes valores, a aplicação
