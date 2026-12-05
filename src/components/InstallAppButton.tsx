@@ -47,6 +47,15 @@ export default function InstallAppButton() {
 
   if (installed) return <p className="text-sm text-gray-500">A aplicação já está instalada neste dispositivo.</p>;
 
+  if (isIOS) {
+    return (
+      <p className="max-w-sm text-sm leading-6 text-gray-600">
+        <Share2 size={17} className="mr-1 inline text-[#0B3C74]" aria-hidden="true" />
+        No iPhone, toque em <strong>Partilhar</strong> no navegador, escolha <strong>Adicionar ao ecrã principal</strong> e confirme em <strong>Adicionar</strong>.
+      </p>
+    );
+  }
+
   async function handleInstall() {
     if (installEvent) {
       try {
@@ -70,7 +79,7 @@ export default function InstallAppButton() {
       </button>
       {showHelp && (
         <p id="medfreela-install-help" role="status" className="mt-3 max-w-md text-sm leading-6 text-gray-600">
-          {isIOS ? <><Share2 size={15} className="mr-1 inline" aria-hidden="true" /> Abra esta página no Safari, toque em Partilhar e escolha “Adicionar ao ecrã principal”.</> : "No menu do navegador, escolha “Instalar aplicação” ou “Adicionar ao ecrã principal”. Se essa opção não aparecer, tente no Chrome ou Edge."}
+          No menu do navegador, escolha “Instalar aplicação” ou “Adicionar ao ecrã principal”. Se essa opção não aparecer, tente no Chrome ou Edge.
         </p>
       )}
     </div>
