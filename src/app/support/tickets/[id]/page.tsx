@@ -21,7 +21,7 @@ export default function TicketPage({
             href="/support"
             className="text-blue-600 hover:text-blue-700 text-sm font-medium mb-3 block"
           >
-            ← Voltar ao suporte
+            Voltar ao suporte
           </a>
           <h1 className="text-2xl font-bold text-gray-900">Detalhes do Ticket</h1>
         </div>

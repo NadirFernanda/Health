@@ -73,7 +73,7 @@ export function PlantaoCard({
             )}
             <p className="font-bold text-sm text-gray-900 truncate">{headerNome}</p>
             {!isSubstituto && clinica?.verified && (
-              <BadgeCheck size={14} className="text-emerald-500 shrink-0" strokeWidth={2} />
+              <BadgeCheck size={14} className="mf-icon-success shrink-0" strokeWidth={2} />
             )}
           </div>
           <p className="text-xs text-gray-400 flex items-center gap-0.5 mt-0.5">

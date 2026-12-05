@@ -34,7 +34,7 @@ export default function RegistarPage() {
               <p className="font-bold text-base">Sou Profissional de Saúde</p>
               <p className="text-blue-200 text-sm mt-0.5">Médico, enfermeiro ou técnico — encontre turnos e salas</p>
             </div>
-            <ChevronRight size={20} strokeWidth={1.75} className="text-blue-200" />
+            <ChevronRight size={20} strokeWidth={1.75} className="mf-icon-inverse" />
           </div>
         </Link>
 
@@ -44,13 +44,13 @@ export default function RegistarPage() {
         >
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center shrink-0">
-              <Building2 size={24} strokeWidth={1.75} className="text-[#0B3C74]" />
+              <Building2 size={24} strokeWidth={1.75} className="mf-icon-primary" />
             </div>
             <div className="flex-1">
               <p className="font-bold text-base text-gray-900">Sou Clínica</p>
               <p className="text-gray-500 text-sm mt-0.5">Publique plantões e contrate profissionais de saúde</p>
             </div>
-            <ChevronRight size={20} strokeWidth={1.75} className="text-[#0B3C74]" />
+            <ChevronRight size={20} strokeWidth={1.75} className="mf-icon-primary" />
           </div>
         </Link>
 
@@ -60,13 +60,13 @@ export default function RegistarPage() {
         >
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center shrink-0">
-              <DoorOpen size={24} strokeWidth={1.75} className="text-[#00A99D]" />
+              <DoorOpen size={24} strokeWidth={1.75} className="mf-icon-primary" />
             </div>
             <div className="flex-1">
               <p className="font-bold text-base text-gray-900">Sou Proprietário de Consultório</p>
               <p className="text-gray-500 text-sm mt-0.5">Publique salas disponíveis para médicos alugarem por horas</p>
             </div>
-            <ChevronRight size={20} strokeWidth={1.75} className="text-[#00A99D]" />
+            <ChevronRight size={20} strokeWidth={1.75} className="mf-icon-primary" />
           </div>
         </Link>
 

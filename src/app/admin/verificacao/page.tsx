@@ -105,8 +105,8 @@ function CardPendente({
       >
         <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${tipo === "profissional" ? "bg-blue-50" : "bg-green-50"}`}>
           {tipo === "profissional"
-            ? <User size={18} strokeWidth={1.75} className="text-[#0B3C74]" />
-            : <Building2 size={18} strokeWidth={1.75} className="text-[#00A99D]" />
+            ? <User size={18} strokeWidth={1.75} className="mf-icon-primary" />
+            : <Building2 size={18} strokeWidth={1.75} className="mf-icon-primary" />
           }
         </div>
         <div className="flex-1 min-w-0">
@@ -314,7 +314,7 @@ export default function AdminVerificacaoPage() {
           </Link>
           <h1 className="text-white font-bold text-lg">Verificação de Credenciais</h1>
         </div>
-        <p className="text-blue-200 text-sm">{totalPendentes} pendente{totalPendentes !== 1 ? "s" : ""} · {expressCount} express ⚡</p>
+        <p className="text-blue-200 text-sm">{totalPendentes} pendente{totalPendentes !== 1 ? "s" : ""} · {expressCount} express</p>
       </div>
 
       <div className="px-4 py-5 space-y-5">
@@ -353,7 +353,7 @@ export default function AdminVerificacaoPage() {
         {filtro !== "NORMAL" && (
           <section>
             <div className="flex items-center gap-2 mb-3">
-              <Zap size={15} strokeWidth={2.5} className="text-[#00A99D]" />
+              <Zap size={15} strokeWidth={2.5} className="mf-icon-primary" />
               <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wide">
                 Express (48h) — {filtrarMedicos(medicosPendentes).filter((m) => m.tipoVerificacao === "EXPRESS").length} pendentes
               </h2>
@@ -383,7 +383,7 @@ export default function AdminVerificacaoPage() {
                 ))}
               {filtrarMedicos(medicosPendentes).filter((m) => m.tipoVerificacao === "EXPRESS").length === 0 && (
                 <div className="bg-white rounded-2xl border border-gray-100 px-4 py-6 text-center lg:col-span-2">
-                  <p className="text-gray-400 text-sm">Nenhuma verificação express pendente ✓</p>
+                  <p className="text-gray-500 text-sm">Nenhuma verificação express pendente</p>
                 </div>
               )}
             </div>
@@ -445,7 +445,7 @@ export default function AdminVerificacaoPage() {
               {filtrarMedicos(medicosPendentes).filter((m) => m.tipoVerificacao !== "EXPRESS").length === 0 &&
                filtrarClinicas(clinicasPendentes).length === 0 && (
                 <div className="bg-white rounded-2xl border border-gray-100 px-4 py-6 text-center">
-                  <p className="text-gray-400 text-sm">Nenhuma verificação normal pendente ✓</p>
+                  <p className="text-gray-500 text-sm">Nenhuma verificação normal pendente</p>
                 </div>
               )}
             </div>

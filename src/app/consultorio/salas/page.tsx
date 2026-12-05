@@ -63,7 +63,7 @@ export default async function ConsultorioSalasPage() {
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center">
-                        <DoorOpen size={18} strokeWidth={1.75} className="text-[#00A99D]" />
+                        <DoorOpen size={18} strokeWidth={1.75} className="mf-icon-primary" />
                       </div>
                       <div>
                         <p className="font-semibold text-sm text-gray-900">{sala.nome}</p>

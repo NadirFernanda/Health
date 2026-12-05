@@ -135,7 +135,7 @@ export default async function AnalyticsClinica() {
             {mediaRating !== null ? (
               <>
                 <p className="text-xl font-black text-yellow-500 flex items-center gap-1">
-                  <Star size={18} className="fill-yellow-400" strokeWidth={1.5} />
+                  <Star size={18} className="mf-icon-primary fill-current" strokeWidth={1.5} />
                   {mediaRating.toFixed(1)}
                 </p>
                 <p className="text-xs text-gray-400 mt-1">{avaliacoes.length} avaliações recebidas</p>
@@ -152,7 +152,7 @@ export default async function AnalyticsClinica() {
         {/* Gráfico de plantões por mês */}
         <div className="bg-white rounded-2xl border border-gray-100 p-4">
           <div className="flex items-center gap-2 mb-4">
-            <TrendingUp size={15} strokeWidth={2} className="text-[#0B3C74]" />
+            <TrendingUp size={15} strokeWidth={2} className="mf-icon-primary" />
             <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wide">Plantões — últimos 6 meses</h3>
           </div>
           <div className="flex items-end justify-between gap-1.5 h-28">
@@ -178,7 +178,7 @@ export default async function AnalyticsClinica() {
         {/* Candidaturas */}
         <div className="bg-white rounded-2xl border border-gray-100 p-4">
           <div className="flex items-center gap-2 mb-4">
-            <Users size={15} strokeWidth={2} className="text-[#0B3C74]" />
+            <Users size={15} strokeWidth={2} className="mf-icon-primary" />
             <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wide">Candidaturas recebidas</h3>
           </div>
           <div className="grid grid-cols-3 gap-3 mb-4">
@@ -248,10 +248,10 @@ export default async function AnalyticsClinica() {
             const concluidos = plantoes.filter((p) => p.estado === "CONCLUIDO").length;
             const cancelados = plantoes.filter((p) => p.estado === "CANCELADO").length;
             const estadosData = [
-              { label: "Abertos",   value: abertos,    icon: <Clock size={14} className="text-yellow-500" />,   cls: "text-yellow-500" },
-              { label: "Fechados",  value: fechados,   icon: <CheckCircle size={14} className="text-blue-500" />, cls: "text-blue-500" },
-              { label: "Concluídos", value: concluidos, icon: <CheckCircle size={14} className="text-green-500" />, cls: "text-green-500" },
-              { label: "Cancelados", value: cancelados, icon: <XCircle size={14} className="text-red-400" />,   cls: "text-red-400" },
+              { label: "Abertos",   value: abertos,    icon: <Clock size={14} className="mf-icon-warning" />,   cls: "text-yellow-500" },
+              { label: "Fechados",  value: fechados,   icon: <CheckCircle size={14} className="mf-icon-primary" />, cls: "text-blue-500" },
+              { label: "Concluídos", value: concluidos, icon: <CheckCircle size={14} className="mf-icon-success" />, cls: "text-green-500" },
+              { label: "Cancelados", value: cancelados, icon: <XCircle size={14} className="mf-icon-danger" />,   cls: "text-red-400" },
             ];
             return (
               <div className="grid grid-cols-2 gap-3">

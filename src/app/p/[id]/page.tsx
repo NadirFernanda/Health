@@ -116,7 +116,7 @@ export default async function PerfilPublicoMedico({ params }: { params: Promise<
         <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest">Informações</h3>
         <div className="flex items-center gap-3 text-sm">
           <div className="w-8 h-8 bg-blue-50 rounded-xl flex items-center justify-center shrink-0">
-            <Stethoscope size={14} strokeWidth={1.75} className="text-[#0B3C74]" />
+            <Stethoscope size={14} strokeWidth={1.75} className="mf-icon-primary" />
           </div>
           <div>
             <p className="text-xs text-gray-400">Especialidade</p>
@@ -126,7 +126,7 @@ export default async function PerfilPublicoMedico({ params }: { params: Promise<
         {prof.anosExperiencia && prof.anosExperiencia > 0 && (
           <div className="flex items-center gap-3 text-sm">
             <div className="w-8 h-8 bg-slate-50 rounded-xl flex items-center justify-center shrink-0">
-              <Award size={14} strokeWidth={1.75} className="text-[#00A99D]" />
+              <Award size={14} strokeWidth={1.75} className="mf-icon-primary" />
             </div>
             <div>
               <p className="text-xs text-gray-400">Experiência</p>
@@ -136,7 +136,7 @@ export default async function PerfilPublicoMedico({ params }: { params: Promise<
         )}
         <div className="flex items-center gap-3 text-sm">
           <div className="w-8 h-8 bg-green-50 rounded-xl flex items-center justify-center shrink-0">
-            <MapPin size={14} strokeWidth={1.75} className="text-green-600" />
+            <MapPin size={14} strokeWidth={1.75} className="mf-icon-primary" />
           </div>
           <div>
             <p className="text-xs text-gray-400">Localização</p>
@@ -154,7 +154,7 @@ export default async function PerfilPublicoMedico({ params }: { params: Promise<
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest">Avaliações</h3>
             <span className="flex items-center gap-1 text-yellow-500 text-sm font-bold">
-              <Star size={14} strokeWidth={1.75} className="fill-yellow-400" />
+              <Star size={14} strokeWidth={1.75} className="mf-icon-primary fill-current" />
               {prof.rating.toFixed(1)} ({prof.totalAvaliacoes})
             </span>
           </div>
@@ -166,7 +166,7 @@ export default async function PerfilPublicoMedico({ params }: { params: Promise<
                     {av.autor?.nome ?? av.alvoClinica?.nome ?? "Utilizador"}
                   </p>
                   <span className="flex items-center gap-0.5 text-yellow-500 text-xs font-bold">
-                    <Star size={10} className="fill-yellow-400" /> {av.estrelas}
+                    <Star size={10} className="mf-icon-primary fill-current" /> {av.estrelas}
                   </span>
                 </div>
                 {av.comentario && <p className="text-xs text-gray-500 italic">"{av.comentario}"</p>}

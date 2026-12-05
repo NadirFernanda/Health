@@ -26,7 +26,7 @@ export default async function OportunidadesPage() {
 
   return (
     <main className="mx-auto min-h-screen max-w-5xl bg-white px-4 py-8 lg:my-8 lg:rounded-3xl lg:px-8 lg:shadow-sm">
-      <Link href="/" className="text-sm font-semibold text-[#0B3C74]">← Início</Link>
+      <Link href="/" className="text-sm font-semibold text-[#0B3C74]">Início</Link>
       <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-[#0B3C74] lg:text-3xl">Plantões em Angola</h1>

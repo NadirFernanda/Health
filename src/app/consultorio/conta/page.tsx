@@ -143,12 +143,12 @@ export default function ConsultorioContaPage() {
       {/* Acesso rápido */}
       <div className="mx-4 -mt-5 bg-white rounded-2xl border border-gray-100 shadow-md grid grid-cols-2 divide-x divide-gray-100 mb-4">
         <Link href="/consultorio/salas" className="flex flex-col items-center py-4 gap-1">
-          <DoorOpen size={20} strokeWidth={1.5} className="text-[#00A99D]" />
+          <DoorOpen size={20} strokeWidth={1.5} className="mf-icon-primary" />
           <p className="text-xs font-semibold text-gray-700 mt-0.5">As minhas salas</p>
           <p className="text-[10px] text-gray-400">Gerir salas</p>
         </Link>
         <Link href="/consultorio/faturacao" className="flex flex-col items-center py-4 gap-1">
-          <Wallet size={20} strokeWidth={1.5} className="text-[#00A99D]" />
+          <Wallet size={20} strokeWidth={1.5} className="mf-icon-primary" />
           <p className="text-xs font-semibold text-gray-700 mt-0.5">Faturação</p>
           <p className="text-[10px] text-gray-400">Ver ganhos</p>
         </Link>
@@ -208,7 +208,7 @@ export default function ConsultorioContaPage() {
             {localizacao && (
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-slate-50 rounded-xl flex items-center justify-center shrink-0">
-                  <MapPin size={14} strokeWidth={1.75} className="text-[#00A99D]" />
+                  <MapPin size={14} strokeWidth={1.75} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Localização</p>
@@ -219,7 +219,7 @@ export default function ConsultorioContaPage() {
             {consultorio.morada && (
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-blue-50 rounded-xl flex items-center justify-center shrink-0">
-                  <Building2 size={14} strokeWidth={1.75} className="text-blue-500" />
+                  <Building2 size={14} strokeWidth={1.75} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Morada</p>
@@ -230,7 +230,7 @@ export default function ConsultorioContaPage() {
             {consultorio.contacto && (
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-green-50 rounded-xl flex items-center justify-center shrink-0">
-                  <Phone size={14} strokeWidth={1.75} className="text-green-600" />
+                  <Phone size={14} strokeWidth={1.75} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Contacto</p>
@@ -260,7 +260,7 @@ export default function ConsultorioContaPage() {
         <Link href="/consultorio/salas" className="flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-slate-50 rounded-xl flex items-center justify-center">
-              <DoorOpen size={15} strokeWidth={1.75} className="text-[#00A99D]" />
+              <DoorOpen size={15} strokeWidth={1.75} className="mf-icon-primary" />
             </div>
             <span className="text-sm font-medium text-gray-700">As minhas salas</span>
           </div>
@@ -269,7 +269,7 @@ export default function ConsultorioContaPage() {
         <Link href="/consultorio/faturacao" className="flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-green-50 rounded-xl flex items-center justify-center">
-              <Wallet size={15} strokeWidth={1.75} className="text-green-600" />
+              <Wallet size={15} strokeWidth={1.75} className="mf-icon-primary" />
             </div>
             <span className="text-sm font-medium text-gray-700">Faturação e ganhos</span>
           </div>

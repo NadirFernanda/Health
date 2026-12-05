@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import {
   Search, Stethoscope, Building2, DoorOpen,
-  BadgeCheck, Clock, XCircle, AlertCircle, Wifi, WifiOff,
+  BadgeCheck, Clock, XCircle, AlertCircle, Wifi, WifiOff, Star,
 } from "lucide-react";
 
 type Role = "MEDICO" | "CLINICA" | "PROPRIETARIO_SALA";
@@ -294,7 +294,7 @@ export default function AdminPessoas() {
                     <div className="flex items-center gap-3 mt-2 text-xs text-gray-400 flex-wrap">
                       <span className="flex items-center gap-1">
                         {nivel === "agora" || nivel === "hoje"
-                          ? <Wifi size={11} strokeWidth={2} className="text-green-500" />
+                          ? <Wifi size={11} strokeWidth={2} className="mf-icon-success" />
                           : <Clock size={11} strokeWidth={1.75} />
                         }
                         {visto}
@@ -309,7 +309,7 @@ export default function AdminPessoas() {
                         <>
                           <Metrica label="Candidaturas" valor={p.totalCandidaturas ?? 0} />
                           <Metrica label="Plantões"     valor={p.totalPlantoes ?? 0} />
-                          {p.totalAvaliacoes > 0 && <Metrica label="Rating" valor={`★ ${p.rating.toFixed(1)}`} />}
+                          {p.totalAvaliacoes > 0 && <Metrica label="Rating" valor={p.rating.toFixed(1)} />}
                           {(p.saldoCarteira ?? 0) > 0 && <Metrica label="Carteira" valor={formatAOA(p.saldoCarteira!)} />}
                           {p.disponivelAgora && (
                             <span className="text-[10px] font-semibold text-[#0B3C74] bg-slate-50 px-2 py-0.5 rounded-full">
@@ -321,7 +321,7 @@ export default function AdminPessoas() {
                       {p.role === "CLINICA" && (
                         <>
                           <Metrica label="Plantões publicados" valor={p.totalPlantoesPublicados ?? 0} />
-                          {p.totalAvaliacoes > 0 && <Metrica label="Rating" valor={`★ ${p.rating.toFixed(1)}`} />}
+                          {p.totalAvaliacoes > 0 && <Metrica label="Rating" valor={p.rating.toFixed(1)} />}
                         </>
                       )}
                       {p.role === "PROPRIETARIO_SALA" && (
@@ -337,7 +337,7 @@ export default function AdminPessoas() {
                     href={profileLink(p)}
                     className="text-xs font-semibold text-[#0B3C74] hover:underline"
                   >
-                    Ver no painel →
+                    Ver no painel
                   </Link>
                 </div>
               </div>
@@ -352,7 +352,7 @@ export default function AdminPessoas() {
 function Metrica({ label, valor }: { label: string; valor: string | number }) {
   return (
     <div>
-      <p className="text-xs font-bold text-gray-800">{valor}</p>
+      <p className="flex items-center gap-1 text-xs font-bold text-gray-800">{label === "Rating" && <Star size={11} className="mf-icon-primary" aria-hidden="true" />}{valor}</p>
       <p className="text-[10px] text-gray-400">{label}</p>
     </div>
   );

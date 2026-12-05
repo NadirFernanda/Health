@@ -8,6 +8,12 @@ type InstallEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
+declare global {
+  interface Window {
+    medfreelaInstallPrompt?: InstallEvent | null;
+  }
+}
+
 export default function InstallAppButton() {
   const [installEvent, setInstallEvent] = useState<InstallEvent | null>(null);
   const [installed, setInstalled] = useState(false);
@@ -20,15 +26,21 @@ export default function InstallAppButton() {
     setInstalled(standalone);
     setIsIOS(/iPhone|iPad|iPod/.test(navigator.userAgent));
 
+    setInstallEvent(window.medfreelaInstallPrompt ?? null);
+
     const onInstall = (event: Event) => {
       event.preventDefault();
+      window.medfreelaInstallPrompt = event as InstallEvent;
       setInstallEvent(event as InstallEvent);
     };
-    const onInstalled = () => { setInstalled(true); setInstallEvent(null); };
+    const onAvailable = () => setInstallEvent(window.medfreelaInstallPrompt ?? null);
+    const onInstalled = () => { setInstalled(true); setInstallEvent(null); window.medfreelaInstallPrompt = null; };
     window.addEventListener("beforeinstallprompt", onInstall);
+    window.addEventListener("medfreela:installable", onAvailable);
     window.addEventListener("appinstalled", onInstalled);
     return () => {
       window.removeEventListener("beforeinstallprompt", onInstall);
+      window.removeEventListener("medfreela:installable", onAvailable);
       window.removeEventListener("appinstalled", onInstalled);
     };
   }, []);
@@ -37,9 +49,15 @@ export default function InstallAppButton() {
 
   async function handleInstall() {
     if (installEvent) {
-      await installEvent.prompt();
-      const choice = await installEvent.userChoice;
-      if (choice.outcome === "accepted") setInstallEvent(null);
+      try {
+        await installEvent.prompt();
+        await installEvent.userChoice;
+      } catch {
+        setShowHelp(true);
+      } finally {
+        window.medfreelaInstallPrompt = null;
+        setInstallEvent(null);
+      }
       return;
     }
     setShowHelp((current) => !current);
@@ -47,12 +65,12 @@ export default function InstallAppButton() {
 
   return (
     <div>
-      <button type="button" onClick={handleInstall} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#0B3C74] bg-white px-5 py-2.5 text-sm font-semibold text-[#0B3C74] hover:bg-slate-50">
-        <Download size={17} aria-hidden="true" /> {installEvent ? "Instalar aplicação" : "Como instalar"}
+      <button type="button" onClick={handleInstall} aria-expanded={showHelp} aria-controls="medfreela-install-help" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#0B3C74] bg-white px-5 py-2.5 text-sm font-semibold text-[#0B3C74] hover:bg-slate-50">
+        <Download size={17} aria-hidden="true" /> Instalar app
       </button>
       {showHelp && (
-        <p role="status" className="mt-3 max-w-md text-sm leading-6 text-gray-600">
-          {isIOS ? <><Share2 size={15} className="mr-1 inline" aria-hidden="true" /> No Safari, toque em Partilhar e escolha “Adicionar ao ecrã principal”.</> : "No menu do seu navegador, escolha “Instalar aplicação” ou “Adicionar ao ecrã principal”."}
+        <p id="medfreela-install-help" role="status" className="mt-3 max-w-md text-sm leading-6 text-gray-600">
+          {isIOS ? <><Share2 size={15} className="mr-1 inline" aria-hidden="true" /> Abra esta página no Safari, toque em Partilhar e escolha “Adicionar ao ecrã principal”.</> : "No menu do navegador, escolha “Instalar aplicação” ou “Adicionar ao ecrã principal”. Se essa opção não aparecer, tente no Chrome ou Edge."}
         </p>
       )}
     </div>

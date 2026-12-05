@@ -357,7 +357,7 @@ export default function BuscarPlantoes() {
       {!vistaCalendario && (loadingSugestoes || sugestoes.length > 0) && (
         <div className="px-4 pt-4">
           <div className="flex items-center gap-2 mb-2">
-            <Sparkles size={14} strokeWidth={2} className="text-[#00A99D]" />
+            <Sparkles size={14} strokeWidth={2} className="mf-icon-primary" />
             <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Sugeridos para Si</p>
           </div>
           {loadingSugestoes ? (
@@ -517,7 +517,7 @@ export default function BuscarPlantoes() {
           </div>
         ) : erro ? (
           <div className="flex flex-col items-center justify-center py-12 text-center gap-3">
-            <AlertCircle className="text-red-400" size={40} />
+            <AlertCircle className="mf-icon-danger" size={40} />
             <p className="text-sm text-gray-600">{erro}</p>
             <button
               onClick={() => setFiltroEsp(filtroEsp)}

@@ -9,7 +9,7 @@ import {
 
 const passos = [
   {
-    icon: <DoorOpen size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
+    icon: <DoorOpen size={40} strokeWidth={1.5} className="mf-icon-primary" />,
     titulo: "Bem-vindo ao MedFreela!",
     subtitulo: "Rentabilize as suas salas e consultórios",
     descricao:
@@ -21,7 +21,7 @@ const passos = [
     ],
   },
   {
-    icon: <Users size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
+    icon: <Users size={40} strokeWidth={1.5} className="mf-icon-primary" />,
     titulo: "Quem reserva as suas salas?",
     subtitulo: "Profissionais verificados pela plataforma",
     descricao:
@@ -33,7 +33,7 @@ const passos = [
     ],
   },
   {
-    icon: <CreditCard size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
+    icon: <CreditCard size={40} strokeWidth={1.5} className="mf-icon-primary" />,
     titulo: "Receba sem complicações",
     subtitulo: "Transferência bancária com confirmação manual",
     descricao:
@@ -45,7 +45,7 @@ const passos = [
     ],
   },
   {
-    icon: <PlusCircle size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
+    icon: <PlusCircle size={40} strokeWidth={1.5} className="mf-icon-primary" />,
     titulo: "Adicione a sua primeira sala",
     subtitulo: "Preencha os detalhes do seu espaço",
     descricao:
@@ -82,7 +82,7 @@ export default function BoasVindasConsultorio() {
           <div className="space-y-2">
             {atual.itens.map((item) => (
               <div key={item} className="flex items-center gap-2.5 text-sm text-gray-700">
-                <CheckCircle size={16} strokeWidth={2} className="text-[#00A99D] shrink-0" />
+                <CheckCircle size={16} strokeWidth={2} className="mf-icon-primary shrink-0" />
                 {item}
               </div>
             ))}
@@ -133,7 +133,7 @@ export default function BoasVindasConsultorio() {
             onClick={() => setPasso((p) => p - 1)}
             className="w-full text-center text-xs text-gray-300 mt-3 py-1"
           >
-            ← Passo anterior
+            Passo anterior
           </button>
         )}
       </div>

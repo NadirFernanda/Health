@@ -145,7 +145,7 @@ export default function ContaClinica() {
             >
               {logoUploading
                 ? <div className="w-3 h-3 border-2 border-[#0B3C74] border-t-transparent rounded-full animate-spin" />
-                : <Camera size={13} strokeWidth={2} className="text-[#0B3C74]" />
+                : <Camera size={13} strokeWidth={2} className="mf-icon-primary" />
               }
             </button>
             <input
@@ -201,7 +201,7 @@ export default function ContaClinica() {
               </span>
             )}
             <span className="inline-flex items-center gap-1 text-yellow-300 text-xs font-semibold">
-              <Star size={12} strokeWidth={1.75} className="fill-yellow-300" />
+              <Star size={12} strokeWidth={1.75} className="mf-icon-inverse fill-current" />
               {clinica.rating.toFixed(1)} ({clinica.totalAvaliacoes})
             </span>
           </div>
@@ -275,7 +275,7 @@ export default function ContaClinica() {
             {clinica.morada && (
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-blue-50 rounded-xl flex items-center justify-center shrink-0">
-                  <MapPin size={14} strokeWidth={1.75} className="text-[#0B3C74]" />
+                  <MapPin size={14} strokeWidth={1.75} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Morada</p>
@@ -286,7 +286,7 @@ export default function ContaClinica() {
             {clinica.contacto && (
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-green-50 rounded-xl flex items-center justify-center shrink-0">
-                  <Phone size={14} strokeWidth={1.75} className="text-green-600" />
+                  <Phone size={14} strokeWidth={1.75} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Contacto</p>
@@ -297,7 +297,7 @@ export default function ContaClinica() {
             {clinica.website && (
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-[#0B3C74]/5 rounded-xl flex items-center justify-center shrink-0">
-                  <Globe size={14} strokeWidth={1.75} className="text-[#0B3C74]" />
+                  <Globe size={14} strokeWidth={1.75} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Website</p>
@@ -326,7 +326,7 @@ export default function ContaClinica() {
       {!clinica.verified && clinica.estadoVerificacao !== "EM_ANALISE" && (
         <div className="mx-4 mb-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
           <div className="flex items-start gap-3">
-            <Lock size={22} strokeWidth={1.75} className="text-[#00A99D] shrink-0 mt-0.5" />
+            <Lock size={22} strokeWidth={1.75} className="mf-icon-primary shrink-0 mt-0.5" />
             <div className="flex-1">
               <p className="font-bold text-[#0B3C74] text-sm">
                 {clinica.estadoVerificacao === "REJEITADO" ? "Verificação rejeitada" : "Clínica não verificada"}
@@ -360,7 +360,7 @@ export default function ContaClinica() {
       {clinica.estadoVerificacao === "EM_ANALISE" && !clinica.verified && (
         <div className="mx-4 mb-3 bg-blue-50 border border-blue-200 rounded-2xl p-4">
           <div className="flex items-start gap-3">
-            <Clock size={20} strokeWidth={1.75} className="text-blue-500 shrink-0 mt-0.5" />
+            <Clock size={20} strokeWidth={1.75} className="mf-icon-primary shrink-0 mt-0.5" />
             <div className="flex-1">
               <p className="font-bold text-blue-800 text-sm">Verificação em análise</p>
               <p className="text-xs text-blue-600 mt-1 leading-5">Os documentos estão a ser analisados pela equipa MedFreela (até 7 dias úteis).</p>
@@ -378,7 +378,7 @@ export default function ContaClinica() {
           <div>
             <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Documentos</h3>
             <p className="text-sm text-green-600 font-semibold flex items-center gap-1">
-              <CheckCircle size={14} strokeWidth={2} className="text-green-500" /> Clínica verificada
+              <CheckCircle size={14} strokeWidth={2} className="mf-icon-success" /> Clínica verificada
             </p>
           </div>
           <ChevronRight size={16} strokeWidth={2} className="text-gray-400" />

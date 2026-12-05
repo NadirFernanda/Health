@@ -131,7 +131,7 @@ export default function TermosServico() {
           href="/legal/privacidade"
           className="block text-center text-sm text-[#0B3C74] font-semibold py-3"
         >
-          Ver Política de Privacidade →
+          Ver Política de Privacidade
         </Link>
       </div>
     </div>

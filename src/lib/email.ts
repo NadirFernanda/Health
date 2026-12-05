@@ -114,7 +114,7 @@ export async function sendCandidaturaAceiteEmail(
   if (!transport) return;
 
   const html = baseTemplate(`
-    <h2 style="margin:0 0 8px;font-size:20px;color:#111827;font-weight:700;">Candidatura Aceite! 🎉</h2>
+    <h2 style="margin:0 0 8px;font-size:20px;color:#111827;font-weight:700;">Candidatura aceite</h2>
     <p style="margin:0 0 16px;font-size:14px;color:#6b7280;line-height:1.6;">
       Olá <strong>${nomeProfissional}</strong>,<br/><br/>
       A sua candidatura ao plantão na <strong>${nomeClinica}</strong> foi aceite.<br/>
@@ -158,7 +158,7 @@ export async function sendPagamentoConfirmadoEmail(
   const valor = new Intl.NumberFormat("pt-AO", { style: "currency", currency: "AOA" }).format(valorAoa);
 
   const html = baseTemplate(`
-    <h2 style="margin:0 0 8px;font-size:20px;color:#111827;font-weight:700;">Pagamento Confirmado ✅</h2>
+    <h2 style="margin:0 0 8px;font-size:20px;color:#111827;font-weight:700;">Pagamento confirmado</h2>
     <p style="margin:0 0 16px;font-size:14px;color:#6b7280;line-height:1.6;">
       Olá <strong>${nomeProfissional}</strong>,<br/><br/>
       O seu pagamento de <strong style="color:#0B3C74;">${valor}</strong> foi confirmado e creditado na sua carteira MedFreela.
@@ -198,7 +198,7 @@ export async function sendVerificacaoAprovadaEmail(
   if (!transport) return;
 
   const html = baseTemplate(`
-    <h2 style="margin:0 0 8px;font-size:20px;color:#111827;font-weight:700;">Conta Verificada! ✅</h2>
+    <h2 style="margin:0 0 8px;font-size:20px;color:#111827;font-weight:700;">Conta verificada</h2>
     <p style="margin:0 0 24px;font-size:14px;color:#6b7280;line-height:1.6;">
       Olá <strong>${nome}</strong>,<br/><br/>
       A sua conta MedFreela foi verificada com sucesso. Agora tem acesso completo à plataforma e pode candidatar-se a plantões.

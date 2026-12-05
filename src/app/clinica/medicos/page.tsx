@@ -344,7 +344,7 @@ export default function ClinicaMedicos() {
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-1.5 flex-wrap min-w-0">
                           <p className="font-bold text-sm text-gray-900 truncate">{m.nome}</p>
-                          {m.verified && <BadgeCheck size={14} strokeWidth={2} className="text-[#00A99D] shrink-0" />}
+                          {m.verified && <BadgeCheck size={14} strokeWidth={2} className="mf-icon-primary shrink-0" />}
                         </div>
                         {m.disponivelAgora && (
                           <span className="text-[9px] font-bold px-2 py-1 bg-green-100 text-green-700 rounded-full shrink-0 whitespace-nowrap">
@@ -371,7 +371,7 @@ export default function ClinicaMedicos() {
                       {/* Stats */}
                       <div className="flex items-center gap-3 mt-2 pt-2 border-t border-gray-50">
                         <span className="flex items-center gap-1 text-yellow-500 text-xs font-semibold">
-                          <Star size={11} strokeWidth={1.75} fill="currentColor" />
+                          <Star size={11} strokeWidth={1.75} fill="currentColor" className="mf-icon-primary" />
                           {m.rating.toFixed(1)}
                           <span className="text-gray-300 font-normal">({m.totalAvaliacoes})</span>
                         </span>

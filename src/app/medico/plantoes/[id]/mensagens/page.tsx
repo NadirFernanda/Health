@@ -51,7 +51,7 @@ export default async function ChatMedicoPage({
           <div className="flex items-center gap-1.5">
             <p className="font-semibold text-gray-900 text-sm truncate">{outroNome}</p>
             {outroVerificado && (
-              <BadgeCheck size={13} strokeWidth={2} className="text-[#00A99D] shrink-0" />
+              <BadgeCheck size={13} strokeWidth={2} className="mf-icon-primary shrink-0" />
             )}
           </div>
           <p className="text-xs text-gray-400 truncate">

@@ -4,7 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import { TopBar } from "@/components/nav";
 import {
   Star, BadgeCheck, MapPin, Briefcase, Award, MessageCircle,
-  Clock, Stethoscope, Hash, Calendar, FileText, Download, ExternalLink,
+  Clock, Stethoscope, Hash, Calendar, FileText, Download, ExternalLink, CheckCircle2,
 } from "lucide-react";
 
 type Credencial = { tipo: string; comentario: string | null; estado: string; criadoEm: string };
@@ -27,7 +27,7 @@ function Stars({ nota, size = 13 }: { nota: number; size?: number }) {
     <span className="flex items-center gap-0.5">
       {Array.from({ length: 5 }).map((_, i) => (
         <Star key={i} size={size} strokeWidth={1.75}
-          className={i < Math.round(nota) ? "text-yellow-400 fill-yellow-400" : "text-gray-200 fill-gray-200"} />
+          className={i < Math.round(nota) ? "mf-icon-primary fill-current" : "text-gray-200 fill-gray-200"} />
       ))}
     </span>
   );
@@ -47,7 +47,7 @@ function InfoRow({ icon: Icon, label, value }: {
   return (
     <div className="flex items-center gap-3 py-2.5 border-b border-gray-50 last:border-0">
       <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
-        <Icon size={14} strokeWidth={1.75} className="text-[#0B3C74]" />
+        <Icon size={14} strokeWidth={1.75} className="mf-icon-primary" />
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-[10px] text-gray-400 uppercase tracking-wide">{label}</p>
@@ -220,7 +220,7 @@ export default function PerfilMedicoMedico() {
               {medico.credenciais.map((c, i) => (
                 <div key={i} className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center shrink-0 mt-0.5">
-                    <BadgeCheck size={14} strokeWidth={2} className="text-[#00A99D]" />
+                    <BadgeCheck size={14} strokeWidth={2} className="mf-icon-primary" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-gray-800">{c.tipo}</p>
@@ -246,14 +246,14 @@ export default function PerfilMedicoMedico() {
               </p>
               <div className="flex items-center gap-3 bg-gray-50 rounded-xl px-3 py-3">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isAprovado ? "bg-blue-50" : "bg-yellow-50"}`}>
-                  <FileText size={18} strokeWidth={1.5} className={isAprovado ? "text-[#0B3C74]" : "text-yellow-500"} />
+                  <FileText size={18} strokeWidth={1.5} className="mf-icon-primary" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-800">Curriculum Vitae</p>
                   <p className="text-[10px] mt-0.5">
                     {isAprovado
-                      ? <span className="text-green-600 font-semibold">✓ Verificado pela plataforma</span>
-                      : <span className="text-yellow-600 font-semibold">⏳ Em revisão</span>}
+                      ? <span className="inline-flex items-center gap-1 text-green-700 font-semibold"><CheckCircle2 size={12} aria-hidden="true" /> Verificado pela plataforma</span>
+                      : <span className="inline-flex items-center gap-1 text-amber-700 font-semibold"><Clock size={12} aria-hidden="true" /> Em revisão</span>}
                   </p>
                 </div>
                 <div className="flex gap-2 shrink-0">

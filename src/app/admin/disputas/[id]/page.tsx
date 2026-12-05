@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Send, ChevronLeft } from "lucide-react";
+import { Send, ChevronLeft, ArrowLeftRight } from "lucide-react";
 import Link from "next/link";
 
 const TIPO_LABELS: Record<string, string> = {
@@ -101,7 +101,7 @@ export default function AdminDisputaDetalhe() {
         <p className="text-sm font-bold text-gray-800">{TIPO_LABELS[disputa.tipo] ?? disputa.tipo}</p>
         <p className="text-xs text-gray-500">
           <span className="font-medium">{disputa.candidatura?.profissional?.nome}</span>
-          <span className="mx-1 text-gray-300">↔</span>
+          <ArrowLeftRight size={12} className="mx-1 inline mf-icon-primary" aria-hidden="true" />
           <span className="font-medium">{disputa.candidatura?.plantao?.clinica?.nome ?? "—"}</span>
         </p>
         <p className="text-xs text-gray-500">

@@ -143,17 +143,17 @@ function ReciboContent({ id }: { id: string }) {
             rejeitado ? "bg-red-100" : confirmado ? "bg-green-100" : "bg-slate-100"
           }`}>
             {rejeitado
-              ? <XCircle size={28} strokeWidth={1.5} className="text-red-400" />
+              ? <XCircle size={28} strokeWidth={1.5} className="mf-icon-danger" />
               : confirmado
-              ? <CheckCircle2 size={28} strokeWidth={1.5} className="text-green-500" />
-              : <Clock size={28} strokeWidth={1.5} className="text-teal-500" />}
+              ? <CheckCircle2 size={28} strokeWidth={1.5} className="mf-icon-success" />
+              : <Clock size={28} strokeWidth={1.5} className="mf-icon-primary" />}
           </div>
           <span className={`text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full ${
             rejeitado ? "bg-red-50 text-red-600" :
             confirmado ? "bg-green-50 text-green-700" :
             "bg-slate-50 text-[#0B3C74]"
           }`}>
-            {rejeitado ? "Rejeitado / Cancelado" : confirmado ? "✓ Confirmado" : "Aguarda Confirmação"}
+            {rejeitado ? "Rejeitado / Cancelado" : confirmado ? "Confirmado" : "Aguarda confirmação"}
           </span>
           <p className="text-xs text-gray-400 mt-2">{formatDateTime(recibo.pagoEm)}</p>
         </div>

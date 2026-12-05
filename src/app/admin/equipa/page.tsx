@@ -89,7 +89,7 @@ function actionLabel(action: string, detalhes: unknown): string {
     case "admin_disputa_atualizada":
       return `Disputa marcada como ${String(d.estado ?? "").toLowerCase()}`;
     case "admin_ticket_atualizado":
-      return `Ticket → ${String(d.estadoNovo ?? "").toLowerCase().replace("_", " ")}`;
+      return `Ticket: ${String(d.estadoNovo ?? "").toLowerCase().replace("_", " ")}`;
     case "admin_saque":
       return `Levantamento ${d.acao === "APROVAR" ? "aprovado" : "rejeitado"}`;
     default:
@@ -308,7 +308,7 @@ export default function EquipaPage() {
                 {/* Saques row (only if non-zero) */}
                 {(m.saquesAprovados + m.saquesRejeitados > 0) && (
                   <div className="flex items-center gap-1.5 mt-2 text-[11px] text-gray-500">
-                    <ArrowDownToLine size={12} strokeWidth={1.75} className="text-blue-500" />
+                    <ArrowDownToLine size={12} strokeWidth={1.75} className="mf-icon-primary" />
                     Levantamentos: {m.saquesAprovados} aprovados · {m.saquesRejeitados} rejeitados
                   </div>
                 )}

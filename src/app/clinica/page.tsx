@@ -132,38 +132,38 @@ export default async function ClinicaDashboard() {
       {/* Médicos + Suporte */}
       <div className="px-4 pt-3 space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0 lg:px-0 lg:pt-4">
         <Link href="/clinica/analytics" className="flex items-center gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-          <BarChart2 size={18} strokeWidth={1.75} className="text-emerald-600 shrink-0" />
+          <BarChart2 size={18} strokeWidth={1.75} className="mf-icon-primary shrink-0" />
           <div>
             <p className="font-bold text-sm text-emerald-800">Relatórios & Analytics</p>
-            <p className="text-xs text-emerald-600 mt-0.5">Taxa de preenchimento, candidaturas e especialidades →</p>
+            <p className="text-xs text-emerald-600 mt-0.5">Taxa de preenchimento, candidaturas e especialidades</p>
           </div>
         </Link>
         <Link href="/clinica/matching" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-          <Shuffle size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
+          <Shuffle size={18} strokeWidth={1.75} className="mf-icon-primary shrink-0" />
           <div>
             <p className="font-bold text-sm text-[#0B3C74]">Matching direto</p>
-            <p className="text-xs text-purple-500 mt-0.5">Convida um médico específico para o teu turno →</p>
+            <p className="text-xs text-purple-500 mt-0.5">Convida um médico específico para o teu turno</p>
           </div>
         </Link>
         <Link href="/clinica/medicos" className="flex items-center gap-3 bg-blue-50 border border-blue-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-          <Stethoscope size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
+          <Stethoscope size={18} strokeWidth={1.75} className="mf-icon-primary shrink-0" />
           <div>
             <p className="font-bold text-sm text-[#0B3C74]">Médicos Disponíveis</p>
-            <p className="text-xs text-blue-600 mt-0.5">Pesquisa e avalia médicos registados na plataforma →</p>
+            <p className="text-xs text-blue-600 mt-0.5">Pesquisa e avalia médicos registados na plataforma</p>
           </div>
         </Link>
         <Link href="/clinica/salas" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-          <DoorOpen size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
+          <DoorOpen size={18} strokeWidth={1.75} className="mf-icon-primary shrink-0" />
           <div>
             <p className="font-bold text-sm text-[#0B3C74]">Salas da clínica</p>
-            <p className="text-xs text-[#0B3C74] mt-0.5">Publica espaços e acompanha reservas →</p>
+            <p className="text-xs text-[#0B3C74] mt-0.5">Publica espaços e acompanha reservas</p>
           </div>
         </Link>
         <Link href="/support" className="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
           <HeadphonesIcon size={18} strokeWidth={1.75} className="text-gray-500 shrink-0" />
           <div>
             <p className="font-bold text-sm text-gray-700">Suporte</p>
-            <p className="text-xs text-gray-500 mt-0.5">Problema com a plataforma? Abre um ticket →</p>
+            <p className="text-xs text-gray-500 mt-0.5">Problema com a plataforma? Abre um ticket</p>
           </div>
         </Link>
       </div>

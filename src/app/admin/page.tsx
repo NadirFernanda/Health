@@ -144,26 +144,26 @@ export default function AdminDashboard() {
             <Link href="/admin/verificacao"
               className="flex items-center gap-3 bg-yellow-50 border border-yellow-200 rounded-2xl p-3 group">
               <div className="w-9 h-9 bg-yellow-100 rounded-xl flex items-center justify-center shrink-0">
-                <Clock size={17} strokeWidth={1.75} className="text-yellow-600" />
+                <Clock size={17} strokeWidth={1.75} className="mf-icon-warning" />
               </div>
               <div className="flex-1">
                 <p className="text-sm font-semibold text-yellow-800">{pendenteMedicos} médico(s) aguardam verificação</p>
                 <p className="text-xs text-yellow-600">Credenciais submetidas, análise em falta</p>
               </div>
-              <ChevronRight size={16} strokeWidth={2} className="text-yellow-500 group-hover:translate-x-0.5 transition-transform" />
+              <ChevronRight size={16} strokeWidth={2} className="mf-icon-primary group-hover:translate-x-0.5 transition-transform" />
             </Link>
           )}
           {pendenteClinicas > 0 && (
             <Link href="/admin/clinicas"
               className="flex items-center gap-3 bg-yellow-50 border border-yellow-200 rounded-2xl p-3 group">
               <div className="w-9 h-9 bg-yellow-100 rounded-xl flex items-center justify-center shrink-0">
-                <Clock size={17} strokeWidth={1.75} className="text-yellow-600" />
+                <Clock size={17} strokeWidth={1.75} className="mf-icon-warning" />
               </div>
               <div className="flex-1">
                 <p className="text-sm font-semibold text-yellow-800">{pendenteClinicas} clínica(s) aguardam verificação</p>
                 <p className="text-xs text-yellow-600">Documentos submetidos, análise em falta</p>
               </div>
-              <ChevronRight size={16} strokeWidth={2} className="text-yellow-500 group-hover:translate-x-0.5 transition-transform" />
+              <ChevronRight size={16} strokeWidth={2} className="mf-icon-primary group-hover:translate-x-0.5 transition-transform" />
             </Link>
           )}
         </div>
@@ -182,7 +182,7 @@ export default function AdminDashboard() {
             {transacoes.map((t) => (
               <div key={t.id} className="bg-white rounded-xl border border-gray-100 px-3 py-2.5 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-green-50">
-                  <TrendingUp size={15} strokeWidth={1.75} className="text-green-600" />
+                  <TrendingUp size={15} strokeWidth={1.75} className="mf-icon-success" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-semibold text-gray-900 truncate">{t.descricao}</p>

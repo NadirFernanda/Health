@@ -197,7 +197,7 @@ export default function AdminPagamentos() {
               {p.candidatura && (
                 <div className="bg-[#0B3C74]/5 rounded-xl p-3 space-y-1 text-xs text-gray-600">
                   <p className="flex items-center gap-1.5 font-semibold text-gray-800">
-                    <Stethoscope size={12} strokeWidth={1.75} className="text-[#0B3C74]/60" />
+                    <Stethoscope size={12} strokeWidth={1.75} className="mf-icon-primary/60" />
                     {p.candidatura.medicoNome} · {p.candidatura.medicoEspecialidade}
                   </p>
                   <p className="flex items-center gap-1.5">

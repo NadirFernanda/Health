@@ -183,7 +183,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
 
   if (loading) return (
     <div className="flex justify-center items-center min-h-screen">
-      <Loader2 size={28} className="animate-spin text-[#00A99D]" />
+      <Loader2 size={28} className="animate-spin mf-icon-primary" />
     </div>
   );
   if (!sala) return (
@@ -266,7 +266,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
               {sala.totalAvaliacoes > 0 ? sala.avaliacaoMedia.toFixed(1) : "–"}
             </p>
             <p className="text-teal-100 text-[10px] font-medium flex items-center justify-center gap-0.5">
-              <Star size={9} fill="currentColor" /> Rating
+              <Star size={9} fill="currentColor" className="mf-icon-inverse" /> Rating
             </p>
           </div>
           <div className="bg-white/10 border border-white/15 rounded-xl px-3 py-2.5 text-center">
@@ -292,7 +292,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
           {togglingDisp
             ? <Loader2 size={28} className="animate-spin text-gray-400" />
             : sala.disponivel
-              ? <ToggleRight size={36} strokeWidth={1.5} className="text-[#00A99D]" />
+              ? <ToggleRight size={36} strokeWidth={1.5} className="mf-icon-primary" />
               : <ToggleLeft size={36} strokeWidth={1.5} className="text-gray-400" />
           }
         </button>
@@ -302,7 +302,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
       {(loadingVistorias || vistorias.length > 0) && (
         <div className="mx-4 mt-3 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="flex items-center gap-2 px-4 py-3 bg-slate-50 border-b border-slate-200">
-            <ClipboardCheck size={15} strokeWidth={2} className="text-[#00A99D] shrink-0" />
+            <ClipboardCheck size={15} strokeWidth={2} className="mf-icon-primary shrink-0" />
             <h3 className="text-xs font-bold text-[#0B3C74] uppercase tracking-widest flex-1">
               Vistorias Pendentes
             </h3>
@@ -315,7 +315,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
 
           {loadingVistorias ? (
             <div className="flex items-center justify-center py-6">
-              <Loader2 size={20} className="animate-spin text-teal-400" />
+              <Loader2 size={20} className="animate-spin mf-icon-primary" />
             </div>
           ) : (
             <div className="divide-y divide-gray-50">
@@ -326,7 +326,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
                   className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-slate-50/60 transition-colors text-left"
                 >
                   <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
-                    <User size={16} strokeWidth={1.75} className="text-[#00A99D]" />
+                    <User size={16} strokeWidth={1.75} className="mf-icon-primary" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-bold text-gray-900 truncate">{v.profissional.nome}</p>
@@ -341,7 +341,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
                   </div>
                   <div className="shrink-0 text-right">
                     <p className="text-xs font-bold text-[#00A99D]">{formatAOA(v.valorTotal)}</p>
-                    <ChevronRight size={14} strokeWidth={2} className="text-teal-400 ml-auto mt-0.5" />
+                    <ChevronRight size={14} strokeWidth={2} className="mf-icon-primary ml-auto mt-0.5" />
                   </div>
                 </button>
               ))}
@@ -439,7 +439,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
           <div className="space-y-3 text-sm text-gray-700">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center shrink-0">
-                <DoorOpen size={14} strokeWidth={1.75} className="text-[#00A99D]" />
+                <DoorOpen size={14} strokeWidth={1.75} className="mf-icon-primary" />
               </div>
               <div>
                 <p className="text-xs text-gray-400">Tipo</p>
@@ -448,7 +448,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
             </div>
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-xl bg-[#0B3C74]/8 flex items-center justify-center shrink-0">
-                <Banknote size={14} strokeWidth={1.75} className="text-[#0B3C74]" />
+                <Banknote size={14} strokeWidth={1.75} className="mf-icon-primary" />
               </div>
               <div>
                 <p className="text-xs text-gray-400">Preço por hora</p>
@@ -457,7 +457,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
             </div>
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center shrink-0">
-                <Calendar size={14} strokeWidth={1.75} className="text-[#00A99D]" />
+                <Calendar size={14} strokeWidth={1.75} className="mf-icon-primary" />
               </div>
               <div>
                 <p className="text-xs text-gray-400">Reservas realizadas</p>
@@ -550,7 +550,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
             {/* Header */}
             <div className="flex items-start gap-3 px-5 pt-2 pb-4 border-b border-gray-100 shrink-0">
               <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
-                <ClipboardCheck size={18} strokeWidth={1.75} className="text-[#00A99D]" />
+                <ClipboardCheck size={18} strokeWidth={1.75} className="mf-icon-primary" />
               </div>
               <div className="flex-1 min-w-0">
                 <h2 className="text-base font-black text-gray-900">Vistoria da Sala</h2>

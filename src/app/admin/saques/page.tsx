@@ -118,7 +118,7 @@ export default function AdminSaques() {
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <Loader2 size={24} className="animate-spin text-[#0B3C74]" />
+          <Loader2 size={24} className="animate-spin mf-icon-primary" />
         </div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-12 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100">

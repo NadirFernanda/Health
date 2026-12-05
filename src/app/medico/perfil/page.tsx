@@ -263,7 +263,7 @@ export default function PerfilMedico() {
             >
               {fotoUploading
                 ? <div className="w-3 h-3 border-2 border-[#0B3C74] border-t-transparent rounded-full animate-spin" />
-                : <Camera size={13} strokeWidth={2} className="text-[#0B3C74]" />
+                : <Camera size={13} strokeWidth={2} className="mf-icon-primary" />
               }
             </button>
             <input
@@ -348,7 +348,7 @@ export default function PerfilMedico() {
               </span>
             )}
             <span className="inline-flex items-center gap-1 text-yellow-300 text-xs font-semibold">
-              <Star size={12} strokeWidth={1.75} className="fill-yellow-300" />
+              <Star size={12} strokeWidth={1.75} className="mf-icon-inverse fill-current" />
               {perfil.rating.toFixed(1)} ({perfil.totalAvaliacoes})
             </span>
             <span className="inline-flex items-center gap-1 text-blue-200 text-xs">
@@ -380,7 +380,7 @@ export default function PerfilMedico() {
         </div>
         <button onClick={toggleDisponivel} className="shrink-0">
           {perfil.disponivelAgora
-            ? <ToggleRight size={36} strokeWidth={1.5} className="text-green-500" />
+            ? <ToggleRight size={36} strokeWidth={1.5} className="mf-icon-success" />
             : <ToggleLeft size={36} strokeWidth={1.5} className="text-gray-300" />
           }
         </button>
@@ -445,7 +445,7 @@ export default function PerfilMedico() {
             {perfil.numeroOrdem && (
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-blue-50 rounded-xl flex items-center justify-center shrink-0">
-                  <ClipboardList size={14} strokeWidth={1.75} className="text-[#0B3C74]" />
+                  <ClipboardList size={14} strokeWidth={1.75} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Nº Ordem</p>
@@ -456,7 +456,7 @@ export default function PerfilMedico() {
             {perfil.numeroSinome && (
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-blue-50 rounded-xl flex items-center justify-center shrink-0">
-                  <ClipboardList size={14} strokeWidth={1.75} className="text-[#0B3C74]" />
+                  <ClipboardList size={14} strokeWidth={1.75} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Carteira Profissional (SINOME)</p>
@@ -466,7 +466,7 @@ export default function PerfilMedico() {
             )}
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-[#0B3C74]/5 rounded-xl flex items-center justify-center shrink-0">
-                <Stethoscope size={14} strokeWidth={1.75} className="text-[#0B3C74]" />
+                <Stethoscope size={14} strokeWidth={1.75} className="mf-icon-primary" />
               </div>
               <div>
                 <p className="text-xs text-gray-400">Especialidade</p>
@@ -479,7 +479,7 @@ export default function PerfilMedico() {
             {perfil.anosExperiencia > 0 && (
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-slate-50 rounded-xl flex items-center justify-center shrink-0">
-                  <Award size={14} strokeWidth={1.75} className="text-[#00A99D]" />
+                  <Award size={14} strokeWidth={1.75} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Experiência</p>
@@ -489,7 +489,7 @@ export default function PerfilMedico() {
             )}
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-green-50 rounded-xl flex items-center justify-center shrink-0">
-                <MapPin size={14} strokeWidth={1.75} className="text-green-600" />
+                <MapPin size={14} strokeWidth={1.75} className="mf-icon-primary" />
               </div>
               <div>
                 <p className="text-xs text-gray-400">Localização</p>
@@ -517,7 +517,7 @@ export default function PerfilMedico() {
       {perfil.estadoVerificacao === "PENDENTE" && (
         <div className="mx-4 mb-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
           <div className="flex items-start gap-3">
-            <Lock size={22} strokeWidth={1.75} className="text-[#00A99D] shrink-0 mt-0.5" />
+            <Lock size={22} strokeWidth={1.75} className="mf-icon-primary shrink-0 mt-0.5" />
             <div className="flex-1">
               <p className="font-bold text-[#0B3C74] text-sm">Perfil por verificar</p>
               <p className="text-xs text-[#00A99D] mt-1 leading-5">
@@ -542,7 +542,7 @@ export default function PerfilMedico() {
       {perfil.estadoVerificacao === "EM_ANALISE" && (
         <div className="mx-4 mb-3 bg-yellow-50 border border-yellow-200 rounded-2xl p-4">
           <div className="flex items-start gap-3">
-            <Clock size={22} strokeWidth={1.75} className="text-yellow-600 shrink-0 mt-0.5" />
+            <Clock size={22} strokeWidth={1.75} className="mf-icon-warning shrink-0 mt-0.5" />
             <div className="flex-1">
               <p className="font-bold text-yellow-800 text-sm">Verificação em análise</p>
               <p className="text-xs text-yellow-700 mt-1 leading-5">
@@ -556,7 +556,7 @@ export default function PerfilMedico() {
       {perfil.estadoVerificacao === "REJEITADO" && (
         <div className="mx-4 mb-3 bg-red-50 border border-red-200 rounded-2xl p-4">
           <div className="flex items-start gap-3">
-            <XCircle size={22} strokeWidth={1.75} className="text-red-500 shrink-0 mt-0.5" />
+            <XCircle size={22} strokeWidth={1.75} className="mf-icon-danger shrink-0 mt-0.5" />
             <div className="flex-1">
               <p className="font-bold text-red-800 text-sm">Verificação recusada</p>
               {perfil.rejeicaoMotivo && (

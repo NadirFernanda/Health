@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Send, AlertTriangle, CheckCircle2, XCircle, Clock } from "lucide-react";
+import { Send, AlertTriangle, CheckCircle2, XCircle, Clock, ArrowLeftRight } from "lucide-react";
 
 interface Mensagem {
   id: string;
@@ -99,7 +99,7 @@ export function DisputaThread({ disputaId, currentUserId }: DisputaThreadProps) 
           </span>
         </div>
         <p className="text-xs text-gray-500">
-          {disputa.medicoNome} ↔ {disputa.clinicaNome}
+          {disputa.medicoNome} <ArrowLeftRight size={12} className="mx-1 inline mf-icon-primary" aria-hidden="true" /> {disputa.clinicaNome}
         </p>
         <p className="text-xs text-gray-600 bg-gray-50 rounded-xl px-3 py-2">{disputa.descricao}</p>
 

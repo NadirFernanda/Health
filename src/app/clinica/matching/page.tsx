@@ -144,7 +144,7 @@ export default function ClinicaMatching() {
                         {resultados.map((r) => (
                           <button key={r.id} onClick={() => { setSelecionado(r); setSearchQ(""); setResultados([]); setForm((f) => ({ ...f, especialidade: r.especialidade })); }}
                             className="w-full text-left px-3 py-2.5 hover:bg-gray-50 flex items-center gap-2 text-sm border-b border-gray-50 last:border-0">
-                            <UserCheck size={14} className="text-[#00A99D] shrink-0" />
+                            <UserCheck size={14} className="mf-icon-primary shrink-0" />
                             <div>
                               <p className="font-semibold text-gray-800">{r.nome}</p>
                               <p className="text-xs text-gray-400">{r.especialidade} · {r.cidade ?? "Angola"}</p>
@@ -156,7 +156,7 @@ export default function ClinicaMatching() {
                   </div>
                 ) : (
                   <div className="flex items-center gap-2 mb-3 bg-[#0B3C74]/5 rounded-xl px-3 py-2.5">
-                    <UserCheck size={14} className="text-[#0B3C74] shrink-0" />
+                    <UserCheck size={14} className="mf-icon-primary shrink-0" />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-[#0B3C74] truncate">{selecionado.nome}</p>
                       <p className="text-xs text-gray-500">{selecionado.especialidade}</p>

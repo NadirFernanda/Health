@@ -117,7 +117,7 @@ export default function FluxoCaixa() {
             <div className="bg-white rounded-2xl border border-gray-100 p-4">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-7 h-7 rounded-lg bg-[#00A99D]/10 flex items-center justify-center">
-                  <TrendingUp size={13} className="text-[#00A99D]" />
+                  <TrendingUp size={13} className="mf-icon-primary" />
                 </div>
                 <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">Receita Bruta</p>
               </div>
@@ -127,7 +127,7 @@ export default function FluxoCaixa() {
             <div className="bg-white rounded-2xl border border-gray-100 p-4">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-7 h-7 rounded-lg bg-[#0B3C74]/10 flex items-center justify-center">
-                  <Percent size={13} className="text-[#0B3C74]" />
+                  <Percent size={13} className="mf-icon-primary" />
                 </div>
                 <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">Comissão</p>
               </div>
@@ -137,7 +137,7 @@ export default function FluxoCaixa() {
             <div className="bg-white rounded-2xl border border-gray-100 p-4">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-7 h-7 rounded-lg bg-[#0B3C74]/5 flex items-center justify-center">
-                  <Banknote size={13} className="text-[#0B3C74]" />
+                  <Banknote size={13} className="mf-icon-primary" />
                 </div>
                 <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">Pago a Profissionais</p>
               </div>
@@ -147,7 +147,7 @@ export default function FluxoCaixa() {
             <div className="bg-white rounded-2xl border border-gray-100 p-4">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center">
-                  <TrendingDown size={13} className="text-red-400" />
+                  <TrendingDown size={13} className="mf-icon-danger" />
                 </div>
                 <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide">Levantamentos</p>
               </div>

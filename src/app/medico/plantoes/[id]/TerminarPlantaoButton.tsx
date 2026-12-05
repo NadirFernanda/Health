@@ -37,7 +37,7 @@ export default function TerminarPlantaoButton({ plantaoId }: { plantaoId: string
   return (
     <div className="bg-green-50 border border-green-200 rounded-2xl p-4 space-y-3">
       <div className="flex items-start gap-2 text-sm text-green-800">
-        <AlertTriangle size={16} strokeWidth={2} className="shrink-0 mt-0.5 text-green-600" />
+        <AlertTriangle size={16} strokeWidth={2} className="shrink-0 mt-0.5 mf-icon-warning" />
         <p>Confirmas que o plantão foi concluído? A clínica será notificada para liberar o teu pagamento.</p>
       </div>
       {error && <p className="text-xs text-red-500">{error}</p>}

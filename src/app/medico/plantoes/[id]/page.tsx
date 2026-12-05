@@ -114,17 +114,17 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
 
           <div className="mt-4 flex items-center gap-3 flex-wrap">
             <div className="bg-white/10 border border-white/20 rounded-xl px-3 py-1.5 flex items-center gap-1.5">
-              <Banknote size={13} strokeWidth={1.75} className="text-teal-200" />
+              <Banknote size={13} strokeWidth={1.75} className="mf-icon-inverse" />
               <span className="text-white font-bold text-sm">{formatAOA(plantao.valorKwanzas)}</span>
             </div>
             <div className="bg-white/10 border border-white/20 rounded-xl px-3 py-1.5 flex items-center gap-1.5">
-              <Users size={12} strokeWidth={1.75} className="text-teal-200" />
+              <Users size={12} strokeWidth={1.75} className="mf-icon-inverse" />
               <span className="text-white text-xs font-semibold">
                 {plantao.vagasPreenchidas}/{plantao.vagas} vagas
               </span>
             </div>
             <div className="bg-white/10 border border-white/20 rounded-xl px-3 py-1.5 flex items-center gap-1.5">
-              <CheckCircle2 size={12} strokeWidth={1.75} className="text-teal-200" />
+              <CheckCircle2 size={12} strokeWidth={1.75} className="mf-icon-inverse" />
               <span className="text-white text-xs font-semibold">{candidaturas.length} candidato{candidaturas.length !== 1 ? "s" : ""}</span>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <p className="font-bold text-gray-900 text-sm">{c.profissional.nome}</p>
                         {c.profissional.verified && (
-                          <BadgeCheck size={14} strokeWidth={2} className="text-[#00A99D] shrink-0" />
+                          <BadgeCheck size={14} strokeWidth={2} className="mf-icon-primary shrink-0" />
                         )}
                         <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${est.cls}`}>
                           {est.label}
@@ -165,7 +165,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
                       <p className="text-xs text-gray-500 mt-0.5">{c.profissional.especialidade}</p>
                       <div className="flex items-center gap-2 mt-1">
                         <span className="text-teal-500 text-xs inline-flex items-center gap-0.5">
-                          <Star size={10} strokeWidth={1.75} fill="currentColor" />
+                          <Star size={10} strokeWidth={1.75} fill="currentColor" className="mf-icon-primary" />
                           {c.profissional.rating.toFixed(1)}
                         </span>
                         <span className="text-gray-300 text-xs">·</span>
@@ -214,7 +214,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
                     )}
                     {c.estado === "CONTRATO_PENDENTE" && (
                       <span className="flex-1 flex items-center justify-center text-xs text-blue-600 font-semibold bg-blue-50 rounded-xl py-2.5 gap-1">
-                        ⏳ A aguardar assinatura
+                        <Clock size={13} aria-hidden="true" /> A aguardar assinatura
                       </span>
                     )}
                   </div>
@@ -297,7 +297,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
             <div className="flex items-center gap-1.5">
               <h2 className="text-white font-bold text-base leading-tight truncate">{publisherName}</h2>
               {publisherVerified && (
-                <BadgeCheck size={15} strokeWidth={2} className="text-teal-200 shrink-0" />
+                <BadgeCheck size={15} strokeWidth={2} className="mf-icon-inverse shrink-0" />
               )}
             </div>
             {clinica ? (
@@ -307,7 +307,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
                   {clinica.cidade}, {clinica.provincia}
                 </p>
                 <p className="flex items-center gap-1 text-teal-300 text-xs mt-0.5">
-                  <Star size={10} strokeWidth={1.75} fill="currentColor" />
+                  <Star size={10} strokeWidth={1.75} fill="currentColor" className="mf-icon-inverse" />
                   {clinica.rating.toFixed(1)} · {clinica.totalAvaliacoes} avaliações
                 </p>
               </>
@@ -360,7 +360,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
       {plantao.estado === "EM_ANDAMENTO" && (
         <div className="mx-4 mt-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
-            <Activity size={16} strokeWidth={2} className="text-[#00A99D]" />
+            <Activity size={16} strokeWidth={2} className="mf-icon-primary" />
           </div>
           <div>
             <p className="text-sm font-bold text-[#0B3C74]">Plantão em andamento</p>
@@ -371,7 +371,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
       {plantao.estado === "CONCLUIDO" && (
         <div className="mx-4 mt-3 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
-            <Trophy size={16} strokeWidth={2} className="text-emerald-600" />
+            <Trophy size={16} strokeWidth={2} className="mf-icon-success" />
           </div>
           <div>
             <p className="text-sm font-bold text-emerald-700">Plantão concluído</p>
@@ -401,7 +401,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
         <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Horário</h3>
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-[#0B3C74]/8 flex items-center justify-center shrink-0">
-            <Calendar size={14} strokeWidth={1.75} className="text-[#0B3C74]" />
+            <Calendar size={14} strokeWidth={1.75} className="mf-icon-primary" />
           </div>
           <div>
             <p className="text-xs text-gray-400">Data</p>
@@ -410,7 +410,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
         </div>
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center shrink-0">
-            <Clock size={14} strokeWidth={1.75} className="text-[#00A99D]" />
+            <Clock size={14} strokeWidth={1.75} className="mf-icon-primary" />
           </div>
           <div>
             <p className="text-xs text-gray-400">Horário</p>
@@ -469,7 +469,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
                 CANDIDATAR-ME
               </Link>
               <p className="text-center text-xs text-gray-400 flex items-center justify-center gap-1">
-                <AlertTriangle size={11} strokeWidth={2} className="text-teal-400" />
+                <AlertTriangle size={11} strokeWidth={2} className="mf-icon-warning" />
                 Só médicos com perfil verificado podem candidatar-se
               </p>
             </>
@@ -480,7 +480,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
             <>
               <div className="bg-blue-50 border border-blue-100 rounded-2xl px-4 py-3 flex items-start gap-3">
                 <div className="w-8 h-8 rounded-xl bg-blue-100 flex items-center justify-center shrink-0 mt-0.5">
-                  <FileText size={15} strokeWidth={2} className="text-blue-600" />
+                  <FileText size={15} strokeWidth={2} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-blue-800">Contrato para assinar</p>
@@ -513,7 +513,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
             <>
               <div className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
-                  <CheckCircle2 size={15} strokeWidth={2} className="text-[#00A99D]" />
+                  <CheckCircle2 size={15} strokeWidth={2} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-[#0B3C74]">Candidatura enviada</p>
@@ -540,7 +540,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
             <>
               <div className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
-                  <Activity size={15} strokeWidth={2} className="text-[#00A99D]" />
+                  <Activity size={15} strokeWidth={2} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-[#0B3C74]">Estás de plantão agora!</p>
@@ -569,7 +569,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
             <>
               <div className="bg-emerald-50 border border-emerald-100 rounded-2xl px-4 py-3 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
-                  <Trophy size={15} strokeWidth={2} className="text-emerald-600" />
+                  <Trophy size={15} strokeWidth={2} className="mf-icon-success" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-emerald-700">Plantão concluído!</p>
@@ -595,7 +595,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
             <>
               <div className="bg-emerald-50 border border-emerald-100 rounded-2xl px-4 py-3 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0">
-                  <CheckCircle2 size={15} strokeWidth={2} className="text-emerald-600" />
+                  <CheckCircle2 size={15} strokeWidth={2} className="mf-icon-success" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-emerald-700">Candidatura aceite!</p>
@@ -624,7 +624,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
             <>
               <div className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
-                  <Trophy size={15} strokeWidth={2} className="text-[#0B3C74]" />
+                  <Trophy size={15} strokeWidth={2} className="mf-icon-primary" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-[#0B3C74]">Plantão terminado!</p>
@@ -649,7 +649,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
           {candidatura?.estado === "RECUSADO" && (
             <div className="bg-red-50 border border-red-100 rounded-2xl px-4 py-3 flex items-center gap-3">
               <div className="w-8 h-8 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
-                <XCircleIcon size={15} strokeWidth={2} className="text-red-500" />
+                <XCircleIcon size={15} strokeWidth={2} className="mf-icon-danger" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-red-600">Candidatura não seleccionada</p>

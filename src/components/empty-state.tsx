@@ -13,7 +13,7 @@ export function EmptyState({ icon: Icon, title, description, actionLabel, onActi
   return (
     <div className="flex flex-col items-center justify-center py-14 px-6 text-center">
       <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-4">
-        <Icon size={28} strokeWidth={1.5} className="text-[#0B3C74]" />
+        <Icon size={28} strokeWidth={1.5} className="mf-icon-primary" />
       </div>
       <p className="font-semibold text-gray-800 text-sm">{title}</p>
       <p className="text-gray-400 text-xs mt-1.5 leading-5 max-w-[240px]">{description}</p>

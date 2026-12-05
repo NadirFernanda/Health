@@ -24,7 +24,7 @@ export function MetodoPagamentoSelector({
         aria-pressed={value === "TRANSFERENCIA_BANCARIA"}
         className="w-full flex items-center gap-3 p-3 rounded-xl border-2 border-[#0B3C74] bg-blue-50 text-left"
       >
-        <Landmark size={20} strokeWidth={1.75} className="text-[#0B3C74]" />
+        <Landmark size={20} strokeWidth={1.75} className="mf-icon-primary" />
         <span>
           <span className="block font-semibold text-sm text-gray-900">Transferência bancária</span>
           <span className="block text-xs text-gray-500">Confirmação manual após verificação do pagamento</span>

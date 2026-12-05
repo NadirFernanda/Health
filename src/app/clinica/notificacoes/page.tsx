@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useState } from "react";
 import { TopBar } from "@/components/nav";
 import { useRouter } from "next/navigation";
@@ -137,7 +137,7 @@ export default function NotificacoesClinica() {
 
       {pushPermission === "default" && (
         <div className="mx-4 mt-3 flex items-start gap-3 bg-blue-50 border border-blue-100 rounded-2xl px-4 py-3">
-          <BellRing size={18} className="text-blue-500 shrink-0 mt-0.5" strokeWidth={1.75} />
+          <BellRing size={18} className="mf-icon-primary shrink-0 mt-0.5" strokeWidth={1.75} />
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold text-blue-800">Recebe alertas de novas candidaturas</p>
             <p className="text-xs text-blue-600 mt-0.5">Ativa para ser notificado quando um médico se candidatar.</p>

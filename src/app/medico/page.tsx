@@ -140,46 +140,46 @@ export default async function MedicoDashboard() {
         <Link href="/medico/candidaturas" className="flex items-center justify-between bg-[#0B3C74]/5 border border-[#0B3C74]/20 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
           <div>
             <p className="font-bold text-sm text-[#0B3C74]">As minhas candidaturas</p>
-            <p className="text-xs text-[#0B3C74]/70 mt-0.5">Ver todos os plantões aos quais te candidataste →</p>
+            <p className="text-xs text-[#0B3C74]/70 mt-0.5">Ver todos os plantões aos quais te candidataste</p>
           </div>
         </Link>
         <Link href="/medico/publicar-plantao" className="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
           <div>
             <p className="font-bold text-sm text-[#0B3C74]">Tens um plantão que não podes fazer?</p>
-            <p className="text-xs text-[#00A99D] mt-0.5">Publica a vaga e paga um substituto →</p>
+            <p className="text-xs text-[#00A99D] mt-0.5">Publica a vaga e paga um substituto</p>
           </div>
         </Link>
         <Link href="/medico/plantoes" className="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
           <div>
             <p className="font-bold text-sm text-blue-800">Os meus plantões publicados</p>
-            <p className="text-xs text-blue-600 mt-0.5">Ver vagas que publicaste e as candidaturas →</p>
+            <p className="text-xs text-blue-600 mt-0.5">Ver vagas que publicaste e as candidaturas</p>
           </div>
         </Link>
         <Link href="/medico/minhas-reservas" className="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
           <div>
             <p className="font-bold text-sm text-[#0B3C74]">Minhas Reservas de Salas</p>
-            <p className="text-xs text-[#0B3C74] mt-0.5">Ver e gerir as tuas reservas de consultórios →</p>
+            <p className="text-xs text-[#0B3C74] mt-0.5">Ver e gerir as tuas reservas de consultórios</p>
           </div>
         </Link>
         <Link href="/medico/agenda" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-          <CalendarDays size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
+          <CalendarDays size={18} strokeWidth={1.75} className="mf-icon-primary shrink-0" />
           <div>
             <p className="font-bold text-sm text-[#0B3C74]">Agenda</p>
-            <p className="text-xs text-indigo-500 mt-0.5">Ver os teus plantões e reservas num calendário →</p>
+            <p className="text-xs text-indigo-500 mt-0.5">Ver os teus plantões e reservas num calendário</p>
           </div>
         </Link>
         <Link href="/medico/matching" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-          <Shuffle size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
+          <Shuffle size={18} strokeWidth={1.75} className="mf-icon-primary shrink-0" />
           <div>
             <p className="font-bold text-sm text-[#0B3C74]">Matching direto</p>
-            <p className="text-xs text-purple-500 mt-0.5">Convida um colega substituto ou reserva uma sala específica →</p>
+            <p className="text-xs text-purple-500 mt-0.5">Convida um colega substituto ou reserva uma sala específica</p>
           </div>
         </Link>
         <Link href="/support" className="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
           <HeadphonesIcon size={18} strokeWidth={1.75} className="text-gray-500 shrink-0" />
           <div>
             <p className="font-bold text-sm text-gray-700">Suporte</p>
-            <p className="text-xs text-gray-500 mt-0.5">Abre um ticket para a nossa equipa de suporte →</p>
+            <p className="text-xs text-gray-500 mt-0.5">Abre um ticket para a nossa equipa de suporte</p>
           </div>
         </Link>
       </div>

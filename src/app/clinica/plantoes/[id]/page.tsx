@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { TopBar } from "@/components/nav";
 import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
-import { Calendar, BadgeCheck, Star, MessageCircle, Users, CheckCircle2 } from "lucide-react";
+import { Calendar, BadgeCheck, Star, MessageCircle, Users, CheckCircle2, Clock } from "lucide-react";
 import CandidaturaActions from "./CandidaturaActions";
 import { DisputaClinicaButton } from "./DisputaClinicaButton";
 import LiberarPagamentoButton from "./LiberarPagamentoButton";
@@ -158,7 +158,7 @@ export default async function DetalhePlantaoClinica({
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <p className="font-bold text-gray-900 text-sm truncate">{c.profissional.nome}</p>
                     {c.profissional.verified && (
-                      <BadgeCheck size={14} strokeWidth={2} className="text-[#00A99D] shrink-0" />
+                      <BadgeCheck size={14} strokeWidth={2} className="mf-icon-primary shrink-0" />
                     )}
                     <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${est.cls}`}>
                       {est.label}
@@ -167,7 +167,7 @@ export default async function DetalhePlantaoClinica({
                   <p className="text-xs text-gray-500 mt-0.5">{c.profissional.especialidade}</p>
                   <div className="flex items-center gap-2 mt-1">
                     <span className="text-yellow-500 text-xs inline-flex items-center gap-0.5">
-                      <Star size={11} strokeWidth={1.75} fill="currentColor" />
+                      <Star size={11} strokeWidth={1.75} fill="currentColor" className="mf-icon-primary" />
                       {c.profissional.rating.toFixed(1)}
                     </span>
                     <span className="text-gray-300 text-xs">·</span>
@@ -218,7 +218,7 @@ export default async function DetalhePlantaoClinica({
                 )}
                 {c.estado === "CONTRATO_PENDENTE" && (
                   <span className="flex-1 flex items-center justify-center text-xs text-blue-600 font-semibold bg-blue-50 rounded-xl py-2.5 gap-1">
-                    ⏳ A aguardar assinatura
+                    <Clock size={13} aria-hidden="true" /> A aguardar assinatura
                   </span>
                 )}
                 {c.estado === "ACEITE" && (

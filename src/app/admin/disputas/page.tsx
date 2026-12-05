@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2, XCircle, Clock, ChevronRight, Search } from "lucide-react";
+import { AlertTriangle, CheckCircle2, XCircle, Clock, ChevronRight, Search, ArrowLeftRight } from "lucide-react";
 import Link from "next/link";
 
 type Filtro = "TODAS" | "ABERTA" | "EM_ANALISE" | "RESOLVIDA" | "ENCERRADA";
@@ -141,7 +141,7 @@ export default function AdminDisputasPage() {
                   </div>
                   <p className="text-xs text-gray-600 mt-1.5">
                     <span className="font-medium">{d.medicoNome}</span>
-                    <span className="text-gray-400 mx-1">↔</span>
+                    <ArrowLeftRight size={12} className="mx-1 inline mf-icon-primary" aria-hidden="true" />
                     <span className="font-medium">{d.clinicaNome}</span>
                   </p>
                   <p className="text-xs text-gray-400 mt-0.5">

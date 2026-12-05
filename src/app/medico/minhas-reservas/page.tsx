@@ -98,7 +98,7 @@ function ReservaCard({
       <div className="px-4 pt-4 pb-3 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-xl bg-[#0B3C74]/8 flex items-center justify-center shrink-0">
-            <Building2 size={18} strokeWidth={1.75} className="text-[#0B3C74]" />
+            <Building2 size={18} strokeWidth={1.75} className="mf-icon-primary" />
           </div>
           <div className="min-w-0">
             <p className="font-bold text-sm text-gray-900 truncate">{r.sala.clinica.nome}</p>
@@ -134,7 +134,7 @@ function ReservaCard({
         </div>
 
         <div className="flex items-center gap-1.5">
-          <Banknote size={14} strokeWidth={1.75} className="text-[#00A99D]" />
+          <Banknote size={14} strokeWidth={1.75} className="mf-icon-primary" />
           <span className="text-base font-bold text-[#00A99D]">{formatAOA(r.valorTotal)}</span>
         </div>
 
@@ -156,7 +156,7 @@ function ReservaCard({
         {/* Aguardando vistoria notice */}
         {r.estado === "AGUARDANDO_VISTORIA" && (
           <div className="flex items-start gap-2 bg-blue-50 border border-blue-100 rounded-xl px-3 py-2.5">
-            <Search size={13} strokeWidth={2} className="text-blue-600 shrink-0 mt-0.5" />
+            <Search size={13} strokeWidth={2} className="mf-icon-primary shrink-0 mt-0.5" />
             <div className="text-xs text-blue-700">
               <p className="font-bold">Sessão terminada</p>
               <p className="mt-0.5 text-blue-500">O consultório está a verificar o estado da sala. O pagamento será libertado após a confirmação.</p>
@@ -167,7 +167,7 @@ function ReservaCard({
         {/* Disputa notice */}
         {r.estado === "DISPUTA_SALA" && (
           <div className="flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
-            <AlertTriangle size={13} strokeWidth={2} className="text-[#00A99D] shrink-0 mt-0.5" />
+            <AlertTriangle size={13} strokeWidth={2} className="mf-icon-primary shrink-0 mt-0.5" />
             <div className="text-xs text-[#0B3C74]">
               <p className="font-bold">Disputa aberta</p>
               <p className="mt-0.5 text-[#00A99D]">O consultório reportou um problema durante a vistoria. A equipa MedFreela irá contactá-lo.</p>
@@ -206,7 +206,7 @@ function ReservaCard({
             href={`/medico/salas/${r.sala.id}/avaliar?reserva=${r.id}`}
             className="flex-1 text-center text-xs font-semibold text-[#0B3C74] border border-slate-200 bg-slate-50 py-2.5 rounded-xl active:opacity-80 transition-opacity inline-flex items-center justify-center gap-1"
           >
-            <Star size={12} strokeWidth={1.75} fill="currentColor" /> Avaliar Sala
+            <Star size={12} strokeWidth={1.75} fill="currentColor" className="mf-icon-primary" /> Avaliar Sala
           </Link>
         )}
       </div>
@@ -354,7 +354,7 @@ export default function MinhasReservas() {
       <div className="px-4 pt-4 space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {loading ? (
           <div className="flex justify-center py-20">
-            <Loader2 size={28} className="animate-spin text-[#0B3C74]" />
+            <Loader2 size={28} className="animate-spin mf-icon-primary" />
           </div>
         ) : filtradas.length === 0 ? (
           <div className="text-center py-16 text-gray-400">
@@ -369,7 +369,7 @@ export default function MinhasReservas() {
                 href="/medico/salas"
                 className="mt-4 inline-block text-xs font-semibold text-[#0B3C74] bg-[#0B3C74]/10 px-4 py-2 rounded-xl"
               >
-                Explorar salas disponíveis →
+                Explorar salas disponíveis
               </Link>
             )}
           </div>

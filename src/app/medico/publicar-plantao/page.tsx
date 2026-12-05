@@ -213,7 +213,7 @@ export default function PublicarPlantaoMedico() {
                 className="w-full flex items-center gap-3 bg-white border border-gray-100 rounded-xl px-4 py-3 text-left"
               >
                 {equipamentos[eq.key]
-                  ? <CheckSquare size={18} strokeWidth={2} className="text-[#0B3C74] shrink-0" />
+                  ? <CheckSquare size={18} strokeWidth={2} className="mf-icon-primary shrink-0" />
                   : <Square size={18} strokeWidth={1.75} className="text-gray-300 shrink-0" />}
                 <span className="text-sm text-gray-800">{eq.label}</span>
               </button>

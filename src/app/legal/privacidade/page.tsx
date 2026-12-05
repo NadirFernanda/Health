@@ -113,7 +113,7 @@ export default function PoliticaPrivacidade() {
           href="/legal/termos"
           className="block text-center text-sm text-[#0B3C74] font-semibold py-3"
         >
-          Ver Termos de Serviço →
+          Ver Termos de Serviço
         </Link>
       </div>
     </div>

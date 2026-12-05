@@ -92,7 +92,7 @@ export default function ConsultorioConvites() {
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <div className="w-9 h-9 rounded-full bg-[#0B3C74]/10 flex items-center justify-center shrink-0">
-                      <UserCheck size={16} strokeWidth={1.75} className="text-[#0B3C74]" />
+                      <UserCheck size={16} strokeWidth={1.75} className="mf-icon-primary" />
                     </div>
                     <div>
                       <p className="font-bold text-sm text-gray-900">{c.profissionalRemetente?.nome ?? "—"}</p>
@@ -104,7 +104,7 @@ export default function ConsultorioConvites() {
 
                 {c.sala && (
                   <div className="flex items-center gap-1.5 mb-2">
-                    <MapPin size={12} strokeWidth={1.75} className="text-[#00A99D] shrink-0" />
+                    <MapPin size={12} strokeWidth={1.75} className="mf-icon-primary shrink-0" />
                     <span className="text-xs font-semibold text-gray-700">{c.sala.nome}</span>
                     <span className="text-xs text-gray-400">({c.sala.tipo})</span>
                   </div>

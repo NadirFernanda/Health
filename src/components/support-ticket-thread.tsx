@@ -5,6 +5,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { LockKeyhole } from "lucide-react";
 import { PRIORITY_LABELS, STATUS_LABELS, formatTicketRef } from "@/lib/support-constants";
 
 interface Author {
@@ -201,7 +202,7 @@ export function TicketThread({ ticketId }: TicketThreadProps) {
             >
               <div className="flex items-center justify-between mb-2">
                 <p className="text-sm font-medium text-gray-900">
-                  {reply.isAdminReply ? "🔒 Suporte" : "Você"}
+                  {reply.isAdminReply ? <span className="inline-flex items-center gap-1.5"><LockKeyhole size={13} aria-hidden="true" className="mf-icon-primary" /> Suporte</span> : "Você"}
                 </p>
                 <p className="text-xs text-gray-500">
                   {new Date(reply.criadoEm).toLocaleDateString("pt-AO", {

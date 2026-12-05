@@ -266,14 +266,14 @@ export default function AdminMedicos() {
                               onClick={() => atualizarDoc(m.id, doc.id, "APROVAR")}
                               className="text-[10px] font-bold bg-green-100 hover:bg-green-200 text-green-700 px-1.5 py-0.5 rounded-full disabled:opacity-50 transition-colors"
                             >
-                              {isLoadingDoc ? <Loader2 size={9} className="animate-spin" /> : "✓"}
+                              {isLoadingDoc ? <Loader2 size={9} className="animate-spin" /> : <Check size={11} aria-hidden="true" />}
                             </button>
                             <button
                               disabled={isLoadingDoc}
                               onClick={() => atualizarDoc(m.id, doc.id, "REJEITAR")}
                               className="text-[10px] font-bold bg-red-100 hover:bg-red-200 text-red-600 px-1.5 py-0.5 rounded-full disabled:opacity-50 transition-colors"
                             >
-                              {isLoadingDoc ? <Loader2 size={9} className="animate-spin" /> : "✕"}
+                              {isLoadingDoc ? <Loader2 size={9} className="animate-spin" /> : <X size={11} aria-hidden="true" />}
                             </button>
                           </>
                         )}

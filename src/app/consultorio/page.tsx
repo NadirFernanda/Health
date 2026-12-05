@@ -89,17 +89,17 @@ export default async function ConsultorioDashboard() {
         {/* Links rápidos */}
         <div className="space-y-2">
           <Link href="/consultorio/convites" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-            <Shuffle size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
+            <Shuffle size={18} strokeWidth={1.75} className="mf-icon-primary shrink-0" />
             <div>
               <p className="font-bold text-sm text-[#0B3C74]">Pedidos diretos</p>
-              <p className="text-xs text-purple-500 mt-0.5">Médicos que pediram uma sala específica →</p>
+              <p className="text-xs text-purple-500 mt-0.5">Médicos que pediram uma sala específica</p>
             </div>
           </Link>
           <Link href="/consultorio/faturacao" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-            <TrendingUp size={18} strokeWidth={1.75} className="text-[#00A99D] shrink-0" />
+            <TrendingUp size={18} strokeWidth={1.75} className="mf-icon-primary shrink-0" />
             <div>
               <p className="font-bold text-sm text-[#0B3C74]">Faturação</p>
-              <p className="text-xs text-[#00A99D] mt-0.5">Ver pagamentos e comprovativos →</p>
+              <p className="text-xs text-[#00A99D] mt-0.5">Ver pagamentos e comprovativos</p>
             </div>
           </Link>
         </div>
@@ -116,7 +116,7 @@ export default async function ConsultorioDashboard() {
               <DoorOpen size={36} strokeWidth={1} className="text-gray-300 mx-auto mb-2" />
               <p className="text-gray-500 text-sm">Ainda não publicou nenhuma sala.</p>
               <Link href="/consultorio/salas/nova" className="inline-block mt-3 text-[#00A99D] text-sm font-semibold">
-                Publicar primeira sala →
+                Publicar primeira sala
               </Link>
             </div>
           ) : (

@@ -58,7 +58,7 @@ function ResetPasswordForm() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#f7f8fa] px-6 text-center">
         <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-4">
-          <CheckCircle size={40} strokeWidth={1.5} className="text-green-500" />
+          <CheckCircle size={40} strokeWidth={1.5} className="mf-icon-success" />
         </div>
         <h2 className="text-xl font-bold text-gray-900">Password actualizada!</h2>
         <p className="text-gray-500 mt-2 text-sm leading-6 max-w-xs">
@@ -87,7 +87,7 @@ function ResetPasswordForm() {
       <div className="flex-1 px-5 pt-10 max-w-sm mx-auto w-full">
         <div className="text-center mb-8">
           <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3">
-            <KeyRound size={30} strokeWidth={1.75} className="text-[#0B3C74]" />
+            <KeyRound size={30} strokeWidth={1.75} className="mf-icon-primary" />
           </div>
           <p className="text-sm text-gray-500 leading-6">
             Defina uma nova password segura para a sua conta.
@@ -96,7 +96,7 @@ function ResetPasswordForm() {
 
         {error && (
           <div className="mb-4 bg-red-50 border border-red-100 rounded-xl px-4 py-3 flex items-start gap-2">
-            <XCircle size={16} className="text-red-500 shrink-0 mt-0.5" />
+            <XCircle size={16} className="mf-icon-danger shrink-0 mt-0.5" />
             <p className="text-sm text-red-700">{error}</p>
           </div>
         )}
@@ -128,7 +128,7 @@ function ResetPasswordForm() {
               </div>
               {password.length > 0 && (
                 <p className={`text-xs mt-1 ${passwordOk ? "text-green-600" : "text-red-500"}`}>
-                  {passwordOk ? "✓ Tamanho adequado" : "Mínimo 8 caracteres"}
+                  {passwordOk ? "Tamanho adequado" : "Mínimo 8 caracteres"}
                 </p>
               )}
             </div>
@@ -148,7 +148,7 @@ function ResetPasswordForm() {
               />
               {confirm.length > 0 && (
                 <p className={`text-xs mt-1 ${passwordsMatch ? "text-green-600" : "text-red-500"}`}>
-                  {passwordsMatch ? "✓ Passwords coincidem" : "As passwords não coincidem"}
+                  {passwordsMatch ? "Passwords coincidem" : "As passwords não coincidem"}
                 </p>
               )}
             </div>

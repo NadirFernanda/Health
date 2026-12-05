@@ -84,7 +84,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
 
   if (loading) return (
     <div className="flex justify-center items-center min-h-screen">
-      <Loader2 size={28} className="animate-spin text-[#0B3C74]" />
+      <Loader2 size={28} className="animate-spin mf-icon-primary" />
     </div>
   );
   if (!sala) return (
@@ -170,7 +170,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
     return (
       <div className="min-h-screen bg-[#f7f8fa] flex flex-col items-center justify-center px-6 text-center pb-12">
         <div className="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center mb-5 shadow-lg shadow-emerald-100">
-          <CheckCircle2 size={44} strokeWidth={1.5} className="text-emerald-500" />
+          <CheckCircle2 size={44} strokeWidth={1.5} className="mf-icon-success" />
         </div>
         <h2 className="text-2xl font-black text-gray-900">Reserva Confirmada!</h2>
         <p className="text-gray-500 mt-2 text-sm leading-6 max-w-xs">
@@ -204,7 +204,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
             {formatDataLong(data)} · {horaInicio} – {horaFim}
           </p>
           <p className="flex items-center gap-2 font-bold text-[#0B3C74]">
-            <Banknote size={14} strokeWidth={1.75} className="text-[#00A99D] shrink-0" />
+            <Banknote size={14} strokeWidth={1.75} className="mf-icon-primary shrink-0" />
             {formatAOA(valorTotal)}
           </p>
         </div>
@@ -334,7 +334,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
             <div className="px-4 py-4 border-b border-gray-50">
               <div className="flex items-center gap-2 mb-3">
                 <div className="w-6 h-6 rounded-lg bg-[#0B3C74]/8 flex items-center justify-center shrink-0">
-                  <UserCheck size={13} strokeWidth={2} className="text-[#0B3C74]" />
+                  <UserCheck size={13} strokeWidth={2} className="mf-icon-primary" />
                 </div>
                 <p className="text-xs font-black text-gray-700 uppercase tracking-wider">Partes do Contrato</p>
               </div>
@@ -354,7 +354,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
             <div className="px-4 py-4 border-b border-gray-50">
               <div className="flex items-center gap-2 mb-3">
                 <div className="w-6 h-6 rounded-lg bg-slate-50 flex items-center justify-center shrink-0">
-                  <FileText size={13} strokeWidth={2} className="text-[#00A99D]" />
+                  <FileText size={13} strokeWidth={2} className="mf-icon-primary" />
                 </div>
                 <p className="text-xs font-black text-gray-700 uppercase tracking-wider">Objecto do Contrato</p>
               </div>
@@ -367,7 +367,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
             <div className="px-4 py-4 border-b border-gray-50">
               <div className="flex items-center gap-2 mb-3">
                 <div className="w-6 h-6 rounded-lg bg-slate-50 flex items-center justify-center shrink-0">
-                  <Scale size={13} strokeWidth={2} className="text-[#00A99D]" />
+                  <Scale size={13} strokeWidth={2} className="mf-icon-primary" />
                 </div>
                 <p className="text-xs font-black text-gray-700 uppercase tracking-wider">Obrigações do Cessionário</p>
               </div>
@@ -383,7 +383,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="w-4 h-4 bg-slate-50 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={9} strokeWidth={3} className="text-[#00A99D]" />
+                      <Check size={9} strokeWidth={3} className="mf-icon-primary" />
                     </span>
                     {item}
                   </li>
@@ -395,7 +395,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
             <div className="px-4 py-4 border-b border-gray-50">
               <div className="flex items-center gap-2 mb-3">
                 <div className="w-6 h-6 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
-                  <ShieldCheck size={13} strokeWidth={2} className="text-emerald-600" />
+                  <ShieldCheck size={13} strokeWidth={2} className="mf-icon-success" />
                 </div>
                 <p className="text-xs font-black text-gray-700 uppercase tracking-wider">Obrigações do Cedente</p>
               </div>
@@ -408,7 +408,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="w-4 h-4 bg-emerald-50 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={9} strokeWidth={3} className="text-emerald-600" />
+                      <Check size={9} strokeWidth={3} className="mf-icon-success" />
                     </span>
                     {item}
                   </li>
@@ -420,26 +420,26 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
             <div className="px-4 py-4 border-b border-gray-50">
               <div className="flex items-center gap-2 mb-3">
                 <div className="w-6 h-6 rounded-lg bg-red-50 flex items-center justify-center shrink-0">
-                  <XCircle size={13} strokeWidth={2} className="text-red-500" />
+                  <XCircle size={13} strokeWidth={2} className="mf-icon-danger" />
                 </div>
                 <p className="text-xs font-black text-gray-700 uppercase tracking-wider">Cancelamento e Reembolso</p>
               </div>
               <ul className="space-y-2 text-xs text-gray-600">
                 <li className="flex items-start gap-2">
                   <span className="w-4 h-4 bg-emerald-50 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                    <Check size={9} strokeWidth={3} className="text-emerald-600" />
+                    <Check size={9} strokeWidth={3} className="mf-icon-success" />
                   </span>
                   Cancelamento com antecedência superior a 24h: reembolso de 100% do valor pago.
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-4 h-4 bg-slate-50 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                    <AlertTriangle size={9} strokeWidth={3} className="text-teal-500" />
+                    <AlertTriangle size={9} strokeWidth={3} className="mf-icon-warning" />
                   </span>
                   Cancelamento com menos de 24h de antecedência: sem direito a reembolso.
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-4 h-4 bg-blue-50 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                    <Check size={9} strokeWidth={3} className="text-blue-500" />
+                    <Check size={9} strokeWidth={3} className="mf-icon-primary" />
                   </span>
                   O Cedente poderá cancelar com aviso mínimo de 4h, reembolsando integralmente o Cessionário.
                 </li>
@@ -450,7 +450,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
             <div className="px-4 py-4">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-6 h-6 rounded-lg bg-[#0B3C74]/8 flex items-center justify-center shrink-0">
-                  <Scale size={13} strokeWidth={2} className="text-[#0B3C74]" />
+                  <Scale size={13} strokeWidth={2} className="mf-icon-primary" />
                 </div>
                 <p className="text-xs font-black text-gray-700 uppercase tracking-wider">Lei Aplicável e Foro</p>
               </div>
@@ -601,7 +601,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
           <div>
             <div className="flex items-center gap-1.5">
               <p className="text-white font-bold text-base leading-tight">{sala.proprietario?.nome ?? "–"}</p>
-              {sala.proprietario?.verified && <BadgeCheck size={15} strokeWidth={2.5} className="text-emerald-300 shrink-0" />}
+              {sala.proprietario?.verified && <BadgeCheck size={15} strokeWidth={2.5} className="mf-icon-inverse shrink-0" />}
             </div>
             <p className="text-blue-200 text-xs mt-0.5 flex items-center gap-1">
               <MapPin size={10} strokeWidth={1.75} /> {sala.zona}
@@ -622,7 +622,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
           )}
           {sala.totalAvaliacoes > 0 && (
             <span className="bg-white/20 text-yellow-200 text-[11px] font-semibold px-2.5 py-1 rounded-full inline-flex items-center gap-1">
-              <Star size={10} strokeWidth={2} fill="currentColor" />
+              <Star size={10} strokeWidth={2} fill="currentColor" className="mf-icon-inverse" />
               {sala.avaliacaoMedia.toFixed(1)} ({sala.totalAvaliacoes})
             </span>
           )}
@@ -671,19 +671,19 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
         <div className="space-y-2 text-xs text-gray-600">
           <p className="flex items-center gap-2">
             <span className="w-5 h-5 bg-emerald-50 rounded-full flex items-center justify-center shrink-0">
-              <Check size={11} strokeWidth={2.5} className="text-emerald-600" />
+              <Check size={11} strokeWidth={2.5} className="mf-icon-success" />
             </span>
             Cancelamento com &gt;24h — reembolso 100%
           </p>
           <p className="flex items-center gap-2">
             <span className="w-5 h-5 bg-slate-50 rounded-full flex items-center justify-center shrink-0">
-              <AlertTriangle size={11} strokeWidth={2} className="text-teal-500" />
+              <AlertTriangle size={11} strokeWidth={2} className="mf-icon-warning" />
             </span>
             Cancelamento com &lt;24h — sem reembolso
           </p>
           <p className="flex items-center gap-2">
             <span className="w-5 h-5 bg-emerald-50 rounded-full flex items-center justify-center shrink-0">
-              <Check size={11} strokeWidth={2.5} className="text-emerald-600" />
+              <Check size={11} strokeWidth={2.5} className="mf-icon-success" />
             </span>
             Espaço pode cancelar com aviso de 4h
           </p>

@@ -50,13 +50,13 @@ function SalaCard({ sala }: { sala: Sala }) {
       <div className="px-4 pt-4 pb-3 flex items-start justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-xl bg-[#0B3C74]/8 flex items-center justify-center shrink-0">
-            <Building2 size={18} strokeWidth={1.75} className="text-[#0B3C74]" />
+            <Building2 size={18} strokeWidth={1.75} className="mf-icon-primary" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1">
               <p className="font-bold text-sm text-gray-900 truncate">{sala.proprietario?.nome ?? "–"}</p>
               {sala.proprietario?.verified && (
-                <BadgeCheck size={13} strokeWidth={2} className="text-emerald-500 shrink-0" />
+                <BadgeCheck size={13} strokeWidth={2} className="mf-icon-success shrink-0" />
               )}
             </div>
             <p className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">
@@ -80,7 +80,7 @@ function SalaCard({ sala }: { sala: Sala }) {
           </span>
           {sala.totalAvaliacoes > 0 && (
             <span className="flex items-center gap-1 text-xs text-gray-600">
-              <Star size={11} strokeWidth={1.75} className="text-teal-400 fill-[#00A99D]" />
+              <Star size={11} strokeWidth={1.75} className="mf-icon-primary fill-current" />
               <span className="font-semibold">{sala.avaliacaoMedia.toFixed(1)}</span>
               <span className="text-gray-400">({sala.totalAvaliacoes})</span>
             </span>
@@ -210,7 +210,7 @@ export default function BuscarSalas() {
       <div className="px-4 pt-4 pb-4">
         {loading ? (
           <div className="flex justify-center py-20">
-            <Loader2 size={28} className="animate-spin text-[#0B3C74]" />
+            <Loader2 size={28} className="animate-spin mf-icon-primary" />
           </div>
         ) : filtradas.length === 0 ? (
           <div className="text-center py-16 text-gray-400">

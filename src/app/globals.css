@@ -31,6 +31,14 @@ body {
   outline-offset: 2px;
 }
 
+/* Ícones: marca única, com cores adicionais apenas para estados. */
+.mf-icon-primary { color: #0b3c74; }
+.mf-icon-muted { color: #64748b; }
+.mf-icon-inverse { color: #ffffff; }
+.mf-icon-success { color: #15803d; }
+.mf-icon-warning { color: #a16207; }
+.mf-icon-danger { color: #b91c1c; }
+
 /* Esconder scrollbar mantendo funcionalidade */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

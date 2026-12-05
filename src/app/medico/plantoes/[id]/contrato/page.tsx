@@ -65,7 +65,7 @@ export default async function ContratoPage({
             <div className="flex items-center gap-1.5">
               <p className="font-bold text-gray-900">{clinica?.nome ?? "Clínica"}</p>
               {clinica?.verified && (
-                <BadgeCheck size={14} strokeWidth={2} className="text-[#00A99D]" />
+                <BadgeCheck size={14} strokeWidth={2} className="mf-icon-primary" />
               )}
             </div>
             <p className="text-xs text-gray-500 flex items-center gap-1">
@@ -192,7 +192,7 @@ export default async function ContratoPage({
 
           <div className="border-t border-gray-100 pt-3">
             <div className="flex items-center gap-2 text-xs text-gray-400">
-              <ShieldCheck size={13} strokeWidth={2} className="text-[#00A99D] shrink-0" />
+              <ShieldCheck size={13} strokeWidth={2} className="mf-icon-primary shrink-0" />
               <span>Contrato gerado electronicamente pela plataforma Medfreela. A assinatura digital tem validade jurídica.</span>
             </div>
           </div>

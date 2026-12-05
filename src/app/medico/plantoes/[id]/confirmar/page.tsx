@@ -66,7 +66,7 @@ export default function ConfirmarCandidatura({ params }: { params: Promise<{ id:
         <TopBar titulo="Candidatura" back={`/medico/plantoes/${id}`} />
         <div className="px-4 py-10 flex flex-col items-center text-center space-y-4">
           <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mb-4">
-            <Ban size={36} strokeWidth={1.5} className="text-red-500" />
+            <Ban size={36} strokeWidth={1.5} className="mf-icon-danger" />
           </div>
           <h2 className="text-xl font-bold text-gray-900">Não permitido</h2>
           <p className="text-gray-500 text-sm leading-6 max-w-sm">
@@ -87,7 +87,7 @@ export default function ConfirmarCandidatura({ params }: { params: Promise<{ id:
         <TopBar titulo="Candidatura" back={`/medico/plantoes/${id}`} />
         <div className="px-4 py-10 flex flex-col items-center text-center space-y-4">
           <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-4">
-            <Lock size={36} strokeWidth={1.5} className="text-[#00A99D]" />
+            <Lock size={36} strokeWidth={1.5} className="mf-icon-primary" />
           </div>
           <h2 className="text-xl font-bold text-gray-900">Verificação Necessária</h2>
           <p className="text-gray-500 text-sm leading-6 max-w-sm">
@@ -124,7 +124,7 @@ export default function ConfirmarCandidatura({ params }: { params: Promise<{ id:
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#f7f8fa] px-6 text-center">
         <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-4">
-            <CheckCircle size={40} strokeWidth={1.5} className="text-green-500" />
+            <CheckCircle size={40} strokeWidth={1.5} className="mf-icon-success" />
           </div>
         <h2 className="text-xl font-bold text-gray-900">Candidatura enviada!</h2>
         <p className="text-gray-500 mt-2 text-sm leading-6">

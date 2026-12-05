@@ -78,7 +78,7 @@ export default function NovaSalaConsultorio() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#f7f8fa] px-6 text-center">
         <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-4">
-          <DoorOpen size={40} strokeWidth={1.5} className="text-[#00A99D]" />
+          <DoorOpen size={40} strokeWidth={1.5} className="mf-icon-primary" />
         </div>
         <h2 className="text-xl font-bold text-gray-900">Sala Publicada!</h2>
         <p className="text-gray-500 mt-2 text-sm">
@@ -86,8 +86,8 @@ export default function NovaSalaConsultorio() {
           Receberá notificação quando houver uma reserva.
         </p>
         <div className="mt-6 bg-white rounded-2xl border border-gray-100 p-4 text-left w-full max-w-xs space-y-2 text-sm text-gray-700">
-          <p className="flex items-center gap-1.5"><DoorOpen size={14} strokeWidth={1.75} className="text-[#00A99D]" /> <strong>{nome}</strong></p>
-          <p className="flex items-center gap-1.5"><Banknote size={14} strokeWidth={1.75} className="text-[#00A99D]" /> {Number(preco).toLocaleString("pt-AO")} AOA/hora</p>
+          <p className="flex items-center gap-1.5"><DoorOpen size={14} strokeWidth={1.75} className="mf-icon-primary" /> <strong>{nome}</strong></p>
+          <p className="flex items-center gap-1.5"><Banknote size={14} strokeWidth={1.75} className="mf-icon-primary" /> {Number(preco).toLocaleString("pt-AO")} AOA/hora</p>
         </div>
         <button onClick={() => router.push("/consultorio/salas")} className="mt-6 bg-[#00A99D] text-white font-bold px-8 py-3 rounded-2xl w-full max-w-xs">
           Ver as minhas salas
@@ -144,7 +144,7 @@ export default function NovaSalaConsultorio() {
                     <p className="font-semibold text-sm text-gray-900">{t.label}</p>
                     <p className="text-xs text-gray-500 mt-0.5">{t.desc}</p>
                   </div>
-                  {tipo === t.key && <Check size={16} strokeWidth={2.5} className="text-[#00A99D]" />}
+                  {tipo === t.key && <Check size={16} strokeWidth={2.5} className="mf-icon-primary" />}
                 </button>
               ))}
             </div>
@@ -205,7 +205,7 @@ export default function NovaSalaConsultorio() {
                 }`}
               >
                 <span className={`text-sm font-medium ${equip[e.key] ? "text-[#00A99D]" : "text-gray-700"}`}>{e.label}</span>
-                {equip[e.key] && <Check size={16} strokeWidth={2.5} className="text-[#00A99D]" />}
+                {equip[e.key] && <Check size={16} strokeWidth={2.5} className="mf-icon-primary" />}
               </button>
             ))}
           </div>

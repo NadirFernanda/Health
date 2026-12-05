@@ -44,13 +44,13 @@ export default async function ChatClinicaPage({
           <div className="flex items-center gap-1.5">
             <p className="font-semibold text-gray-900 text-sm truncate">{candidatura.profissional.nome}</p>
             {candidatura.profissional.verified && (
-              <BadgeCheck size={13} strokeWidth={2} className="text-[#00A99D] shrink-0" />
+              <BadgeCheck size={13} strokeWidth={2} className="mf-icon-primary shrink-0" />
             )}
           </div>
           <div className="flex items-center gap-2 text-xs text-gray-400">
             <span>{candidatura.profissional.especialidade}</span>
             <span className="text-gray-200">·</span>
-            <Star size={10} strokeWidth={1.75} className="text-yellow-400 fill-yellow-400" />
+            <Star size={10} strokeWidth={1.75} className="mf-icon-primary fill-current" />
             <span>{candidatura.profissional.rating.toFixed(1)}</span>
             <span className="text-gray-200">·</span>
             <span>{candidatura.profissional.totalPlantoes} plantões</span>

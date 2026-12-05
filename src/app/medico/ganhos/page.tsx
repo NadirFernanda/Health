@@ -123,7 +123,7 @@ export default function GanhosMedico() {
       <div>
         <TopBar titulo="Meus Ganhos" back="/medico" />
         <div className="flex justify-center py-20">
-          <Loader2 size={28} className="animate-spin text-[#0B3C74]" />
+          <Loader2 size={28} className="animate-spin mf-icon-primary" />
         </div>
       </div>
     );
@@ -139,7 +139,7 @@ export default function GanhosMedico() {
         <p className="text-white text-4xl font-bold mt-1">{formatAOA(data?.saldo ?? 0)}</p>
         {(data?.pendente ?? 0) > 0 && (
           <p className="text-blue-200 text-xs mt-2">
-            ⏳ {formatAOA(data!.pendente)} em processamento
+            {formatAOA(data!.pendente)} em processamento
           </p>
         )}
         <button
@@ -166,7 +166,7 @@ export default function GanhosMedico() {
             {formSucesso ? (
               <div className="flex flex-col items-center py-6 gap-3 text-center">
                 <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center">
-                  <CheckCircle2 size={28} strokeWidth={1.5} className="text-green-500" />
+                  <CheckCircle2 size={28} strokeWidth={1.5} className="mf-icon-success" />
                 </div>
                 <p className="font-bold text-gray-900">Pedido submetido!</p>
                 <p className="text-xs text-gray-500">O teu pedido de levantamento foi recebido e será processado em 1–3 dias úteis.</p>
@@ -282,7 +282,7 @@ export default function GanhosMedico() {
                       t.tipo === "CREDITO" ? "bg-green-50" : "bg-gray-100"
                     }`}>
                       {t.tipo === "CREDITO"
-                        ? <TrendingUp size={18} strokeWidth={1.75} className="text-green-600" />
+                        ? <TrendingUp size={18} strokeWidth={1.75} className="mf-icon-success" />
                         : <ArrowUp size={18} strokeWidth={1.75} className="text-gray-500" />}
                     </div>
                     <div className="flex-1 min-w-0">

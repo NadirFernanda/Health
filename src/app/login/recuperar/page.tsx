@@ -39,7 +39,7 @@ export default function RecuperarPassword() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#f7f8fa] px-6 text-center">
         <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-          <Mail size={40} strokeWidth={1.5} className="text-blue-500" />
+          <Mail size={40} strokeWidth={1.5} className="mf-icon-primary" />
         </div>
         <h2 className="text-xl font-bold text-gray-900">Email enviado!</h2>
         <p className="text-gray-500 mt-2 text-sm leading-6 max-w-xs">
@@ -88,7 +88,7 @@ export default function RecuperarPassword() {
 
         {error && (
           <div className="mb-4 bg-red-50 border border-red-100 rounded-xl px-4 py-3 flex items-start gap-2">
-            <XCircle size={16} className="text-red-500 shrink-0 mt-0.5" />
+            <XCircle size={16} className="mf-icon-danger shrink-0 mt-0.5" />
             <p className="text-sm text-red-700">{error}</p>
           </div>
         )}

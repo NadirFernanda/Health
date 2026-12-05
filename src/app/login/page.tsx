@@ -57,7 +57,7 @@ export default function LoginPage({
           <span>·</span>
           <Link href="/legal/termos" className="hover:text-[#0B3C74] transition-colors">Termos</Link>
           <span>·</span>
-          <span>Medfreela © 2026</span>
+          <span>MedFreela 2026</span>
         </div>
       </div>
     </div>

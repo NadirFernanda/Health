@@ -134,7 +134,7 @@ export default function AdminTransacoes() {
             {filtered.map((t) => (
               <div key={t.id} className="bg-white rounded-2xl border border-gray-100 px-4 py-3 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-green-50">
-                  <TrendingUp size={18} strokeWidth={1.75} className="text-green-600" />
+                  <TrendingUp size={18} strokeWidth={1.75} className="mf-icon-success" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-800 truncate">{t.descricao}</p>

@@ -123,7 +123,7 @@ export default function ClinicaDocumentosPage() {
       <div className="px-4 pt-4">
         {estadoVerificacao === "APROVADO" && (
           <div className="bg-green-50 border border-green-200 rounded-2xl p-4 flex items-start gap-3 mb-4">
-            <CheckCircle size={20} strokeWidth={2} className="text-green-500 shrink-0 mt-0.5" />
+            <CheckCircle size={20} strokeWidth={2} className="mf-icon-success shrink-0 mt-0.5" />
             <div>
               <p className="font-bold text-green-800 text-sm">Clínica verificada!</p>
               <p className="text-xs text-green-600 mt-0.5">Todos os documentos foram aprovados. A tua clínica está verificada.</p>
@@ -132,7 +132,7 @@ export default function ClinicaDocumentosPage() {
         )}
         {estadoVerificacao === "EM_ANALISE" && (
           <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-start gap-3 mb-4">
-            <Clock size={20} strokeWidth={2} className="text-blue-500 shrink-0 mt-0.5" />
+            <Clock size={20} strokeWidth={2} className="mf-icon-primary shrink-0 mt-0.5" />
             <div>
               <p className="font-bold text-blue-800 text-sm">Em análise</p>
               <p className="text-xs text-blue-600 mt-0.5">Os documentos foram submetidos e estão a ser analisados pela equipa MedFreela (até 7 dias úteis).</p>
@@ -141,7 +141,7 @@ export default function ClinicaDocumentosPage() {
         )}
         {estadoVerificacao === "REJEITADO" && (
           <div className="bg-red-50 border border-red-200 rounded-2xl p-4 flex items-start gap-3 mb-4">
-            <XCircle size={20} strokeWidth={2} className="text-red-500 shrink-0 mt-0.5" />
+            <XCircle size={20} strokeWidth={2} className="mf-icon-danger shrink-0 mt-0.5" />
             <div>
               <p className="font-bold text-red-800 text-sm">Verificação rejeitada</p>
               <p className="text-xs text-red-600 mt-0.5">Alguns documentos foram rejeitados. Corrija e volte a submeter.</p>

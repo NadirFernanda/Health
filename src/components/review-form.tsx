@@ -66,7 +66,7 @@ export function ReviewForm({
         </div>
         {done ? (
           <div role="status" className="rounded-2xl border border-green-200 bg-green-50 p-6 text-center">
-            <Star className="mx-auto text-yellow-500 fill-yellow-500" size={35} />
+            <Star className="mx-auto mf-icon-primary fill-current" size={35} />
             <h1 className="mt-3 font-bold text-gray-900">Avaliação enviada</h1>
             <p className="mt-1 text-sm text-gray-600">Obrigado pelo seu feedback.</p>
             <button onClick={() => router.push(backHref)} className="mt-5 rounded-xl bg-[#0B3C74] px-5 py-3 text-sm font-semibold text-white">
@@ -87,7 +87,7 @@ export function ReviewForm({
                     aria-pressed={estrelas === value}
                     className="rounded-lg p-1 focus-visible:outline-2 focus-visible:outline-[#0B3C74]"
                   >
-                    <Star size={32} className={value <= estrelas ? "fill-yellow-400 text-yellow-400" : "text-gray-300"} />
+                    <Star size={32} className={value <= estrelas ? "mf-icon-primary fill-current" : "text-gray-300"} />
                   </button>
                 ))}
               </div>

@@ -92,9 +92,9 @@ export default async function Home() {
                 </Link>
               </div>
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
-                <li className="inline-flex items-center gap-2"><Check size={16} className="text-[#008b80]" aria-hidden="true" /> Vagas em Angola</li>
-                <li className="inline-flex items-center gap-2"><Check size={16} className="text-[#008b80]" aria-hidden="true" /> Credenciais analisadas</li>
-                <li className="inline-flex items-center gap-2"><Check size={16} className="text-[#008b80]" aria-hidden="true" /> Acompanhamento no painel</li>
+                <li className="inline-flex items-center gap-2"><Check size={16} className="mf-icon-primary" aria-hidden="true" /> Vagas em Angola</li>
+                <li className="inline-flex items-center gap-2"><Check size={16} className="mf-icon-primary" aria-hidden="true" /> Credenciais analisadas</li>
+                <li className="inline-flex items-center gap-2"><Check size={16} className="mf-icon-primary" aria-hidden="true" /> Acompanhamento no painel</li>
               </ul>
             </div>
 

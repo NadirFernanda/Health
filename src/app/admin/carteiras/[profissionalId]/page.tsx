@@ -121,7 +121,7 @@ export default function AdminContaDetalhe({ params }: { params: Promise<{ profis
   if (loading) {
     return (
       <div className="flex justify-center py-20">
-        <Loader2 size={24} className="animate-spin text-[#0B3C74]" />
+        <Loader2 size={24} className="animate-spin mf-icon-primary" />
       </div>
     );
   }
@@ -172,7 +172,7 @@ export default function AdminContaDetalhe({ params }: { params: Promise<{ profis
         <p className="text-blue-200 text-xs">Saldo disponível</p>
         <p className="text-white text-3xl font-bold mt-0.5">{formatAOA(data.saldo)}</p>
         {data.pendente > 0 && (
-          <p className="text-blue-200 text-xs mt-1">⏳ {formatAOA(data.pendente)} pendente</p>
+          <p className="text-blue-200 text-xs mt-1">{formatAOA(data.pendente)} pendente</p>
         )}
         <div className="flex gap-2 mt-4">
           <button
@@ -197,7 +197,7 @@ export default function AdminContaDetalhe({ params }: { params: Promise<{ profis
             <h2 id="ajuste-title" className="font-bold text-gray-900">{ajusteTipo === "CREDITO" ? "Creditar" : "Debitar"} conta</h2>
             {ajusteSucesso ? (
               <div className="flex flex-col items-center py-4 gap-2 text-center">
-                <CheckCircle2 size={32} className="text-green-500" strokeWidth={1.5} />
+                <CheckCircle2 size={32} className="mf-icon-success" strokeWidth={1.5} />
                 <p className="font-semibold text-gray-900">Ajuste efectuado!</p>
               </div>
             ) : (
@@ -270,7 +270,7 @@ export default function AdminContaDetalhe({ params }: { params: Promise<{ profis
             <div key={t.id} className="bg-white rounded-2xl border border-gray-100 px-4 py-3 flex items-center gap-3">
               <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${t.tipo === "CREDITO" ? "bg-green-50" : "bg-gray-100"}`}>
                 {t.tipo === "CREDITO"
-                  ? <TrendingUp size={16} strokeWidth={1.75} className="text-green-600" />
+                  ? <TrendingUp size={16} strokeWidth={1.75} className="mf-icon-success" />
                   : <ArrowUp size={16} strokeWidth={1.75} className="text-gray-500" />}
               </div>
               <div className="flex-1 min-w-0">

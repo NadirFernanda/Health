@@ -127,7 +127,7 @@ export default function MeusPlantoes() {
                   {/* Cabeçalho */}
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <Stethoscope size={16} strokeWidth={1.75} className="text-[#0B3C74]" />
+                      <Stethoscope size={16} strokeWidth={1.75} className="mf-icon-primary" />
                       <span className="font-bold text-gray-900 text-sm">{p.especialidade}</span>
                     </div>
                     <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${estado.cls}`}>

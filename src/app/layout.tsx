@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import PushPermissionPrompt from "@/components/PushPermissionPrompt";
 
@@ -31,6 +32,7 @@ export default function RootLayout({
   return (
     <html lang="pt">
       <head>
+        <Script src="/install-prompt.js" strategy="beforeInteractive" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
