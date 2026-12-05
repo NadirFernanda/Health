@@ -1,4 +1,4 @@
-﻿import { prisma } from "@/lib/db";
+import { prisma } from "@/lib/db";
 import { getAuthSession, getProfissionalFromSession } from "@/lib/api-auth";
 import { TopBar } from "@/components/nav";
 import Link from "next/link";
@@ -83,11 +83,11 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
     }
 
     const estadoCand: Record<string, { label: string; cls: string }> = {
-      PENDENTE:             { label: "Pendente",          cls: "bg-teal-50 text-teal-700" },
+      PENDENTE:             { label: "Pendente",          cls: "bg-slate-50 text-[#0B3C74]" },
       CONTRATO_PENDENTE:    { label: "Contrato enviado",  cls: "bg-blue-50 text-blue-700" },
-      AGUARDANDO_PAGAMENTO: { label: "Ag. pagamento",     cls: "bg-teal-50 text-teal-700" },
+      AGUARDANDO_PAGAMENTO: { label: "Ag. pagamento",     cls: "bg-slate-50 text-[#0B3C74]" },
       ACEITE:               { label: "Aceite",            cls: "bg-emerald-50 text-emerald-700" },
-      CONCLUIDO:            { label: "Concluído",         cls: "bg-teal-50 text-teal-700" },
+      CONCLUIDO:            { label: "Concluído",         cls: "bg-slate-50 text-[#0B3C74]" },
       RECUSADO:             { label: "Recusado",          cls: "bg-red-50 text-red-600" },
       CANCELADA:            { label: "Cancelada",         cls: "bg-gray-100 text-gray-500" },
     };
@@ -97,7 +97,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
         <TopBar titulo="Candidatos" back="/medico/plantoes" />
 
         {/* Hero summary */}
-        <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-8">
+        <div className="bg-[#0B3C74] px-5 pt-6 pb-8">
           <div className="flex items-start gap-3">
             <div className="w-12 h-12 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
               <Syringe size={22} strokeWidth={1.75} className="text-white" />
@@ -226,7 +226,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
                     return (
                       <div className="mt-2">
                         {jaLiberado ? (
-                          <span className="w-full flex items-center justify-center text-xs text-teal-600 font-semibold bg-teal-50 rounded-xl py-2.5">
+                          <span className="w-full flex items-center justify-center text-xs text-[#0B3C74] font-semibold bg-slate-50 rounded-xl py-2.5">
                             Pagamento já liberado
                           </span>
                         ) : plantao.pagamentoPorVaga && !escrow ? (
@@ -287,7 +287,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
       <TopBar titulo="Detalhe do Plantão" back={clinica ? "/medico/buscar" : "/medico/plantoes"} />
 
       {/* ── Hero ── */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-10">
+      <div className="bg-[#0B3C74] px-5 pt-6 pb-10">
         {/* Publisher avatar */}
         <div className="flex items-start gap-3 mb-5">
           <div className="w-14 h-14 rounded-2xl bg-white/15 border-2 border-white/30 flex items-center justify-center text-2xl font-black text-white shadow-lg shrink-0">
@@ -358,12 +358,12 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
 
       {/* ── Status banners ── */}
       {plantao.estado === "EM_ANDAMENTO" && (
-        <div className="mx-4 mt-3 bg-teal-50 border border-teal-200 rounded-2xl px-4 py-3 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-teal-100 flex items-center justify-center shrink-0">
+        <div className="mx-4 mt-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex items-center gap-3">
+          <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
             <Activity size={16} strokeWidth={2} className="text-[#00A99D]" />
           </div>
           <div>
-            <p className="text-sm font-bold text-teal-700">Plantão em andamento</p>
+            <p className="text-sm font-bold text-[#0B3C74]">Plantão em andamento</p>
             <p className="text-xs text-[#00A99D]">A decorrer agora · termina às {formatHora(dataFim)}</p>
           </div>
         </div>
@@ -409,7 +409,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-teal-50 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center shrink-0">
             <Clock size={14} strokeWidth={1.75} className="text-[#00A99D]" />
           </div>
           <div>
@@ -429,7 +429,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
           {equipDisponiveis.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mb-3">
               {equipDisponiveis.map(({ label }) => (
-                <span key={label} className="inline-flex items-center gap-1 bg-teal-50 text-teal-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+                <span key={label} className="inline-flex items-center gap-1 bg-slate-50 text-[#0B3C74] text-xs font-semibold px-2.5 py-1 rounded-full">
                   <CheckCircle size={11} strokeWidth={2.5} /> {label}
                 </span>
               ))}
@@ -464,7 +464,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
             <>
               <Link
                 href={`/medico/plantoes/${plantao.id}/confirmar`}
-                className="block w-full text-center bg-gradient-to-r from-[#0B3C74] to-[#00A99D] text-white font-black py-4 rounded-2xl text-base shadow-lg active:scale-[0.99] transition-transform"
+                className="block w-full text-center bg-[#0B3C74] text-white font-black py-4 rounded-2xl text-base shadow-lg active:scale-[0.99] transition-transform"
               >
                 CANDIDATAR-ME
               </Link>
@@ -489,7 +489,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
               </div>
               <Link
                 href={`/medico/plantoes/${plantao.id}/contrato`}
-                className="block w-full text-center bg-gradient-to-r from-[#0B3C74] to-[#00A99D] text-white font-black py-4 rounded-2xl text-base shadow-lg active:scale-[0.99] transition-transform"
+                className="block w-full text-center bg-[#0B3C74] text-white font-black py-4 rounded-2xl text-base shadow-lg active:scale-[0.99] transition-transform"
               >
                 VER E ASSINAR CONTRATO
               </Link>
@@ -511,12 +511,12 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
           {/* Candidatura pendente */}
           {candidatura?.estado === "PENDENTE" && (
             <>
-              <div className="bg-teal-50 border border-teal-100 rounded-2xl px-4 py-3 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-teal-100 flex items-center justify-center shrink-0">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex items-center gap-3">
+                <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
                   <CheckCircle2 size={15} strokeWidth={2} className="text-[#00A99D]" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-teal-700">Candidatura enviada</p>
+                  <p className="text-sm font-bold text-[#0B3C74]">Candidatura enviada</p>
                   <p className="text-xs text-teal-500 mt-0.5">A aguardar resposta da clínica</p>
                 </div>
               </div>
@@ -538,12 +538,12 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
           {/* Aceite + em andamento */}
           {candidatura?.estado === "ACEITE" && plantao.estado === "EM_ANDAMENTO" && (
             <>
-              <div className="bg-teal-50 border border-teal-100 rounded-2xl px-4 py-3 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-teal-100 flex items-center justify-center shrink-0">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex items-center gap-3">
+                <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
                   <Activity size={15} strokeWidth={2} className="text-[#00A99D]" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-teal-700">Estás de plantão agora!</p>
+                  <p className="text-sm font-bold text-[#0B3C74]">Estás de plantão agora!</p>
                   <p className="text-xs text-[#00A99D] mt-0.5">Termina às {formatHora(dataFim)}</p>
                 </div>
               </div>
@@ -578,7 +578,7 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
               </div>
               <Link
                 href="/medico/ganhos"
-                className="block w-full text-center bg-gradient-to-r from-[#0B3C74] to-[#00A99D] text-white font-bold py-3.5 rounded-2xl text-sm shadow-lg"
+                className="block w-full text-center bg-[#0B3C74] text-white font-bold py-3.5 rounded-2xl text-sm shadow-lg"
               >
                 Ver carteira
               </Link>
@@ -622,18 +622,18 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
           {/* Concluído (candidatura) */}
           {candidatura?.estado === "CONCLUIDO" && (
             <>
-              <div className="bg-teal-50 border border-teal-100 rounded-2xl px-4 py-3 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-teal-100 flex items-center justify-center shrink-0">
-                  <Trophy size={15} strokeWidth={2} className="text-teal-600" />
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 flex items-center gap-3">
+                <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                  <Trophy size={15} strokeWidth={2} className="text-[#0B3C74]" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-teal-700">Plantão terminado!</p>
+                  <p className="text-sm font-bold text-[#0B3C74]">Plantão terminado!</p>
                   <p className="text-xs text-teal-500 mt-0.5">A aguardar que a clínica libere o pagamento</p>
                 </div>
               </div>
               <Link
                 href="/medico/ganhos"
-                className="block w-full text-center bg-gradient-to-r from-[#0B3C74] to-[#00A99D] text-white font-bold py-3.5 rounded-2xl text-sm shadow-lg"
+                className="block w-full text-center bg-[#0B3C74] text-white font-bold py-3.5 rounded-2xl text-sm shadow-lg"
               >
                 Ver carteira
               </Link>

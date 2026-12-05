@@ -70,7 +70,7 @@ export default async function AdminPlantoes({
     <div className="mx-auto max-w-5xl space-y-4 p-4 pb-10">
       <div className="flex items-center justify-between">
         <h1 className="text-base font-bold text-gray-900">Gestão de plantões</h1>
-        <span className="bg-teal-50 text-teal-700 text-xs font-bold px-2.5 py-1 rounded-full">
+        <span className="bg-slate-50 text-[#0B3C74] text-xs font-bold px-2.5 py-1 rounded-full">
           {plantoes.length} resultado(s)
         </span>
       </div>

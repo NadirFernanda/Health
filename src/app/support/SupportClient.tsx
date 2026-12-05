@@ -18,7 +18,7 @@ export default function SupportClient() {
   return (
     <div className="min-h-screen bg-gray-50 lg:mx-auto lg:my-8 lg:min-h-0 lg:max-w-4xl lg:overflow-hidden lg:rounded-3xl lg:shadow-sm">
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-6">
+      <div className="bg-[#0B3C74] px-5 pt-6 pb-6">
         <div className="flex justify-center mb-4">
           <div className="bg-white rounded-xl px-4 py-2 shadow-lg shadow-black/20">
             <img

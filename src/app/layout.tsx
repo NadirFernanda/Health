@@ -6,15 +6,19 @@ export const metadata: Metadata = {
   title: "MedFreela — Encontra o teu próximo turno",
   description: "Plataforma angolana que liga médicos, enfermeiros e técnicos de saúde a clínicas e consultórios em todo o país.",
   manifest: "/manifest.json",
+  icons: {
+    icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+  },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: "MedFreela",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B3C74",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };

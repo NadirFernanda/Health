@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { TopBar } from "@/components/nav";
 import { useRouter } from "next/navigation";
 import { useState, use, useEffect } from "react";
@@ -86,7 +86,7 @@ export default function ConfirmarCandidatura({ params }: { params: Promise<{ id:
       <div>
         <TopBar titulo="Candidatura" back={`/medico/plantoes/${id}`} />
         <div className="px-4 py-10 flex flex-col items-center text-center space-y-4">
-          <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mb-4">
+          <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-4">
             <Lock size={36} strokeWidth={1.5} className="text-[#00A99D]" />
           </div>
           <h2 className="text-xl font-bold text-gray-900">Verificação Necessária</h2>
@@ -94,8 +94,8 @@ export default function ConfirmarCandidatura({ params }: { params: Promise<{ id:
             Para se candidatar a plantões precisa de completar a Verificação Express.
             Garante a confiança das clínicas no seu perfil.
           </p>
-          <div className="bg-teal-50 border border-teal-100 rounded-2xl p-4 w-full text-left space-y-2">
-            <p className="text-sm font-bold text-teal-700 flex items-center gap-1"><CheckCircle size={14} strokeWidth={2} /> O que inclui a Verificação Express</p>
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 w-full text-left space-y-2">
+            <p className="text-sm font-bold text-[#0B3C74] flex items-center gap-1"><CheckCircle size={14} strokeWidth={2} /> O que inclui a Verificação Express</p>
             <ul className="text-xs text-[#00A99D] space-y-1">
               <li>• Confirmação do número de ordem/SINOME</li>
               <li>• Validação de identidade (BI/Passaporte)</li>

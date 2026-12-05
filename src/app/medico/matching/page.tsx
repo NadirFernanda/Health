@@ -146,7 +146,7 @@ export default function MedicoMatching() {
       {/* Novo convite */}
       {!modo && (
         <div className="px-4 pt-4">
-          <div className="bg-gradient-to-r from-[#0B3C74] to-[#00A99D] rounded-2xl p-4 text-white mb-4">
+          <div className="bg-[#0B3C74] rounded-2xl p-4 text-white mb-4">
             <p className="font-bold text-sm mb-1">Enviar convite direto</p>
             <p className="text-xs text-blue-100 mb-3">Convida um colega como substituto ou reserva uma sala específica</p>
             <div className="flex gap-2">

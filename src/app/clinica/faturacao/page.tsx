@@ -36,7 +36,7 @@ export default async function FaturacaoClinica() {
       <TopBar titulo="Faturação" back="/clinica" />
 
       {/* Resumo */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] mx-4 mt-4 rounded-2xl px-5 py-5">
+      <div className="bg-[#0B3C74] mx-4 mt-4 rounded-2xl px-5 py-5">
         <p className="text-blue-200 text-sm">Total pago em publicações</p>
         <p className="text-white text-4xl font-bold mt-1">{formatAOA(totalBruto)}</p>
         <p className="text-blue-200 text-xs mt-2">

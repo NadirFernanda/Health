@@ -51,7 +51,7 @@ export function TransferenciaBancariaInfo({
 
   return (
     <div className="space-y-4">
-      <div className="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-sm text-[#0B3C74] leading-5">
+      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm text-[#0B3C74] leading-5">
         <p className="font-bold mb-1">Aguarda confirmação do pagamento</p>
         <p>O serviço ficará disponível depois de a equipa confirmar a transferência.</p>
       </div>

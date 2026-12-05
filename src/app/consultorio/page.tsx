@@ -38,7 +38,7 @@ export default async function ConsultorioDashboard() {
   return (
     <div>
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#00A99D] to-[#0B3C74] px-5 pt-10 pb-6 lg:rounded-3xl lg:px-8">
+      <div className="bg-[#0B3C74] px-5 pt-10 pb-6 lg:rounded-3xl lg:px-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <p className="text-teal-100 text-sm">Bem-vindo</p>
@@ -88,14 +88,14 @@ export default async function ConsultorioDashboard() {
 
         {/* Links rápidos */}
         <div className="space-y-2">
-          <Link href="/consultorio/convites" className="flex items-center gap-3 bg-purple-50 border border-purple-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-            <Shuffle size={18} strokeWidth={1.75} className="text-purple-600 shrink-0" />
+          <Link href="/consultorio/convites" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
+            <Shuffle size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
             <div>
-              <p className="font-bold text-sm text-purple-800">Pedidos diretos</p>
+              <p className="font-bold text-sm text-[#0B3C74]">Pedidos diretos</p>
               <p className="text-xs text-purple-500 mt-0.5">Médicos que pediram uma sala específica →</p>
             </div>
           </Link>
-          <Link href="/consultorio/faturacao" className="flex items-center gap-3 bg-teal-50 border border-teal-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
+          <Link href="/consultorio/faturacao" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
             <TrendingUp size={18} strokeWidth={1.75} className="text-[#00A99D] shrink-0" />
             <div>
               <p className="font-bold text-sm text-[#0B3C74]">Faturação</p>

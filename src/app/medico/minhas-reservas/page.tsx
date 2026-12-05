@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useEffect } from "react";
 import { TopBar } from "@/components/nav";
 import Link from "next/link";
@@ -48,13 +48,13 @@ const TIPO_LABEL: Record<string, string> = {
 
 const ESTADO_CFG: Record<EstadoReserva, { label: string; icon: React.ReactNode; cls: string }> = {
   CONFIRMADA:           { label: "Confirmada",        icon: <CheckCircle2 size={13} strokeWidth={2} />, cls: "bg-emerald-50 text-emerald-700" },
-  PENDENTE_PAGAMENTO:   { label: "Pend. Pagamento",   icon: <Hourglass size={13} strokeWidth={2} />,    cls: "bg-teal-50 text-teal-700" },
+  PENDENTE_PAGAMENTO:   { label: "Pend. Pagamento",   icon: <Hourglass size={13} strokeWidth={2} />,    cls: "bg-slate-50 text-[#0B3C74]" },
   CANCELADA:            { label: "Cancelada",          icon: <XCircle size={13} strokeWidth={2} />,      cls: "bg-red-50 text-red-600" },
   CANCELADA_PROFISSIONAL:{ label: "Cancelada",         icon: <XCircle size={13} strokeWidth={2} />,      cls: "bg-red-50 text-red-600" },
   CANCELADA_CLINICA:    { label: "Cancelada",          icon: <XCircle size={13} strokeWidth={2} />,      cls: "bg-red-50 text-red-600" },
   CONCLUIDA:            { label: "Concluída",          icon: <BadgeCheck size={13} strokeWidth={2} />,   cls: "bg-gray-100 text-gray-500" },
   AGUARDANDO_VISTORIA:  { label: "Em vistoria",        icon: <Search size={13} strokeWidth={2} />,       cls: "bg-blue-50 text-blue-700" },
-  DISPUTA_SALA:         { label: "Em disputa",         icon: <ShieldAlert size={13} strokeWidth={2} />,  cls: "bg-teal-50 text-teal-700" },
+  DISPUTA_SALA:         { label: "Em disputa",         icon: <ShieldAlert size={13} strokeWidth={2} />,  cls: "bg-slate-50 text-[#0B3C74]" },
 };
 
 function formatAOA(v: number) {
@@ -166,9 +166,9 @@ function ReservaCard({
 
         {/* Disputa notice */}
         {r.estado === "DISPUTA_SALA" && (
-          <div className="flex items-start gap-2 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5">
+          <div className="flex items-start gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
             <AlertTriangle size={13} strokeWidth={2} className="text-[#00A99D] shrink-0 mt-0.5" />
-            <div className="text-xs text-teal-700">
+            <div className="text-xs text-[#0B3C74]">
               <p className="font-bold">Disputa aberta</p>
               <p className="mt-0.5 text-[#00A99D]">O consultório reportou um problema durante a vistoria. A equipa MedFreela irá contactá-lo.</p>
             </div>
@@ -190,7 +190,7 @@ function ReservaCard({
             <button
               onClick={() => onTerminar(r.id)}
               disabled={terminandoId === r.id}
-              className="flex-1 text-center text-xs font-semibold text-white bg-gradient-to-r from-[#0B3C74] to-[#00A99D] py-2.5 rounded-xl active:opacity-80 transition-opacity disabled:opacity-60 flex items-center justify-center gap-1.5"
+              className="flex-1 text-center text-xs font-semibold text-white bg-[#0B3C74] py-2.5 rounded-xl active:opacity-80 transition-opacity disabled:opacity-60 flex items-center justify-center gap-1.5"
             >
               {terminandoId === r.id
                 ? <><Loader2 size={12} className="animate-spin" /> A terminar…</>
@@ -204,7 +204,7 @@ function ReservaCard({
         {r.estado === "CONCLUIDA" && (
           <Link
             href={`/medico/salas/${r.sala.id}/avaliar?reserva=${r.id}`}
-            className="flex-1 text-center text-xs font-semibold text-teal-700 border border-teal-100 bg-teal-50 py-2.5 rounded-xl active:opacity-80 transition-opacity inline-flex items-center justify-center gap-1"
+            className="flex-1 text-center text-xs font-semibold text-[#0B3C74] border border-slate-200 bg-slate-50 py-2.5 rounded-xl active:opacity-80 transition-opacity inline-flex items-center justify-center gap-1"
           >
             <Star size={12} strokeWidth={1.75} fill="currentColor" /> Avaliar Sala
           </Link>
@@ -288,7 +288,7 @@ export default function MinhasReservas() {
       <TopBar titulo="Minhas Reservas" back="/medico" />
 
       {/* Summary header */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] mx-4 mt-4 rounded-2xl px-5 py-5">
+      <div className="bg-[#0B3C74] mx-4 mt-4 rounded-2xl px-5 py-5">
         <p className="text-blue-200 text-xs font-semibold uppercase tracking-wide">Reservas activas</p>
         <p className="text-white text-4xl font-black mt-1">{confirmadas}</p>
         <p className="text-blue-200 text-xs mt-1">

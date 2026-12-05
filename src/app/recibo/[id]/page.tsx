@@ -122,7 +122,7 @@ function ReciboContent({ id }: { id: string }) {
       {/* Receipt card */}
       <div className="mx-4 bg-white rounded-3xl overflow-hidden shadow-sm print:shadow-none print:rounded-none print:mx-0">
         {/* Colour stripe */}
-        <div className="h-1.5 bg-gradient-to-r from-[#0B3C74] to-[#00A99D]" />
+        <div className="h-1.5 bg-[#0B3C74]" />
 
         {/* Brand */}
         <div className="px-6 pt-5 pb-4 text-center border-b border-gray-100">
@@ -140,7 +140,7 @@ function ReciboContent({ id }: { id: string }) {
         {/* Status */}
         <div className="px-6 py-5 flex flex-col items-center border-b border-gray-100">
           <div className={`w-14 h-14 rounded-full flex items-center justify-center mb-2.5 ${
-            rejeitado ? "bg-red-100" : confirmado ? "bg-green-100" : "bg-teal-100"
+            rejeitado ? "bg-red-100" : confirmado ? "bg-green-100" : "bg-slate-100"
           }`}>
             {rejeitado
               ? <XCircle size={28} strokeWidth={1.5} className="text-red-400" />
@@ -151,7 +151,7 @@ function ReciboContent({ id }: { id: string }) {
           <span className={`text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full ${
             rejeitado ? "bg-red-50 text-red-600" :
             confirmado ? "bg-green-50 text-green-700" :
-            "bg-teal-50 text-teal-700"
+            "bg-slate-50 text-[#0B3C74]"
           }`}>
             {rejeitado ? "Rejeitado / Cancelado" : confirmado ? "✓ Confirmado" : "Aguarda Confirmação"}
           </span>

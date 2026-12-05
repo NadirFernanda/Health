@@ -47,7 +47,7 @@ export default async function PerfilPublicoMedico({ params }: { params: Promise<
   return (
     <div className="min-h-screen bg-[#f7f8fa] pb-12 lg:mx-auto lg:my-8 lg:min-h-0 lg:max-w-3xl lg:overflow-hidden lg:rounded-3xl lg:shadow-sm">
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#1a5fba] px-5 pt-10 pb-12">
+      <div className="bg-[#0B3C74] px-5 pt-10 pb-12">
         <Link href="/" className="inline-flex items-center gap-1.5 text-white/70 text-sm mb-6 hover:text-white transition-colors">
           <ArrowLeft size={14} strokeWidth={2} /> MedFreela
         </Link>
@@ -125,7 +125,7 @@ export default async function PerfilPublicoMedico({ params }: { params: Promise<
         </div>
         {prof.anosExperiencia && prof.anosExperiencia > 0 && (
           <div className="flex items-center gap-3 text-sm">
-            <div className="w-8 h-8 bg-teal-50 rounded-xl flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 bg-slate-50 rounded-xl flex items-center justify-center shrink-0">
               <Award size={14} strokeWidth={1.75} className="text-[#00A99D]" />
             </div>
             <div>

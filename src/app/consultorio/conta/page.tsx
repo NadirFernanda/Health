@@ -98,7 +98,7 @@ export default function ConsultorioContaPage() {
       <TopBar titulo="A minha Conta" back="/consultorio" />
 
       {/* Hero */}
-      <div className="bg-gradient-to-br from-[#007a72] to-[#00A99D] px-5 pt-7 pb-10">
+      <div className="bg-[#0B3C74] px-5 pt-7 pb-10">
         <div className="flex items-start justify-between">
           <div className="w-20 h-20 rounded-2xl bg-white/20 border-2 border-white/40 flex items-center justify-center text-3xl font-black text-white shadow-lg">
             {inicial}
@@ -207,7 +207,7 @@ export default function ConsultorioContaPage() {
           <div className="space-y-3 text-sm text-gray-700">
             {localizacao && (
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-teal-50 rounded-xl flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 bg-slate-50 rounded-xl flex items-center justify-center shrink-0">
                   <MapPin size={14} strokeWidth={1.75} className="text-[#00A99D]" />
                 </div>
                 <div>
@@ -259,7 +259,7 @@ export default function ConsultorioContaPage() {
       <div className="mx-4 mb-3 bg-white rounded-2xl border border-gray-100 overflow-hidden divide-y divide-gray-50">
         <Link href="/consultorio/salas" className="flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-teal-50 rounded-xl flex items-center justify-center">
+            <div className="w-8 h-8 bg-slate-50 rounded-xl flex items-center justify-center">
               <DoorOpen size={15} strokeWidth={1.75} className="text-[#00A99D]" />
             </div>
             <span className="text-sm font-medium text-gray-700">As minhas salas</span>

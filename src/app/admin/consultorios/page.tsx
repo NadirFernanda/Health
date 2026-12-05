@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useState } from "react";
 import { Check, X, Star, MessageCircle, MapPin, DoorOpen, Ban, RotateCcw, UserCheck, Search } from "lucide-react";
 
@@ -99,7 +99,7 @@ export default function AdminConsultorios() {
       {/* Header */}
       <div className="flex items-center justify-between pt-1">
         <h1 className="text-base font-bold text-gray-900">Gestão de Consultórios</h1>
-        <span className="bg-teal-50 text-teal-700 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">
+        <span className="bg-slate-50 text-[#0B3C74] text-xs font-bold px-2.5 py-1 rounded-full shrink-0">
           {lista.length} total
         </span>
       </div>
@@ -142,7 +142,7 @@ export default function AdminConsultorios() {
               {/* Cabeçalho do card */}
               <div className="flex items-start gap-3">
                 {/* Avatar */}
-                <div className="w-11 h-11 rounded-xl bg-teal-50 flex items-center justify-center font-bold text-teal-700 text-xl shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-slate-50 flex items-center justify-center font-bold text-[#0B3C74] text-xl shrink-0">
                   {c.nome.charAt(0)}
                 </div>
 
@@ -236,7 +236,7 @@ export default function AdminConsultorios() {
 
               <button
                 onClick={() => entrarComo(c.id)}
-                className="mt-2 w-full border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-1.5"
+                className="mt-2 w-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[#0B3C74] text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-1.5"
               >
                 <UserCheck size={13} strokeWidth={2} />
                 Entrar como este consultório

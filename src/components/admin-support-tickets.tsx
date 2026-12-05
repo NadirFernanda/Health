@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { ChevronLeft, MessageCircle, Clock, Tag, CheckCircle, Circle, Send } from "lucide-react";
@@ -41,7 +41,7 @@ const estadoBadge: Record<string, { cls: string; label: string; icon: typeof Cir
 
 const prioridadeBadge: Record<string, { cls: string; label: string }> = {
   NORMAL:  { cls: "bg-gray-100 text-gray-500",      label: "Normal" },
-  ALTA:    { cls: "bg-teal-100 text-[#00A99D]",   label: "Alta" },
+  ALTA:    { cls: "bg-slate-100 text-[#00A99D]",   label: "Alta" },
   URGENTE: { cls: "bg-red-100 text-red-600",         label: "Urgente" },
 };
 
@@ -249,7 +249,7 @@ export function AdminSupportTickets() {
       {/* Header */}
       <div className="flex items-center justify-between pt-1">
         <h1 className="text-base font-bold text-gray-900">Tickets de Suporte</h1>
-        <span className="bg-teal-50 text-teal-700 text-xs font-bold px-2.5 py-1 rounded-full">
+        <span className="bg-slate-50 text-[#0B3C74] text-xs font-bold px-2.5 py-1 rounded-full">
           {tickets.length} total
         </span>
       </div>

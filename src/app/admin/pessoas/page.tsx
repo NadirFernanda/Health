@@ -92,8 +92,8 @@ const roleIcon: Record<Role, React.ReactNode> = {
 
 const roleColor: Record<Role, string> = {
   MEDICO:            "bg-blue-50 text-[#0B3C74]",
-  CLINICA:           "bg-teal-50 text-[#00796b]",
-  PROPRIETARIO_SALA: "bg-purple-50 text-purple-700",
+  CLINICA:           "bg-slate-50 text-[#00796b]",
+  PROPRIETARIO_SALA: "bg-slate-50 text-[#0B3C74]",
 };
 
 function VerifBadge({ estado }: { estado: string }) {
@@ -312,7 +312,7 @@ export default function AdminPessoas() {
                           {p.totalAvaliacoes > 0 && <Metrica label="Rating" valor={`★ ${p.rating.toFixed(1)}`} />}
                           {(p.saldoCarteira ?? 0) > 0 && <Metrica label="Carteira" valor={formatAOA(p.saldoCarteira!)} />}
                           {p.disponivelAgora && (
-                            <span className="text-[10px] font-semibold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] font-semibold text-[#0B3C74] bg-slate-50 px-2 py-0.5 rounded-full">
                               Disponível agora
                             </span>
                           )}

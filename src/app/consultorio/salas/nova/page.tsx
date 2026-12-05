@@ -77,7 +77,7 @@ export default function NovaSalaConsultorio() {
   if (done) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#f7f8fa] px-6 text-center">
-        <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mb-4">
+        <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-4">
           <DoorOpen size={40} strokeWidth={1.5} className="text-[#00A99D]" />
         </div>
         <h2 className="text-xl font-bold text-gray-900">Sala Publicada!</h2>
@@ -137,7 +137,7 @@ export default function NovaSalaConsultorio() {
                   type="button"
                   onClick={() => setTipo(t.key)}
                   className={`w-full flex items-center gap-3 p-3 rounded-xl border-2 text-left transition-colors ${
-                    tipo === t.key ? "border-[#00A99D] bg-teal-50" : "border-gray-100 bg-white"
+                    tipo === t.key ? "border-[#00A99D] bg-slate-50" : "border-gray-100 bg-white"
                   }`}
                 >
                   <div className="flex-1">
@@ -201,7 +201,7 @@ export default function NovaSalaConsultorio() {
                 type="button"
                 onClick={() => toggleEquip(e.key)}
                 className={`w-full flex items-center justify-between p-3.5 rounded-xl border-2 transition-colors ${
-                  equip[e.key] ? "border-[#00A99D] bg-teal-50" : "border-gray-100 bg-white"
+                  equip[e.key] ? "border-[#00A99D] bg-slate-50" : "border-gray-100 bg-white"
                 }`}
               >
                 <span className={`text-sm font-medium ${equip[e.key] ? "text-[#00A99D]" : "text-gray-700"}`}>{e.label}</span>

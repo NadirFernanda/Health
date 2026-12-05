@@ -1,4 +1,4 @@
-﻿import { getAuthSession, getClinicaFromSession } from "@/lib/api-auth";
+import { getAuthSession, getClinicaFromSession } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { TopBar } from "@/components/nav";
 import Link from "next/link";
@@ -86,9 +86,9 @@ export default async function DetalhePlantaoClinica({
   const estadoCand: Record<string, { label: string; cls: string }> = {
     PENDENTE:              { label: "Pendente",           cls: "bg-yellow-50 text-yellow-700" },
     CONTRATO_PENDENTE:     { label: "Contrato enviado",   cls: "bg-blue-50 text-blue-700" },
-    AGUARDANDO_PAGAMENTO:  { label: "Ag. pagamento",      cls: "bg-teal-50 text-teal-700" },
+    AGUARDANDO_PAGAMENTO:  { label: "Ag. pagamento",      cls: "bg-slate-50 text-[#0B3C74]" },
     ACEITE:                { label: "Aceite",             cls: "bg-green-50 text-green-700" },
-    CONCLUIDO:             { label: "Concluído",          cls: "bg-teal-50 text-teal-700" },
+    CONCLUIDO:             { label: "Concluído",          cls: "bg-slate-50 text-[#0B3C74]" },
     RECUSADO:              { label: "Recusado",           cls: "bg-red-50 text-red-600" },
     CANCELADA:             { label: "Cancelada",          cls: "bg-gray-100 text-gray-500" },
   };
@@ -234,7 +234,7 @@ export default async function DetalhePlantaoClinica({
                 return (
                   <div className="mt-2">
                     {jaLiberado ? (
-                      <span className="w-full flex items-center justify-center text-xs text-teal-600 font-semibold bg-teal-50 rounded-xl py-2.5">
+                      <span className="w-full flex items-center justify-center text-xs text-[#0B3C74] font-semibold bg-slate-50 rounded-xl py-2.5">
                         Pagamento já liberado
                       </span>
                     ) : plantao.pagamentoPorVaga && !escrow ? (

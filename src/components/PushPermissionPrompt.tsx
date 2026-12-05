@@ -23,8 +23,7 @@ export default function PushPermissionPrompt() {
     if (tried.current) return;
     tried.current = true;
 
-    if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
-    if (Notification.permission === "denied") return;
+    if (!("serviceWorker" in navigator)) return;
 
     async function setup() {
       try {
@@ -32,7 +31,7 @@ export default function PushPermissionPrompt() {
         await navigator.serviceWorker.ready;
 
         // Only subscribe if permission already granted; don't auto-prompt on first load
-        if (Notification.permission === "granted") {
+        if ("PushManager" in window && "Notification" in window && Notification.permission === "granted" && VAPID_PUBLIC_KEY) {
           await subscribe(reg);
         }
       } catch {
@@ -47,7 +46,7 @@ export default function PushPermissionPrompt() {
 }
 
 export async function requestPushPermission(): Promise<boolean> {
-  if (!("serviceWorker" in navigator) || !("PushManager" in window)) return false;
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !VAPID_PUBLIC_KEY) return false;
   if (Notification.permission === "denied") return false;
 
   const permission = await Notification.requestPermission();

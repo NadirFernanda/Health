@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useEffect } from "react";
 import { TopBar } from "@/components/nav";
 import Link from "next/link";
@@ -30,7 +30,7 @@ const TIPO_LABEL: Record<string, string> = {
 
 const TIPO_COLOR: Record<string, string> = {
   CONSULTORIO:   "bg-[#0B3C74]/10 text-[#0B3C74]",
-  OBSERVACAO:    "bg-teal-50 text-teal-700",
+  OBSERVACAO:    "bg-slate-50 text-[#0B3C74]",
   PROCEDIMENTOS: "bg-[#0B3C74]/5 text-[#0B3C74]",
 };
 
@@ -133,7 +133,7 @@ export default function BuscarSalas() {
       <TopBar titulo="Salas & Consultórios" back="/medico" />
 
       {/* Banner */}
-      <div className="mx-4 mt-4 bg-gradient-to-br from-[#0B3C74] to-[#00A99D] rounded-2xl px-5 py-5 text-white">
+      <div className="mx-4 mt-4 bg-[#0B3C74] rounded-2xl px-5 py-5 text-white">
         <p className="font-black text-lg leading-tight">Space-as-a-Service</p>
         <p className="text-blue-200 text-xs mt-1 leading-relaxed">
           Reserve um consultório por hora dentro de uma clínica verificada — sem contratos longos.

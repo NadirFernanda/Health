@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { use, useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -158,7 +158,7 @@ export default function AdminContaDetalhe({ params }: { params: Promise<{ profis
         <button
           onClick={entrarNaConta}
           disabled={impersonating}
-          className="shrink-0 flex items-center gap-1.5 border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-semibold px-3 py-2 rounded-xl transition-colors disabled:opacity-60"
+          className="shrink-0 flex items-center gap-1.5 border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[#0B3C74] text-xs font-semibold px-3 py-2 rounded-xl transition-colors disabled:opacity-60"
         >
           {impersonating
             ? <Loader2 size={12} className="animate-spin" />
@@ -168,7 +168,7 @@ export default function AdminContaDetalhe({ params }: { params: Promise<{ profis
       </div>
 
       {/* Saldo */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] rounded-2xl px-5 py-5">
+      <div className="bg-[#0B3C74] rounded-2xl px-5 py-5">
         <p className="text-blue-200 text-xs">Saldo disponível</p>
         <p className="text-white text-3xl font-bold mt-0.5">{formatAOA(data.saldo)}</p>
         {data.pendente > 0 && (

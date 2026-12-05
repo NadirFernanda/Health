@@ -9,8 +9,7 @@ import {
 
 const passos = [
   {
-    icon: <Building2 size={40} strokeWidth={1.5} className="text-white" />,
-    cor: "from-[#0B3C74] to-[#1a5fba]",
+    icon: <Building2 size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
     titulo: "Bem-vinda ao MedFreela!",
     subtitulo: "A plataforma de gestão de plantões",
     descricao:
@@ -22,8 +21,7 @@ const passos = [
     ],
   },
   {
-    icon: <Users size={40} strokeWidth={1.5} className="text-white" />,
-    cor: "from-[#00A99D] to-[#007f7a]",
+    icon: <Users size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
     titulo: "Encontre os melhores profissionais",
     subtitulo: "Filtre por especialidade, zona e rating",
     descricao:
@@ -35,12 +33,11 @@ const passos = [
     ],
   },
   {
-    icon: <CreditCard size={40} strokeWidth={1.5} className="text-white" />,
-    cor: "from-[#7C3AED] to-[#5b21b6]",
+    icon: <CreditCard size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
     titulo: "Pagamentos simplificados",
     subtitulo: "Transferência bancária com confirmação manual",
     descricao:
-      "Os pagamentos são processados de forma segura pela plataforma. Acompanhe toda a faturação e gere recibos com um clique.",
+      "Registe a transferência bancária e acompanhe a confirmação manual no painel. A integração automática com um parceiro de pagamentos ainda está em preparação.",
     itens: [
       "Estado da transferência visível no painel",
       "Valor por profissional e total claros antes de publicar",
@@ -48,15 +45,14 @@ const passos = [
     ],
   },
   {
-    icon: <BadgeCheck size={40} strokeWidth={1.5} className="text-white" />,
-    cor: "from-[#0B3C74] to-[#00A99D]",
+    icon: <BadgeCheck size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
     titulo: "Comece a publicar agora",
-    subtitulo: "O seu primeiro plantão em menos de 2 minutos",
+    subtitulo: "Preencha os detalhes da vaga",
     descricao:
       "Preencha os dados da vaga, defina o valor e publique. Os profissionais verificados vão receber notificações e poderão candidatar-se de imediato.",
     itens: [
       "Formulário simples e rápido",
-      "Candidatos notificados em tempo real",
+      "Candidaturas acompanhadas no painel",
       "Aceite o candidato ideal com um clique",
     ],
   },
@@ -69,18 +65,18 @@ export default function BoasVindasClinica() {
   const ultimo = passo === passos.length - 1;
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa] flex flex-col">
-      {/* Hero colorido */}
-      <div className={`bg-gradient-to-br ${atual.cor} px-6 pt-14 pb-14 flex flex-col items-center text-center transition-all duration-300`}>
-        <div className="w-20 h-20 bg-white/20 rounded-3xl flex items-center justify-center mb-5 shadow-lg">
+    <div className="min-h-screen bg-white flex flex-col">
+      {/* Apresentação */}
+      <div className="bg-white px-6 pt-14 pb-14 flex flex-col items-center text-center">
+        <div className="w-20 h-20 bg-slate-100 rounded-3xl flex items-center justify-center mb-5">
           {atual.icon}
         </div>
-        <h1 className="text-white font-black text-2xl leading-tight mb-2">{atual.titulo}</h1>
-        <p className="text-white/80 text-sm">{atual.subtitulo}</p>
+        <h1 className="text-[#0B3C74] font-black text-2xl leading-tight mb-2">{atual.titulo}</h1>
+        <p className="text-slate-600 text-sm">{atual.subtitulo}</p>
       </div>
 
       {/* Conteúdo */}
-      <div className="flex-1 px-5 -mt-5">
+      <div className="flex-1 px-5">
         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-5 mb-4">
           <p className="text-gray-600 text-sm leading-6 mb-4">{atual.descricao}</p>
           <div className="space-y-2">

@@ -9,38 +9,35 @@ import {
 
 const passos = [
   {
-    icon: <Stethoscope size={40} strokeWidth={1.5} className="text-white" />,
-    cor: "from-[#0B3C74] to-[#1a5fba]",
+    icon: <Stethoscope size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
     titulo: "Bem-vindo ao MedFreela!",
     subtitulo: "A plataforma de plantões médicos de Angola",
     descricao:
       "Encontra plantões pagos em clínicas e hospitais, publica vagas para colegas substitutos e gere toda a tua agenda num só lugar.",
     itens: [
       "Plantões em Luanda e outras províncias",
-      "Pagamentos seguros e garantidos",
+      "Acompanhamento do estado dos pagamentos",
       "Perfis verificados de profissionais",
     ],
   },
   {
-    icon: <ShieldCheck size={40} strokeWidth={1.5} className="text-white" />,
-    cor: "from-[#00A99D] to-[#007f7a]",
+    icon: <ShieldCheck size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
     titulo: "Verifica o teu perfil",
     subtitulo: "Só perfis verificados podem candidatar-se",
     descricao:
-      "Para te candidatares a plantões, precisamos de confirmar a tua identidade e credenciais profissionais. O processo demora 24–48h.",
+      "Para te candidatares a plantões, precisamos de confirmar a tua identidade e credenciais profissionais. Receberás uma notificação após a análise.",
     itens: [
       "Carteira Profissional (OMA/SINOME)",
       "Bilhete de Identidade ou Passaporte",
-      "Prazo de análise: 24 a 48 horas",
+      "Estado da análise visível no perfil",
     ],
   },
   {
-    icon: <Search size={40} strokeWidth={1.5} className="text-white" />,
-    cor: "from-[#7C3AED] to-[#5b21b6]",
+    icon: <Search size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
     titulo: "Encontra o teu próximo plantão",
     subtitulo: "Filtra por especialidade, zona e valor",
     descricao:
-      "Navega nos plantões disponíveis, candidata-te com um clique e acompanha o estado das tuas candidaturas em tempo real.",
+      "Navega nos plantões disponíveis, candidata-te e acompanha o estado das tuas candidaturas no painel.",
     itens: [
       "Candidatura em 1 clique",
       "Notificações de aceitação/recusa",
@@ -48,8 +45,7 @@ const passos = [
     ],
   },
   {
-    icon: <CalendarDays size={40} strokeWidth={1.5} className="text-white" />,
-    cor: "from-[#0B3C74] to-[#00A99D]",
+    icon: <CalendarDays size={40} strokeWidth={1.5} className="text-[#0B3C74]" />,
     titulo: "Agenda sempre atualizada",
     subtitulo: "Plantões e reservas num calendário",
     descricao:
@@ -69,18 +65,18 @@ export default function BoasVindasMedico() {
   const ultimo = passo === passos.length - 1;
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa] flex flex-col">
-      {/* Hero colorido */}
-      <div className={`bg-gradient-to-br ${atual.cor} px-6 pt-14 pb-14 flex flex-col items-center text-center transition-all duration-300`}>
-        <div className="w-20 h-20 bg-white/20 rounded-3xl flex items-center justify-center mb-5 shadow-lg">
+    <div className="min-h-screen bg-white flex flex-col">
+      {/* Apresentação */}
+      <div className="bg-white px-6 pt-14 pb-14 flex flex-col items-center text-center">
+        <div className="w-20 h-20 bg-slate-100 rounded-3xl flex items-center justify-center mb-5">
           {atual.icon}
         </div>
-        <h1 className="text-white font-black text-2xl leading-tight mb-2">{atual.titulo}</h1>
-        <p className="text-white/80 text-sm">{atual.subtitulo}</p>
+        <h1 className="text-[#0B3C74] font-black text-2xl leading-tight mb-2">{atual.titulo}</h1>
+        <p className="text-slate-600 text-sm">{atual.subtitulo}</p>
       </div>
 
       {/* Conteúdo */}
-      <div className="flex-1 px-5 -mt-5">
+      <div className="flex-1 px-5">
         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-5 mb-4">
           <p className="text-gray-600 text-sm leading-6 mb-4">{atual.descricao}</p>
           <div className="space-y-2">

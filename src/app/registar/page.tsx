@@ -5,7 +5,7 @@ export default function RegistarPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white lg:mx-auto lg:my-8 lg:min-h-0 lg:max-w-6xl lg:overflow-hidden lg:rounded-3xl lg:shadow-sm">
       {/* Hero */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-6 pt-12 pb-10 flex flex-col items-center text-center">
+      <div className="bg-[#0B3C74] px-6 pt-12 pb-10 flex flex-col items-center text-center">
         <div className="bg-white rounded-2xl px-5 py-3 shadow-2xl shadow-black/25 mb-4">
           <img
             src="/Imagens/LOGO_MED_FREELA.png"
@@ -56,10 +56,10 @@ export default function RegistarPage() {
 
         <Link
           href="/registar/consultorio"
-          className="block bg-white border-2 border-[#00A99D] rounded-2xl p-5 transition-colors hover:bg-teal-50"
+          className="block bg-white border-2 border-[#00A99D] rounded-2xl p-5 transition-colors hover:bg-slate-50"
         >
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-teal-50 rounded-xl flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center shrink-0">
               <DoorOpen size={24} strokeWidth={1.75} className="text-[#00A99D]" />
             </div>
             <div className="flex-1">

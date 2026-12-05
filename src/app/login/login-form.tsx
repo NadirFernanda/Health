@@ -26,7 +26,7 @@ export default function LoginForm({
       <div>
         <label
           htmlFor="email"
-          className="block text-xs text-white/50 font-semibold mb-1.5 uppercase tracking-wider"
+          className="block text-xs text-slate-600 font-semibold mb-1.5 uppercase tracking-wider"
         >
           E-mail
         </label>
@@ -37,7 +37,7 @@ export default function LoginForm({
           autoComplete="email"
           required
           placeholder="o-seu@email.com"
-          className="w-full bg-white/8 border border-white/15 text-white placeholder-white/25 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-[#0B3C74] focus:bg-white/12 transition-all"
+          className="w-full bg-white border border-slate-300 text-slate-900 placeholder-slate-400 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-[#0B3C74] transition-all"
         />
       </div>
 
@@ -45,7 +45,7 @@ export default function LoginForm({
       <div>
         <label
           htmlFor="password"
-          className="block text-xs text-white/50 font-semibold mb-1.5 uppercase tracking-wider"
+          className="block text-xs text-slate-600 font-semibold mb-1.5 uppercase tracking-wider"
         >
           Palavra-passe
         </label>
@@ -57,19 +57,19 @@ export default function LoginForm({
             autoComplete="current-password"
             required
             placeholder="••••••••••••"
-            className="w-full bg-white/8 border border-white/15 text-white placeholder-white/25 rounded-xl px-4 py-3.5 pr-12 text-sm focus:outline-none focus:border-[#0B3C74] focus:bg-white/12 transition-all"
+            className="w-full bg-white border border-slate-300 text-slate-900 placeholder-slate-400 rounded-xl px-4 py-3.5 pr-12 text-sm focus:outline-none focus:border-[#0B3C74] transition-all"
           />
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors text-base"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#0B3C74] transition-colors text-base"
             aria-label={showPassword ? "Ocultar palavra-passe" : "Mostrar palavra-passe"}
           >
             {showPassword ? <EyeOff size={16} strokeWidth={1.75} /> : <Eye size={16} strokeWidth={1.75} />}
           </button>
         </div>
         <div className="text-right mt-1">
-          <Link href="/login/recuperar" className="text-xs text-white/50 hover:text-white/80 transition-colors">
+          <Link href="/login/recuperar" className="text-xs text-slate-600 hover:text-[#0B3C74] transition-colors">
             Esqueceu a password?
           </Link>
         </div>
@@ -77,7 +77,7 @@ export default function LoginForm({
 
       {/* Erro */}
       {state?.error && (
-        <div className="bg-red-500/15 border border-red-500/30 rounded-xl px-4 py-3 text-sm text-red-300 text-center flex items-center gap-2 justify-center">
+        <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm text-red-700 text-center flex items-center gap-2 justify-center">
           <AlertTriangle size={15} strokeWidth={2} />
           <span>{state.error}</span>
         </div>
@@ -87,7 +87,7 @@ export default function LoginForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full bg-[#0B3C74] hover:bg-[#093264] active:bg-[#00A99D] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl text-sm transition-all mt-2 shadow-lg shadow-[#0B3C74]/30 flex items-center justify-center gap-2"
+        className="w-full bg-[#0B3C74] hover:bg-[#093264] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl text-sm transition-all mt-2 flex items-center justify-center gap-2"
       >
         {pending ? (
           <>

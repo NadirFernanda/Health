@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
 import { TopBar } from "@/components/nav";
@@ -201,7 +201,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
       <TopBar titulo="" back="/consultorio/salas" />
 
       {/* ── Hero ── */}
-      <div className="bg-gradient-to-br from-[#007a72] to-[#00A99D] px-5 pt-2 pb-10 -mt-px">
+      <div className="bg-[#0B3C74] px-5 pt-2 pb-10 -mt-px">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
             <div className="w-14 h-14 rounded-2xl bg-white/20 border-2 border-white/30 flex items-center justify-center shrink-0 shadow-lg">
@@ -300,10 +300,10 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
 
       {/* ── Vistorias Pendentes ── */}
       {(loadingVistorias || vistorias.length > 0) && (
-        <div className="mx-4 mt-3 bg-white rounded-2xl border border-teal-100 shadow-sm overflow-hidden">
-          <div className="flex items-center gap-2 px-4 py-3 bg-teal-50 border-b border-teal-100">
+        <div className="mx-4 mt-3 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="flex items-center gap-2 px-4 py-3 bg-slate-50 border-b border-slate-200">
             <ClipboardCheck size={15} strokeWidth={2} className="text-[#00A99D] shrink-0" />
-            <h3 className="text-xs font-bold text-teal-700 uppercase tracking-widest flex-1">
+            <h3 className="text-xs font-bold text-[#0B3C74] uppercase tracking-widest flex-1">
               Vistorias Pendentes
             </h3>
             {vistorias.length > 0 && (
@@ -323,9 +323,9 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
                 <button
                   key={v.id}
                   onClick={() => abrirVistoria(v)}
-                  className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-teal-50/60 transition-colors text-left"
+                  className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-slate-50/60 transition-colors text-left"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-teal-100 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
                     <User size={16} strokeWidth={1.75} className="text-[#00A99D]" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -415,7 +415,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
                     type="button"
                     onClick={() => setEquip((e) => ({ ...e, [key]: !e[key] }))}
                     className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border-2 text-xs font-semibold transition-colors text-left ${
-                      equip[key] ? "border-[#00A99D] bg-teal-50 text-[#00A99D]" : "border-gray-100 text-gray-500"
+                      equip[key] ? "border-[#00A99D] bg-slate-50 text-[#00A99D]" : "border-gray-100 text-gray-500"
                     }`}
                   >
                     <span className={`w-4 h-4 rounded-md border-2 flex items-center justify-center shrink-0 ${
@@ -438,7 +438,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
         ) : (
           <div className="space-y-3 text-sm text-gray-700">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-teal-50 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center shrink-0">
                 <DoorOpen size={14} strokeWidth={1.75} className="text-[#00A99D]" />
               </div>
               <div>
@@ -456,7 +456,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-teal-50 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center shrink-0">
                 <Calendar size={14} strokeWidth={1.75} className="text-[#00A99D]" />
               </div>
               <div>
@@ -480,7 +480,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
           {equipDisponiveis.length > 0 ? (
             <div className="flex flex-wrap gap-1.5">
               {equipDisponiveis.map(({ label }) => (
-                <span key={label} className="inline-flex items-center gap-1 bg-teal-50 text-teal-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+                <span key={label} className="inline-flex items-center gap-1 bg-slate-50 text-[#0B3C74] text-xs font-semibold px-2.5 py-1 rounded-full">
                   <CheckCircle2 size={10} strokeWidth={2.5} /> {label}
                 </span>
               ))}
@@ -549,7 +549,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
 
             {/* Header */}
             <div className="flex items-start gap-3 px-5 pt-2 pb-4 border-b border-gray-100 shrink-0">
-              <div className="w-10 h-10 rounded-xl bg-teal-100 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
                 <ClipboardCheck size={18} strokeWidth={1.75} className="text-[#00A99D]" />
               </div>
               <div className="flex-1 min-w-0">
@@ -575,7 +575,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
             {/* Scrollable body */}
             <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
               {/* Info banner */}
-              <div className="flex items-start gap-2.5 bg-teal-50 border border-teal-100 rounded-xl px-3.5 py-3 text-xs text-teal-700">
+              <div className="flex items-start gap-2.5 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs text-[#0B3C74]">
                 <AlertCircle size={13} strokeWidth={2} className="shrink-0 mt-0.5" />
                 <p>Verifique o estado dos equipamentos. Se tudo estiver em ordem, libere o pagamento. Caso contrário, abra uma disputa.</p>
               </div>
@@ -631,7 +631,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
                   rows={3}
                   maxLength={500}
                   placeholder="Descreva qualquer problema encontrado…"
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-teal-300 transition-colors resize-none text-gray-700 placeholder:text-gray-300"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-slate-200 transition-colors resize-none text-gray-700 placeholder:text-gray-300"
                 />
               </div>
 
@@ -661,7 +661,7 @@ export default function GerirSalaPage({ params }: { params: Promise<{ id: string
                 <button
                   onClick={() => submeterVistoria(true)}
                   disabled={enviandoVistoria}
-                  className="flex-[1.4] flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#00A99D] to-[#007a72] text-white text-sm font-black py-3.5 rounded-2xl disabled:opacity-50 transition-opacity shadow-md"
+                  className="flex-[1.4] flex items-center justify-center gap-1.5 bg-[#0B3C74] text-white text-sm font-black py-3.5 rounded-2xl disabled:opacity-50 transition-opacity shadow-md"
                 >
                   {enviandoVistoria
                     ? <Loader2 size={15} className="animate-spin" />

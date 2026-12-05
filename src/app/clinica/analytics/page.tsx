@@ -113,7 +113,7 @@ export default async function AnalyticsClinica() {
           {[
             { label: "Plantões publicados", value: totalPlantoes, cor: "text-[#0B3C74]" },
             { label: "Vagas preenchidas", value: `${fillRate}%`, cor: "text-[#00A99D]" },
-            { label: "Pagamentos confirmados", value: formatAOA(totalGasto), cor: "text-purple-600", full: true },
+            { label: "Pagamentos confirmados", value: formatAOA(totalGasto), cor: "text-[#0B3C74]", full: true },
           ].map((k) => (
             <div
               key={k.label}

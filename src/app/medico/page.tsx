@@ -1,4 +1,4 @@
-﻿import { getAuthSession, getProfissionalFromSession } from "@/lib/api-auth";
+import { getAuthSession, getProfissionalFromSession } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import { PlantaoCard } from "@/components/plantao-card";
@@ -79,7 +79,7 @@ export default async function MedicoDashboard() {
   return (
     <div>
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-6 lg:rounded-3xl lg:px-8">
+      <div className="bg-[#0B3C74] px-5 pt-6 pb-6 lg:rounded-3xl lg:px-8">
         <div className="flex justify-center mb-4">
           <div className="bg-white rounded-xl px-4 py-2 shadow-lg shadow-black/20">
             <img src="/Imagens/LOGO_MED_FREELA.png" alt="MedFreela" className="object-contain h-11 w-auto" />
@@ -143,7 +143,7 @@ export default async function MedicoDashboard() {
             <p className="text-xs text-[#0B3C74]/70 mt-0.5">Ver todos os plantões aos quais te candidataste →</p>
           </div>
         </Link>
-        <Link href="/medico/publicar-plantao" className="flex items-center justify-between bg-teal-50 border border-teal-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
+        <Link href="/medico/publicar-plantao" className="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
           <div>
             <p className="font-bold text-sm text-[#0B3C74]">Tens um plantão que não podes fazer?</p>
             <p className="text-xs text-[#00A99D] mt-0.5">Publica a vaga e paga um substituto →</p>
@@ -155,23 +155,23 @@ export default async function MedicoDashboard() {
             <p className="text-xs text-blue-600 mt-0.5">Ver vagas que publicaste e as candidaturas →</p>
           </div>
         </Link>
-        <Link href="/medico/minhas-reservas" className="flex items-center justify-between bg-teal-50 border border-teal-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
+        <Link href="/medico/minhas-reservas" className="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
           <div>
-            <p className="font-bold text-sm text-teal-800">Minhas Reservas de Salas</p>
-            <p className="text-xs text-teal-600 mt-0.5">Ver e gerir as tuas reservas de consultórios →</p>
+            <p className="font-bold text-sm text-[#0B3C74]">Minhas Reservas de Salas</p>
+            <p className="text-xs text-[#0B3C74] mt-0.5">Ver e gerir as tuas reservas de consultórios →</p>
           </div>
         </Link>
-        <Link href="/medico/agenda" className="flex items-center gap-3 bg-indigo-50 border border-indigo-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-          <CalendarDays size={18} strokeWidth={1.75} className="text-indigo-600 shrink-0" />
+        <Link href="/medico/agenda" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
+          <CalendarDays size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
           <div>
-            <p className="font-bold text-sm text-indigo-800">Agenda</p>
+            <p className="font-bold text-sm text-[#0B3C74]">Agenda</p>
             <p className="text-xs text-indigo-500 mt-0.5">Ver os teus plantões e reservas num calendário →</p>
           </div>
         </Link>
-        <Link href="/medico/matching" className="flex items-center gap-3 bg-purple-50 border border-purple-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-          <Shuffle size={18} strokeWidth={1.75} className="text-purple-600 shrink-0" />
+        <Link href="/medico/matching" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
+          <Shuffle size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
           <div>
-            <p className="font-bold text-sm text-purple-800">Matching direto</p>
+            <p className="font-bold text-sm text-[#0B3C74]">Matching direto</p>
             <p className="text-xs text-purple-500 mt-0.5">Convida um colega substituto ou reserva uma sala específica →</p>
           </div>
         </Link>

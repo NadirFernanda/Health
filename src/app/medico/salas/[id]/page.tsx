@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { TopBar } from "@/components/nav";
 import { useRouter } from "next/navigation";
 import { useState, use, useEffect } from "react";
@@ -211,7 +211,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
 
         <button
           onClick={() => router.push("/medico/minhas-reservas")}
-          className="mt-6 bg-gradient-to-r from-[#0B3C74] to-[#00A99D] text-white font-bold px-6 py-3.5 rounded-2xl w-full max-w-xs shadow-lg"
+          className="mt-6 bg-[#0B3C74] text-white font-bold px-6 py-3.5 rounded-2xl w-full max-w-xs shadow-lg"
         >
           Ver as minhas reservas
         </button>
@@ -245,7 +245,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
         <ProgressBar current="pagamento" />
         <div className="px-4 space-y-4">
           {/* Resumo */}
-          <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] rounded-2xl px-5 py-5 text-white">
+          <div className="bg-[#0B3C74] rounded-2xl px-5 py-5 text-white">
             <p className="text-blue-200 text-xs font-semibold uppercase tracking-wide">Resumo da reserva</p>
             <p className="text-white font-black text-lg mt-1">{sala.proprietario?.nome ?? "–"} — {sala.nome}</p>
             <p className="text-blue-200 text-xs mt-0.5 flex items-center gap-1">
@@ -274,7 +274,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
           <button
             onClick={handleCriarReserva}
             disabled={reservandoLoading}
-            className="w-full bg-gradient-to-r from-[#0B3C74] to-[#00A99D] disabled:opacity-50 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg"
+            className="w-full bg-[#0B3C74] disabled:opacity-50 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg"
           >
             {reservandoLoading
               ? <><Loader2 size={16} className="animate-spin" /> A confirmar…</>
@@ -301,7 +301,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
 
         <div className="px-4 space-y-3">
           {/* Cabeçalho do contrato */}
-          <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] rounded-2xl px-5 py-5 text-white">
+          <div className="bg-[#0B3C74] rounded-2xl px-5 py-5 text-white">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
                 <ScrollText size={20} strokeWidth={1.75} className="text-white" />
@@ -353,7 +353,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
             {/* Objecto */}
             <div className="px-4 py-4 border-b border-gray-50">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-6 h-6 rounded-lg bg-teal-50 flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-lg bg-slate-50 flex items-center justify-center shrink-0">
                   <FileText size={13} strokeWidth={2} className="text-[#00A99D]" />
                 </div>
                 <p className="text-xs font-black text-gray-700 uppercase tracking-wider">Objecto do Contrato</p>
@@ -366,7 +366,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
             {/* Obrigações do cessionário */}
             <div className="px-4 py-4 border-b border-gray-50">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-6 h-6 rounded-lg bg-teal-50 flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-lg bg-slate-50 flex items-center justify-center shrink-0">
                   <Scale size={13} strokeWidth={2} className="text-[#00A99D]" />
                 </div>
                 <p className="text-xs font-black text-gray-700 uppercase tracking-wider">Obrigações do Cessionário</p>
@@ -382,7 +382,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
                   "Reportar imediatamente qualquer avaria ou dano nos equipamentos.",
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="w-4 h-4 bg-teal-50 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-4 h-4 bg-slate-50 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                       <Check size={9} strokeWidth={3} className="text-[#00A99D]" />
                     </span>
                     {item}
@@ -432,7 +432,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
                   Cancelamento com antecedência superior a 24h: reembolso de 100% do valor pago.
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="w-4 h-4 bg-teal-50 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-4 h-4 bg-slate-50 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                     <AlertTriangle size={9} strokeWidth={3} className="text-teal-500" />
                   </span>
                   Cancelamento com menos de 24h de antecedência: sem direito a reembolso.
@@ -464,7 +464,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
           <button
             onClick={() => setContratoAceite((v) => !v)}
             className={`w-full flex items-start gap-3 bg-white border-2 rounded-2xl px-4 py-4 transition-colors text-left ${
-              contratoAceite ? "border-[#00A99D] bg-teal-50/50" : "border-gray-200"
+              contratoAceite ? "border-[#00A99D] bg-slate-50/50" : "border-gray-200"
             }`}
           >
             <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
@@ -486,7 +486,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
           <button
             disabled={!contratoAceite || reservandoLoading}
             onClick={handleAssinarContrato}
-            className="w-full bg-gradient-to-r from-[#0B3C74] to-[#00A99D] disabled:from-gray-200 disabled:to-gray-200 disabled:text-gray-400 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#0B3C74]/20 transition-all"
+            className="w-full bg-[#0B3C74] disabled:bg-gray-200 disabled:text-gray-400 text-white font-black py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#0B3C74]/20 transition-all"
           >
             {reservandoLoading ? (
               <><Loader2 size={16} className="animate-spin" /> A processar…</>
@@ -565,7 +565,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
           </div>
 
           {/* Preço estimado */}
-          <div className="bg-gradient-to-r from-[#0B3C74]/8 to-[#00A99D]/8 border border-[#0B3C74]/10 rounded-2xl px-4 py-4 flex items-center justify-between">
+          <div className="bg-slate-50 border border-[#0B3C74]/10 rounded-2xl px-4 py-4 flex items-center justify-between">
             <div>
               <p className="text-xs text-gray-500">{formatAOA(sala.precoPorHora)}/h × {duracao}h</p>
               <p className="text-[#0B3C74] font-black text-xl mt-0.5">{formatAOA(valorTotal)}</p>
@@ -578,7 +578,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
           <button
             disabled={!data || !horaInicio}
             onClick={() => setStep("contrato")}
-            className="w-full bg-gradient-to-r from-[#0B3C74] to-[#00A99D] disabled:from-gray-200 disabled:to-gray-200 disabled:text-gray-400 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-[#0B3C74]/20"
+            className="w-full bg-[#0B3C74] disabled:bg-gray-200 disabled:text-gray-400 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-1.5 transition-all shadow-lg shadow-[#0B3C74]/20"
           >
             Ver Contrato <ChevronRight size={15} strokeWidth={2.5} />
           </button>
@@ -593,7 +593,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
       <TopBar titulo="" back="/medico/salas" />
 
       {/* Hero */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-2 pb-8 -mt-px">
+      <div className="bg-[#0B3C74] px-5 pt-2 pb-8 -mt-px">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-14 h-14 rounded-2xl bg-white/20 border-2 border-white/30 flex items-center justify-center text-2xl font-black text-white shadow-lg">
             {sala.proprietario?.nome?.charAt(0) ?? "–"}
@@ -676,7 +676,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
             Cancelamento com &gt;24h — reembolso 100%
           </p>
           <p className="flex items-center gap-2">
-            <span className="w-5 h-5 bg-teal-50 rounded-full flex items-center justify-center shrink-0">
+            <span className="w-5 h-5 bg-slate-50 rounded-full flex items-center justify-center shrink-0">
               <AlertTriangle size={11} strokeWidth={2} className="text-teal-500" />
             </span>
             Cancelamento com &lt;24h — sem reembolso
@@ -694,7 +694,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
       <div className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-0 right-0 mx-auto bg-white border-t border-gray-100 px-4 py-3 z-[60] lg:static lg:mt-6 lg:max-w-xl lg:rounded-2xl lg:border">
         <button
           onClick={() => setStep("horario")}
-          className="w-full bg-gradient-to-r from-[#0B3C74] to-[#00A99D] text-white font-bold py-4 rounded-2xl text-base active:scale-[0.99] transition-transform shadow-lg shadow-[#0B3C74]/20"
+          className="w-full bg-[#0B3C74] text-white font-bold py-4 rounded-2xl text-base active:scale-[0.99] transition-transform shadow-lg shadow-[#0B3C74]/20"
         >
           RESERVAR ESTA SALA
         </button>

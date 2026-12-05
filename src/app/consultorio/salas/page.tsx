@@ -62,7 +62,7 @@ export default async function ConsultorioSalasPage() {
                 <Link key={sala.id} href={`/consultorio/salas/${sala.id}`} className="block bg-white rounded-2xl border border-gray-100 p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-teal-50 rounded-xl flex items-center justify-center">
+                      <div className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center">
                         <DoorOpen size={18} strokeWidth={1.75} className="text-[#00A99D]" />
                       </div>
                       <div>

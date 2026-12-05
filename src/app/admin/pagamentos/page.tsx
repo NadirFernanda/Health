@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { Check, X, Loader2, Building2, User, Calendar, CreditCard, Stethoscope, Search, Printer } from "lucide-react";
@@ -172,7 +172,7 @@ export default function AdminPagamentos() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5">
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                      p.tipo === "TURNO" ? "bg-blue-100 text-blue-700" : "bg-teal-100 text-teal-700"
+                      p.tipo === "TURNO" ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-[#0B3C74]"
                     }`}>
                       {p.tipo === "TURNO" ? "PLANTÃO" : "SALA"}
                     </span>

@@ -239,7 +239,7 @@ export default function AgendaMedico() {
                 {listagem.map((ev) => {
                   const d = eventoData(ev);
                   const dateChip = (
-                    <div className={`w-9 h-9 rounded-xl flex flex-col items-center justify-center shrink-0 ${ev.tipo === "plantao" ? "bg-blue-50" : "bg-teal-50"}`}>
+                    <div className={`w-9 h-9 rounded-xl flex flex-col items-center justify-center shrink-0 ${ev.tipo === "plantao" ? "bg-blue-50" : "bg-slate-50"}`}>
                       <span className={`text-[9px] font-bold leading-none ${ev.tipo === "plantao" ? "text-[#0B3C74]" : "text-[#00A99D]"}`}>
                         {MESES[d.getMonth()].slice(0, 3).toUpperCase()}
                       </span>

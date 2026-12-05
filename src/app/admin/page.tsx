@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -33,7 +33,7 @@ function KpiCard({ icon: Icon, title, value, sub, color }: {
   const cls = {
     blue:  "bg-[#0B3C74]/10 text-[#0B3C74]",
     green: "bg-green-50 text-green-600",
-    teal:  "bg-teal-50 text-[#00A99D]",
+    teal:  "bg-slate-50 text-[#00A99D]",
     navy:  "bg-[#0B3C74]/5 text-[#0B3C74]",
   }[color];
   return (
@@ -202,8 +202,8 @@ export default function AdminDashboard() {
         {[
           { href: "/admin/medicos",       label: "Profissionais", color: "bg-blue-50 text-[#0B3C74]" },
           { href: "/admin/clinicas",      label: "Clínicas",      color: "bg-green-50 text-green-700" },
-          { href: "/admin/consultorios",  label: "Consultórios",  color: "bg-teal-50 text-teal-700" },
-          { href: "/admin/plantoes",      label: "Plantões",      color: "bg-teal-50 text-teal-700" },
+          { href: "/admin/consultorios",  label: "Consultórios",  color: "bg-slate-50 text-[#0B3C74]" },
+          { href: "/admin/plantoes",      label: "Plantões",      color: "bg-slate-50 text-[#0B3C74]" },
           { href: "/admin/transacoes",    label: "Finanças",      color: "bg-[#0B3C74]/5 text-[#0B3C74]" },
           { href: "/admin/support",       label: "Suporte",       color: "bg-gray-50 text-gray-700" },
         ].map((l) => (

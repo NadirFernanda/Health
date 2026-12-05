@@ -64,7 +64,7 @@ export default async function ClinicaDashboard() {
   return (
     <div>
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-6 lg:rounded-3xl lg:px-8">
+      <div className="bg-[#0B3C74] px-5 pt-6 pb-6 lg:rounded-3xl lg:px-8">
         {/* Logo centrada no topo */}
         <div className="flex justify-center mb-4">
           <div className="bg-white rounded-xl px-4 py-2 shadow-lg shadow-black/20">
@@ -138,10 +138,10 @@ export default async function ClinicaDashboard() {
             <p className="text-xs text-emerald-600 mt-0.5">Taxa de preenchimento, candidaturas e especialidades →</p>
           </div>
         </Link>
-        <Link href="/clinica/matching" className="flex items-center gap-3 bg-purple-50 border border-purple-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-          <Shuffle size={18} strokeWidth={1.75} className="text-purple-600 shrink-0" />
+        <Link href="/clinica/matching" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
+          <Shuffle size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
           <div>
-            <p className="font-bold text-sm text-purple-800">Matching direto</p>
+            <p className="font-bold text-sm text-[#0B3C74]">Matching direto</p>
             <p className="text-xs text-purple-500 mt-0.5">Convida um médico específico para o teu turno →</p>
           </div>
         </Link>
@@ -152,11 +152,11 @@ export default async function ClinicaDashboard() {
             <p className="text-xs text-blue-600 mt-0.5">Pesquisa e avalia médicos registados na plataforma →</p>
           </div>
         </Link>
-        <Link href="/clinica/salas" className="flex items-center gap-3 bg-teal-50 border border-teal-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
-          <DoorOpen size={18} strokeWidth={1.75} className="text-teal-700 shrink-0" />
+        <Link href="/clinica/salas" className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
+          <DoorOpen size={18} strokeWidth={1.75} className="text-[#0B3C74] shrink-0" />
           <div>
-            <p className="font-bold text-sm text-teal-800">Salas da clínica</p>
-            <p className="text-xs text-teal-700 mt-0.5">Publica espaços e acompanha reservas →</p>
+            <p className="font-bold text-sm text-[#0B3C74]">Salas da clínica</p>
+            <p className="text-xs text-[#0B3C74] mt-0.5">Publica espaços e acompanha reservas →</p>
           </div>
         </Link>
         <Link href="/support" className="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">

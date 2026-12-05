@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import React, { useState, useEffect, useRef } from "react";
 import { TopBar } from "@/components/nav";
 import { logoutAction } from "@/app/actions/auth";
@@ -125,7 +125,7 @@ export default function ContaClinica() {
       <TopBar titulo="A minha Conta" back="/clinica" />
 
       {/* Hero */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#1a5fba] px-5 pt-7 pb-10">
+      <div className="bg-[#0B3C74] px-5 pt-7 pb-10">
         <div className="flex items-start justify-between">
           {/* Logo / inicial */}
           <div className="relative">
@@ -324,7 +324,7 @@ export default function ContaClinica() {
 
       {/* Verificação */}
       {!clinica.verified && clinica.estadoVerificacao !== "EM_ANALISE" && (
-        <div className="mx-4 mb-3 bg-teal-50 border border-teal-200 rounded-2xl p-4">
+        <div className="mx-4 mb-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
           <div className="flex items-start gap-3">
             <Lock size={22} strokeWidth={1.75} className="text-[#00A99D] shrink-0 mt-0.5" />
             <div className="flex-1">
@@ -339,7 +339,7 @@ export default function ContaClinica() {
                   ? "Corrija os documentos indicados e resubmeta."
                   : "Carregue os documentos obrigatórios para verificar a sua clínica."}
               </p>
-              <div className="mt-2 space-y-1 text-xs text-teal-700">
+              <div className="mt-2 space-y-1 text-xs text-[#0B3C74]">
                 {["Alvará de Funcionamento", "Registo Comercial", "NIF", "Carteira do Director Clínico", "Termo de Responsabilidade"].map((d) => (
                   <p key={d} className="inline-flex items-center gap-1 mr-2">
                     <Check size={12} strokeWidth={2} /> {d}
@@ -388,7 +388,7 @@ export default function ContaClinica() {
       {/* Plano */}
       <div className="mx-4 mb-3 bg-white rounded-2xl border border-gray-100 px-4 py-4">
         <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Plano Actual</h3>
-        <div className="bg-gradient-to-r from-blue-50 to-[#0B3C74]/5 border border-blue-100 rounded-xl p-4 flex items-center justify-between">
+        <div className="bg-slate-50 border border-blue-100 rounded-xl p-4 flex items-center justify-between">
           <div>
             <p className="font-bold text-[#0B3C74]">Plano Gratuito</p>
             <p className="text-xs text-gray-500 mt-0.5">Comissão de 10% por plantão</p>

@@ -56,9 +56,9 @@ export default function LiberarPagamentoButton({
   }
 
   return (
-    <div className="mt-2 bg-teal-50 border border-teal-200 rounded-2xl p-3 space-y-2">
-      <div className="flex items-start gap-2 text-xs text-teal-800">
-        <AlertTriangle size={13} strokeWidth={2} className="shrink-0 mt-0.5 text-teal-600" />
+    <div className="mt-2 bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
+      <div className="flex items-start gap-2 text-xs text-[#0B3C74]">
+        <AlertTriangle size={13} strokeWidth={2} className="shrink-0 mt-0.5 text-[#0B3C74]" />
         <p>Liberar <strong>{formatAOA(valorLiquidoAoa)}</strong> para {nomeMedico.split(" ")[0]}? A plataforma retém 10% de comissão.</p>
       </div>
       {error && <p className="text-xs text-red-500">{error}</p>}

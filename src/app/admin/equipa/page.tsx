@@ -31,8 +31,8 @@ type MembroEquipa = {
 const roleBadge: Record<string, { cls: string; label: string }> = {
   FINANCEIRO: { cls: "bg-blue-100 text-blue-700",        label: "Financeiro" },
   GESTOR:     { cls: "bg-[#0B3C74]/10 text-[#0B3C74]",  label: "Gestor" },
-  SUPORTE:    { cls: "bg-teal-100 text-teal-700",         label: "Suporte" },
-  ANALISTA:   { cls: "bg-purple-100 text-purple-700",     label: "Analista" },
+  SUPORTE:    { cls: "bg-slate-100 text-[#0B3C74]",         label: "Suporte" },
+  ANALISTA:   { cls: "bg-slate-100 text-[#0B3C74]",     label: "Analista" },
   MASTER:     { cls: "bg-amber-100 text-amber-700",       label: "Master" },
 };
 
@@ -163,7 +163,7 @@ export default function EquipaPage() {
           { label: "Acções (7d)",    value: totalAcoes7d,     icon: Activity,         cls: "text-[#0B3C74]" },
           { label: "Verificações",   value: totalVerificacoes, icon: CheckCircle2,     cls: "text-green-600" },
           { label: "Disputas",       value: totalDisputas,    icon: Scale,            cls: "text-orange-500" },
-          { label: "Tickets fechados", value: totalTickets,   icon: HeadphonesIcon,   cls: "text-teal-600" },
+          { label: "Tickets fechados", value: totalTickets,   icon: HeadphonesIcon,   cls: "text-[#0B3C74]" },
         ].map(({ label, value, icon: Icon, cls }) => (
           <div key={label} className="bg-white rounded-2xl border border-gray-100 p-3 text-center">
             <Icon size={16} className={`mx-auto mb-1 ${cls}`} strokeWidth={1.75} />

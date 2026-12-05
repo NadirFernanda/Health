@@ -41,7 +41,7 @@ export default async function ConsultorioFaturacaoPage() {
 
       <div className="px-4 py-5 space-y-5">
         {/* Resumo */}
-        <div className="bg-gradient-to-br from-[#00A99D] to-[#0B3C74] rounded-2xl p-5 text-white">
+        <div className="bg-[#0B3C74] rounded-2xl p-5 text-white">
           <p className="text-teal-100 text-sm">Total recebido (líquido)</p>
           <p className="text-3xl font-bold mt-1">{formatAOA(totalLiquido)}</p>
           <div className="mt-3 flex gap-4 text-xs text-teal-200">
@@ -90,7 +90,7 @@ export default async function ConsultorioFaturacaoPage() {
                         {pagamentoId && (
                           <Link
                             href={`/recibo/${pagamentoId}`}
-                            className="p-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-[#00A99D] transition-colors"
+                            className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-[#00A99D] transition-colors"
                             title="Ver comprovativo"
                           >
                             <Printer size={13} strokeWidth={1.75} />

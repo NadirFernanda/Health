@@ -32,7 +32,7 @@ export default function RegistarConsultorioPage() {
   return (
     <div className="min-h-screen bg-[#f7f8fa] lg:mx-auto lg:my-8 lg:min-h-0 lg:max-w-2xl lg:overflow-hidden lg:rounded-3xl lg:shadow-sm">
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#00A99D] to-[#0B3C74] px-5 pt-10 pb-6">
+      <div className="bg-[#0B3C74] px-5 pt-10 pb-6">
         <div className="flex items-center gap-3 mb-4">
           <Link href="/registar" className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white">
             <ChevronLeft size={20} strokeWidth={1.75} />

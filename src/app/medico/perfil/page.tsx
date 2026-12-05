@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import React, { useState, useRef, useEffect } from "react";
 import { TopBar } from "@/components/nav";
 import { logoutAction } from "@/app/actions/auth";
@@ -243,7 +243,7 @@ export default function PerfilMedico() {
       <TopBar titulo="O meu Perfil" back="/medico" />
 
       {/* Hero / cabeçalho do perfil */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#1a5fba] px-5 pt-7 pb-10">
+      <div className="bg-[#0B3C74] px-5 pt-7 pb-10">
         <div className="flex items-start justify-between">
           {/* Avatar */}
           <div className="relative">
@@ -478,7 +478,7 @@ export default function PerfilMedico() {
             </div>
             {perfil.anosExperiencia > 0 && (
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-teal-50 rounded-xl flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 bg-slate-50 rounded-xl flex items-center justify-center shrink-0">
                   <Award size={14} strokeWidth={1.75} className="text-[#00A99D]" />
                 </div>
                 <div>
@@ -515,7 +515,7 @@ export default function PerfilMedico() {
 
       {/* Verificação — banner contextual por estado */}
       {perfil.estadoVerificacao === "PENDENTE" && (
-        <div className="mx-4 mb-3 bg-teal-50 border border-teal-200 rounded-2xl p-4">
+        <div className="mx-4 mb-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
           <div className="flex items-start gap-3">
             <Lock size={22} strokeWidth={1.75} className="text-[#00A99D] shrink-0 mt-0.5" />
             <div className="flex-1">
@@ -523,7 +523,7 @@ export default function PerfilMedico() {
               <p className="text-xs text-[#00A99D] mt-1 leading-5">
                 Carrega os teus documentos para iniciares a verificação. Só perfis verificados podem candidatar-se a plantões.
               </p>
-              <div className="mt-3 space-y-1.5 text-xs text-teal-700">
+              <div className="mt-3 space-y-1.5 text-xs text-[#0B3C74]">
                 <p className="inline-flex items-center gap-1"><Check size={13} strokeWidth={2} /> Carteira Profissional / OMA obrigatória</p>
                 <p className="inline-flex items-center gap-1"><Check size={13} strokeWidth={2} /> BI ou Passaporte obrigatório</p>
                 <p className="inline-flex items-center gap-1"><Check size={13} strokeWidth={2} /> Prazo de análise: 24–48h</p>

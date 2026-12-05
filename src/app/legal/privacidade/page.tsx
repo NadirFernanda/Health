@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 export default function PoliticaPrivacidade() {
   return (
     <div className="min-h-screen bg-[#f7f8fa]">
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#1a5fba] px-5 pt-10 pb-8">
+      <div className="bg-[#0B3C74] px-5 pt-10 pb-8">
         <Link href="/" className="inline-flex items-center gap-1.5 text-white/70 text-sm mb-5 hover:text-white transition-colors">
           <ArrowLeft size={14} strokeWidth={2} /> Início
         </Link>

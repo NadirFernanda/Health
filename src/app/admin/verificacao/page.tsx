@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -50,7 +50,7 @@ function horasAtras(criadoEm: string): string {
 function BadgeVerificacao({ express }: { express?: boolean }) {
   if (express) {
     return (
-      <span className="inline-flex items-center gap-1 bg-teal-100 text-teal-700 text-xs font-bold px-2 py-0.5 rounded-full">
+      <span className="inline-flex items-center gap-1 bg-slate-100 text-[#0B3C74] text-xs font-bold px-2 py-0.5 rounded-full">
         <Zap size={10} strokeWidth={2.5} /> EXPRESS 48h
       </span>
     );
@@ -98,7 +98,7 @@ function CardPendente({
   const [expandido, setExpandido] = useState(false);
 
   return (
-    <div className={`bg-white rounded-2xl border shadow-sm overflow-hidden transition-all ${express ? "border-teal-200" : "border-gray-100"}`}>
+    <div className={`bg-white rounded-2xl border shadow-sm overflow-hidden transition-all ${express ? "border-slate-200" : "border-gray-100"}`}>
       <button
         className="w-full px-4 py-4 flex items-center gap-3 text-left"
         onClick={() => setExpandido((v) => !v)}
@@ -307,7 +307,7 @@ export default function AdminVerificacaoPage() {
   return (
     <div className="min-h-screen bg-[#f7f8fa] lg:mx-auto lg:max-w-5xl">
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-10 pb-6">
+      <div className="bg-[#0B3C74] px-5 pt-10 pb-6">
         <div className="flex items-center gap-3 mb-2">
           <Link href="/admin" className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white">
             <ChevronLeft size={20} strokeWidth={1.75} />

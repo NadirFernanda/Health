@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { Loader2, User, ChevronRight, AlertCircle, Search } from "lucide-react";
@@ -48,7 +48,7 @@ export default function AdminContas() {
       <div className="flex items-center justify-between">
         <h1 className="text-base font-bold text-gray-900">Contas de Profissionais</h1>
         {totalPendentes > 0 && (
-          <Link href="/admin/saques" className="flex items-center gap-1 text-xs font-semibold text-[#00A99D] bg-teal-50 px-2.5 py-1.5 rounded-full">
+          <Link href="/admin/saques" className="flex items-center gap-1 text-xs font-semibold text-[#00A99D] bg-slate-50 px-2.5 py-1.5 rounded-full">
             <AlertCircle size={12} strokeWidth={2} />
             {totalPendentes} levantamento{totalPendentes !== 1 ? "s" : ""} pendente{totalPendentes !== 1 ? "s" : ""}
           </Link>

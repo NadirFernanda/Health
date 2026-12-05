@@ -1,12 +1,13 @@
 {
   "name": "MedFreela",
   "short_name": "MedFreela",
-  "description": "Marketplace de saúde que conecta médicos, enfermeiros e técnicos a clínicas em Luanda, Angola.",
+  "description": "Plataforma de plantões e espaços clínicos para profissionais de saúde em Angola.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0B3C74",
-  "theme_color": "#0B3C74",
-  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "pt",
   "icons": [
     {
@@ -22,6 +23,5 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["health", "medical", "productivity"],
-  "screenshots": []
+  "categories": ["health", "medical", "productivity"]
 }

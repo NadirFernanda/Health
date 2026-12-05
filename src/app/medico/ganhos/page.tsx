@@ -134,7 +134,7 @@ export default function GanhosMedico() {
       <TopBar titulo="Meus Ganhos" back="/medico" />
 
       {/* Saldo card */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 py-6 mx-4 mt-4 rounded-2xl">
+      <div className="bg-[#0B3C74] px-5 py-6 mx-4 mt-4 rounded-2xl">
         <p className="text-blue-200 text-sm">Saldo disponível</p>
         <p className="text-white text-4xl font-bold mt-1">{formatAOA(data?.saldo ?? 0)}</p>
         {(data?.pendente ?? 0) > 0 && (

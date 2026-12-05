@@ -99,8 +99,8 @@ export default function PerfilMedicoClinica() {
     <div className="pb-28 bg-gray-50 min-h-screen">
       <TopBar onBack={() => router.back()} />
 
-      {/* Hero com gradiente */}
-      <div className="bg-gradient-to-br from-[#0B3C74] via-[#0d4a8a] to-[#00A99D] px-5 pt-6 pb-10 relative">
+      {/* Cabeçalho do perfil */}
+      <div className="bg-[#0B3C74] px-5 pt-6 pb-10 relative">
         <div className="flex flex-col items-center text-center gap-4">
           {/* Avatar */}
           <div className="w-24 h-24 rounded-2xl shadow-xl shadow-black/30 overflow-hidden ring-4 ring-white/20">
@@ -236,7 +236,7 @@ export default function PerfilMedicoClinica() {
               {medico.especialidade}
             </span>
             {medico.subEspecialidade && (
-              <span className="bg-teal-50 text-[#00A99D] text-xs font-semibold px-3 py-1.5 rounded-full">
+              <span className="bg-slate-50 text-[#00A99D] text-xs font-semibold px-3 py-1.5 rounded-full">
                 {medico.subEspecialidade}
               </span>
             )}
@@ -256,7 +256,7 @@ export default function PerfilMedicoClinica() {
             <div className="space-y-3">
               {medico.credenciais.map((c, i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center shrink-0 mt-0.5">
                     <BadgeCheck size={14} strokeWidth={2} className="text-[#00A99D]" />
                   </div>
                   <div>

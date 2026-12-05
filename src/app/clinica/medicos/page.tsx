@@ -122,8 +122,8 @@ export default function ClinicaMedicos() {
   return (
     <div className="pb-28 bg-gray-50 min-h-screen">
 
-      {/* Header com gradiente */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-6">
+      {/* Cabeçalho */}
+      <div className="bg-[#0B3C74] px-5 pt-6 pb-6">
         <div className="flex items-center gap-3 mb-5">
           <button
             onClick={() => router.back()}
@@ -333,7 +333,7 @@ export default function ClinicaMedicos() {
                 >
                   <div className="flex items-start gap-3">
                     {/* Avatar */}
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center font-bold text-[#0B3C74] text-lg shrink-0 overflow-hidden">
+                    <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center font-bold text-[#0B3C74] text-lg shrink-0 overflow-hidden">
                       {m.foto
                         ? <img src={m.foto} alt={m.nome} className="w-full h-full object-cover" />
                         : iniciais}
