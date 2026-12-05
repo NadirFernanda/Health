@@ -16,7 +16,13 @@ echo "==> A entrar no diretório da aplicação..."
 cd "$APP_DIR"
 
 echo "==> A puxar as últimas alterações do repositório..."
-git pull origin main
+# O script corre como root, mas o checkout pode pertencer ao utilizador de deploy.
+# Registar apenas este diretório como seguro para o root, sem duplicar a entrada.
+if ! git config --global --get-all safe.directory | grep -Fxq "$APP_DIR"; then
+  git config --global --add safe.directory "$APP_DIR"
+fi
+# Parar se houver divergência; nunca criar um merge automático no servidor.
+git pull --ff-only origin main
 
 echo "==> A migrar documentos de verificação para armazenamento privado..."
 node scripts/migrate-private-uploads.mjs
