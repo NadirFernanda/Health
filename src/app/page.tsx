@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { verifySessionToken, getPayloadFromToken, COOKIE_NAME } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import { createAuditLog } from "@/lib/audit-logger";
 import {
   Stethoscope, Building2, BadgeCheck, Banknote, BedDouble, ChevronRight, LogOut, DoorOpen,
 } from "lucide-react";
@@ -15,6 +17,17 @@ async function getSession() {
 
 export default async function Home() {
   const session = await getSession();
+  if (!session) await createAuditLog("page_view_home", { entity: "funil" });
+  const oportunidades = await prisma.plantao.findMany({
+    where: { estado: "ABERTO", dataInicio: { gte: new Date() } },
+    select: {
+      id: true, especialidade: true, dataInicio: true, valorKwanzas: true,
+      clinica: { select: { nome: true, cidade: true, provincia: true } },
+      profissionalPublicador: { select: { nome: true, cidade: true, provincia: true } },
+    },
+    orderBy: { dataInicio: "asc" },
+    take: 3,
+  }).catch(() => []);
 
   const dashboards: Record<string, string> = {
     ADMIN: "/admin",
@@ -41,10 +54,9 @@ export default async function Home() {
             className="object-contain h-20 w-auto"
           />
         </div>
+        <h1 className="max-w-2xl text-2xl font-bold text-white lg:text-4xl">Plantões de saúde e profissionais verificados em Angola</h1>
         <p className="text-blue-100 text-sm leading-6 max-w-xs lg:max-w-xl lg:text-base">
-          A plataforma que transforma profissionais
-          disponíveis e consultórios vazios em
-          serviços de saúde activos.
+          Clínicas publicam vagas, profissionais encontram trabalho e ambos acompanham cada etapa até ao pagamento.
         </p>
       </div>
 
@@ -55,6 +67,30 @@ export default async function Home() {
           Clínicas publicam turnos, profissionais candidatam-se e a plataforma organiza a seleção e o pagamento.
         </p>
       </section>
+
+      {!session && (
+        <section className="border-b border-gray-100 bg-white px-6 py-6 lg:px-10" aria-labelledby="oportunidades-recentes">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="oportunidades-recentes" className="text-lg font-bold text-[#0B3C74]">Plantões disponíveis</h2>
+              <p className="text-sm text-gray-600">Consulte oportunidades antes de criar a sua conta.</p>
+            </div>
+            <Link href="/oportunidades" className="text-sm font-semibold text-[#0B3C74] underline">Ver todos</Link>
+          </div>
+          {oportunidades.length > 0 ? (
+            <div className="mt-4 grid gap-3 lg:grid-cols-3">
+              {oportunidades.map((plantao) => (
+                <Link key={plantao.id} href="/oportunidades" className="rounded-2xl border border-gray-200 bg-gray-50 p-4 hover:border-[#00A99D]">
+                  <p className="font-bold text-gray-900">{plantao.especialidade}</p>
+                  <p className="mt-1 text-sm text-gray-600">{plantao.clinica?.nome ?? plantao.profissionalPublicador?.nome ?? "Publicador verificado"}</p>
+                  <p className="mt-2 text-xs text-gray-600">{plantao.dataInicio.toLocaleDateString("pt-AO", { day: "2-digit", month: "short" })} · {plantao.clinica?.cidade ?? plantao.profissionalPublicador?.cidade ?? "Local a confirmar"}, {plantao.clinica?.provincia ?? plantao.profissionalPublicador?.provincia ?? "Angola"}</p>
+                  <p className="mt-2 text-sm font-bold text-[#0B3C74]">{plantao.valorKwanzas.toLocaleString("pt-AO")} AOA por vaga</p>
+                </Link>
+              ))}
+            </div>
+          ) : <p className="mt-4 rounded-xl bg-gray-50 p-4 text-sm text-gray-600">Ainda não há plantões abertos. Crie uma conta para acompanhar novas vagas.</p>}
+        </section>
+      )}
 
       {/* Conteúdo principal */}
       <div className="flex-1 px-6 py-8 flex flex-col gap-4 lg:px-10 lg:py-10">
@@ -98,7 +134,7 @@ export default async function Home() {
         ) : (
           /* ── Sem sessão — escolher papel ── */
           <>
-            <p className="text-center text-gray-500 text-sm mb-2 lg:col-span-3">Como quer entrar?</p>
+            <p className="text-center text-gray-500 text-sm mb-2 lg:col-span-3">Escolha como quer participar</p>
 
             <Link
               href="/medico"

@@ -20,7 +20,7 @@ type MedicoPendente = {
   rejeicaoMotivo: string;
 };
 type ClinicaPendente = {
-  id: string; nome: string; email: string; morada: string; alvara: string; criadoEm: string;
+  id: string; nome: string; email: string; morada: string; cidade: string; provincia: string; alvara: string; criadoEm: string;
   documentos: DocumentoPendente[];
   estadoVerificacao: string;
 };
@@ -428,7 +428,7 @@ export default function AdminVerificacaoPage() {
                 <CardPendente
                   key={c.id}
                   nome={c.nome}
-                  subtitulo={`Clínica · ${c.morada || "Luanda"}`}
+                  subtitulo={`Clínica · ${c.morada || [c.cidade, c.provincia].filter(Boolean).join(", ") || "Angola"}`}
                   numero={c.alvara || "—"}
                   email={c.email}
                   criadoEm={c.criadoEm}

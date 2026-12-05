@@ -1,7 +1,9 @@
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
+import { calcularCobrancaPlantao } from "@/lib/plantao-cobranca";
 import { getAuthSession } from "@/lib/api-auth";
 import type { TipoProfissional } from "@/generated/prisma/enums";
+import type { Prisma } from "@/generated/prisma/client";
 import { z } from "zod";
 
 const TIPOS_PROFISSIONAL_VALIDOS = ["MEDICO", "ENFERMEIRO", "TECNICO_SAUDE", "OUTRO"] as const;
@@ -37,6 +39,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const especialidade = searchParams.get("especialidade");
   const zona = searchParams.get("zona");
+  const provincia = searchParams.get("provincia");
   const valorMax = searchParams.get("valorMax");
   const valorMin = searchParams.get("valorMin");
   const tipoProfissional = searchParams.get("tipoProfissional");
@@ -56,15 +59,25 @@ export async function GET(request: NextRequest) {
     excluirProfissionalId = prof?.id;
   }
 
-  const where = {
+  const filtrosCompostos: Prisma.PlantaoWhereInput[] = [];
+  if (excluirProfissionalId) {
+    filtrosCompostos.push({ OR: [{ profissionalPublicadorId: null }, { profissionalPublicadorId: { not: excluirProfissionalId } }] });
+  }
+  if (provincia) {
+    filtrosCompostos.push({ OR: [{ clinica: { provincia } }, { profissionalPublicador: { provincia } }] });
+  }
+  if (zona) {
+    filtrosCompostos.push({ OR: [
+      { clinica: { cidade: { contains: zona, mode: "insensitive" } } },
+      { profissionalPublicador: { cidade: { contains: zona, mode: "insensitive" } } },
+    ] });
+  }
+
+  const where: Prisma.PlantaoWhereInput = {
     estado: "ABERTO" as const,
-    // Exclude the doctor's own published shifts, but keep clinica-published ones (profissionalPublicadorId = null)
-    ...(excluirProfissionalId
-      ? { OR: [{ profissionalPublicadorId: null }, { profissionalPublicadorId: { not: excluirProfissionalId } }] }
-      : {}),
+    ...(filtrosCompostos.length > 0 && { AND: filtrosCompostos }),
     ...(especialidade && { especialidade }),
     ...(tipoProfissional && { tipoProfissional: tipoProfissional as TipoProfissional }),
-    ...(zona && { clinica: { cidade: { contains: zona, mode: "insensitive" as const } } }),
     ...(valorMax || valorMin
       ? {
           valorKwanzas: {
@@ -110,7 +123,7 @@ export async function GET(request: NextRequest) {
           select: { id: true, nome: true, morada: true, cidade: true, provincia: true, logo: true, rating: true, totalAvaliacoes: true, verified: true },
         },
         profissionalPublicador: {
-          select: { id: true, nome: true, especialidade: true, rating: true, verified: true },
+          select: { id: true, nome: true, especialidade: true, cidade: true, provincia: true, rating: true, verified: true },
         },
         _count: { select: { candidaturas: true } },
       },
@@ -143,6 +156,8 @@ export async function GET(request: NextRequest) {
             id: p.profissionalPublicador.id,
             nome: p.profissionalPublicador.nome,
             especialidade: p.profissionalPublicador.especialidade,
+            cidade: p.profissionalPublicador.cidade,
+            provincia: p.profissionalPublicador.provincia,
             rating: p.profissionalPublicador.rating,
             verified: p.profissionalPublicador.verified,
           }
@@ -212,7 +227,7 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "Não é possível publicar plantões no passado" }, { status: 400 });
   }
 
-  const comissao = Math.round(valorKwanzas * 0.10);
+  const cobranca = calcularCobrancaPlantao(valorKwanzas, vagas);
 
   const { plantao, pagamento } = await prisma.$transaction(async (tx) => {
     const p = await tx.plantao.create({
@@ -225,6 +240,7 @@ export async function POST(request: NextRequest) {
         valorKwanzas,
         valorCentavos: BigInt(valorKwanzas) * 100n,
         vagas,
+        pagamentoPorVaga: true,
         descricao: descricao ?? null,
         salaId: salaId ?? null,
         estado: "AGUARDANDO_PAGAMENTO",
@@ -244,9 +260,9 @@ export async function POST(request: NextRequest) {
       data: {
         tipo: "TURNO",
         plantaoId: p.id,
-        valorBrutoAoa: valorKwanzas,
-        comissaoAoa: comissao,
-        valorLiquidoAoa: valorKwanzas - comissao,
+        valorBrutoAoa: cobranca.valorTotal,
+        comissaoAoa: cobranca.comissaoTotal,
+        valorLiquidoAoa: cobranca.liquidoTotal,
         metodo: "TRANSFERENCIA_BANCARIA",
         estado: "PENDENTE",
       },
@@ -254,5 +270,5 @@ export async function POST(request: NextRequest) {
     return { plantao: p, pagamento: pag };
   });
 
-  return Response.json({ id: plantao.id, pagamentoId: pagamento.id, valorKwanzas }, { status: 201 });
+  return Response.json({ id: plantao.id, pagamentoId: pagamento.id, valorKwanzas: cobranca.valorTotal, valorPorVaga: valorKwanzas }, { status: 201 });
 }

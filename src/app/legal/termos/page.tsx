@@ -9,7 +9,7 @@ export default function TermosServico() {
           <ArrowLeft size={14} strokeWidth={2} /> Início
         </Link>
         <h1 className="text-white font-black text-2xl">Termos de Serviço</h1>
-        <p className="text-blue-200 text-sm mt-1">Última actualização: Maio de 2025</p>
+        <p className="text-blue-200 text-sm mt-1">Última actualização: Dezembro de 2026</p>
       </div>
 
       <div className="px-5 py-6 space-y-6 max-w-2xl mx-auto pb-16">
@@ -61,9 +61,10 @@ export default function TermosServico() {
         <div className="bg-white rounded-2xl border border-gray-100 p-5">
           <h2 className="font-bold text-[#0B3C74] text-sm mb-3">5. Comissões e pagamentos</h2>
           <div className="space-y-2 text-sm text-gray-600 leading-6">
-            <p>A MedFreela cobra uma <strong>comissão de 10%</strong> sobre o valor de cada plantão publicado por clínicas.</p>
-            <p>Os pagamentos são processados através do sistema de escrow da plataforma, sendo libertados ao profissional após confirmação da conclusão do plantão.</p>
-            <p>Em caso de disputa, o valor fica retido até resolução, conforme a política de disputas.</p>
+            <p>Nos plantões, o valor anunciado é por profissional. Em anúncios com várias vagas, o total a transferir corresponde ao valor por profissional multiplicado pelo número de vagas. A comissão de serviço é de <strong>10% por vaga</strong>, deduzida do valor a receber por cada profissional.</p>
+            <p>Nas reservas de salas, a comissão de serviço é de <strong>10%</strong> sobre o valor da reserva.</p>
+            <p>Actualmente, a plataforma aceita transferência bancária com confirmação manual pela equipa. MULTICAIXA Express e TPA ainda não estão disponíveis. O anúncio ou a reserva só é activado após confirmação do pagamento.</p>
+            <p>O valor destinado ao profissional é registado na plataforma e disponibilizado na carteira após a conclusão do serviço, sujeito à análise de eventuais disputas. O levantamento para conta bancária segue o processo de verificação apresentado no painel.</p>
           </div>
         </div>
 

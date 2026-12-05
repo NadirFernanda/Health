@@ -31,7 +31,7 @@ export default async function ClinicaDashboard() {
     take: 5,
   });
 
-  const totalPago = plantoes.reduce((s, p) => s + p.valorKwanzas, 0);
+  const valorVagasAbertas = plantoes.reduce((s, p) => s + p.valorKwanzas * Math.max(0, p.vagas - p.vagasPreenchidas), 0);
 
   const clinicaCard = {
     id: clinica.id, nome: clinica.nome, morada: clinica.morada ?? "",
@@ -107,8 +107,8 @@ export default async function ClinicaDashboard() {
             <p className="text-white text-2xl font-bold mt-0.5">{plantoes.length}</p>
           </div>
           <div className="bg-white/15 rounded-xl p-3">
-            <p className="text-blue-200 text-xs">Total em aberto</p>
-            <p className="text-white text-2xl font-bold mt-0.5">{formatAOA(totalPago)}</p>
+            <p className="text-blue-200 text-xs">Valor das vagas abertas</p>
+            <p className="text-white text-2xl font-bold mt-0.5">{formatAOA(valorVagasAbertas)}</p>
           </div>
         </div>
       </div>

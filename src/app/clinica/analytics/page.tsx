@@ -20,7 +20,7 @@ export default async function AnalyticsClinica() {
   const agora = new Date();
   const inicio6Meses = new Date(agora.getFullYear(), agora.getMonth() - 5, 1);
 
-  const [plantoes, candidaturas, avaliacoes] = await Promise.all([
+  const [plantoes, candidaturas, avaliacoes, pagamentos] = await Promise.all([
     prisma.plantao.findMany({
       where: { clinicaId: clinica.id },
       select: {
@@ -44,14 +44,27 @@ export default async function AnalyticsClinica() {
       where: { alvoClinicaId: clinica.id },
       select: { estrelas: true },
     }),
+    prisma.pagamento.findMany({
+      where: { tipo: "TURNO", estado: "CONFIRMADO", plantao: { clinicaId: clinica.id } },
+      select: { plantaoId: true, valorBrutoAoa: true, criadoEm: true },
+      orderBy: { criadoEm: "asc" },
+    }),
   ]);
 
   // KPIs globais
   const totalPlantoes = plantoes.length;
-  const totalPreenchidos = plantoes.filter((p) => p.vagasPreenchidas > 0).length;
-  const fillRate = totalPlantoes > 0 ? Math.round((totalPreenchidos / totalPlantoes) * 100) : 0;
-  const totalGasto = plantoes.reduce((s, p) => s + p.valorKwanzas, 0);
-  const mediaValor = totalPlantoes > 0 ? Math.round(totalGasto / totalPlantoes) : 0;
+  const totalVagas = plantoes.reduce((s, p) => s + p.vagas, 0);
+  const vagasPreenchidas = plantoes.reduce((s, p) => s + p.vagasPreenchidas, 0);
+  const fillRate = totalVagas > 0 ? Math.round((vagasPreenchidas / totalVagas) * 100) : 0;
+  // Um pagamento de publicação por plantão; ignora registos adicionais legados.
+  const primeiroPagamento = new Map<string, number>();
+  for (const pagamento of pagamentos) {
+    if (pagamento.plantaoId && !primeiroPagamento.has(pagamento.plantaoId)) {
+      primeiroPagamento.set(pagamento.plantaoId, pagamento.valorBrutoAoa);
+    }
+  }
+  const totalGasto = [...primeiroPagamento.values()].reduce((s, valor) => s + valor, 0);
+  const mediaValor = totalVagas > 0 ? Math.round(plantoes.reduce((s, p) => s + p.valorKwanzas * p.vagas, 0) / totalVagas) : 0;
   const totalCandidatos = candidaturas.length;
   const aceites = candidaturas.filter((c) => c.estado === "ACEITE").length;
   const recusados = candidaturas.filter((c) => c.estado === "RECUSADO").length;
@@ -64,12 +77,10 @@ export default async function AnalyticsClinica() {
 
   // Plantões por mês (últimos 6 meses)
   const plantoesMes: Record<string, number> = {};
-  const gastoMes: Record<string, number> = {};
   for (let i = 5; i >= 0; i--) {
     const d = new Date(agora.getFullYear(), agora.getMonth() - i, 1);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     plantoesMes[key] = 0;
-    gastoMes[key] = 0;
   }
   for (const p of plantoes) {
     const d = new Date(p.criadoEm);
@@ -77,7 +88,6 @@ export default async function AnalyticsClinica() {
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     if (key in plantoesMes) {
       plantoesMes[key]++;
-      gastoMes[key] += p.valorKwanzas;
     }
   }
   const maxPlantoesMes = Math.max(...Object.values(plantoesMes), 1);
@@ -102,8 +112,8 @@ export default async function AnalyticsClinica() {
         <div className="grid grid-cols-2 gap-3">
           {[
             { label: "Plantões publicados", value: totalPlantoes, cor: "text-[#0B3C74]" },
-            { label: "Taxa de preenchimento", value: `${fillRate}%`, cor: "text-[#00A99D]" },
-            { label: "Total investido", value: formatAOA(totalGasto), cor: "text-purple-600", full: true },
+            { label: "Vagas preenchidas", value: `${fillRate}%`, cor: "text-[#00A99D]" },
+            { label: "Pagamentos confirmados", value: formatAOA(totalGasto), cor: "text-purple-600", full: true },
           ].map((k) => (
             <div
               key={k.label}
@@ -119,7 +129,7 @@ export default async function AnalyticsClinica() {
         <div className="grid grid-cols-2 gap-3">
           <div className="bg-white rounded-2xl border border-gray-100 p-4">
             <p className="text-xl font-black text-gray-800">{formatAOA(mediaValor)}</p>
-            <p className="text-xs text-gray-400 mt-1">Valor médio por plantão</p>
+            <p className="text-xs text-gray-400 mt-1">Valor anunciado por vaga</p>
           </div>
           <div className="bg-white rounded-2xl border border-gray-100 p-4">
             {mediaRating !== null ? (

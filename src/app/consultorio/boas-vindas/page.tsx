@@ -38,11 +38,11 @@ const passos = [
     icon: <CreditCard size={40} strokeWidth={1.5} className="text-white" />,
     cor: "from-[#7C3AED] to-[#5b21b6]",
     titulo: "Receba sem complicações",
-    subtitulo: "Multicaixa, TPA ou transferência bancária",
+    subtitulo: "Transferência bancária com confirmação manual",
     descricao:
       "Os pagamentos são processados de forma segura. Acompanhe todos os rendimentos e histórico de reservas no painel de faturação.",
     itens: [
-      "Pagamento processado antes da reserva",
+      "Pagamento confirmado pela equipa antes da reserva",
       "Relatório mensal de rendimentos",
       "Recibos automáticos para o locatário",
     ],

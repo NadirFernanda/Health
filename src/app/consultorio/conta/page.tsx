@@ -7,6 +7,7 @@ import {
   DoorOpen, Wallet, ChevronRight,
 } from "lucide-react";
 import Link from "next/link";
+import { LocalizacaoAngolaSelect } from "@/components/localizacao-angola-select";
 
 interface ConsultorioData {
   id: string;
@@ -16,6 +17,7 @@ interface ConsultorioData {
   zonaLuanda: string | null;
   contacto: string | null;
   cidade: string | null;
+  provincia: string;
   descricao: string | null;
   user: { email: string };
 }
@@ -29,7 +31,8 @@ export default function ConsultorioContaPage() {
 
   const [nome, setNome] = useState("");
   const [morada, setMorada] = useState("");
-  const [zonaLuanda, setZonaLuanda] = useState("");
+  const [cidade, setCidade] = useState("");
+  const [provincia, setProvincia] = useState("");
   const [contacto, setContacto] = useState("");
   const [descricao, setDescricao] = useState("");
 
@@ -40,7 +43,8 @@ export default function ConsultorioContaPage() {
         setConsultorio(data);
         setNome(data.nome ?? "");
         setMorada(data.morada ?? "");
-        setZonaLuanda(data.zonaLuanda ?? "");
+        setCidade(data.cidade ?? "");
+        setProvincia(data.provincia ?? "");
         setContacto(data.contacto ?? "");
         setDescricao(data.descricao ?? "");
         setLoading(false);
@@ -54,14 +58,15 @@ export default function ConsultorioContaPage() {
     const res = await fetch("/api/consultorio/perfil", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nome, morada, zonaLuanda, contacto, descricao }),
+      body: JSON.stringify({ nome, morada, cidade, provincia, contacto, descricao }),
     });
     setSalvando(false);
     if (res.ok) {
-      setConsultorio((c) => c ? { ...c, nome, morada, zonaLuanda, contacto, descricao } : c);
+      setConsultorio((c) => c ? { ...c, nome, morada, cidade, provincia, contacto, descricao } : c);
       setEditando(false);
     } else {
-      setErroSave("Erro ao guardar. Tente novamente.");
+      const erro = await res.json().catch(() => null);
+      setErroSave(erro?.error ?? "Erro ao guardar. Tente novamente.");
     }
   }
 
@@ -86,7 +91,7 @@ export default function ConsultorioContaPage() {
   }
 
   const inicial = consultorio.nome.trim().charAt(0).toUpperCase();
-  const localizacao = [consultorio.zonaLuanda, consultorio.cidade].filter(Boolean).join(", ");
+  const localizacao = [consultorio.cidade || consultorio.zonaLuanda, consultorio.provincia].filter(Boolean).join(", ");
 
   return (
     <div className="pb-28">
@@ -130,7 +135,7 @@ export default function ConsultorioContaPage() {
 
         <div className="mt-4">
           <h1 className="text-xl font-bold text-white">{consultorio.nome}</h1>
-          {localizacao && <p className="text-teal-100 text-sm mt-0.5">{localizacao}, Luanda</p>}
+          {localizacao && <p className="text-teal-100 text-sm mt-0.5">{localizacao}</p>}
           <p className="text-teal-200 text-xs mt-1">{consultorio.user.email}</p>
         </div>
       </div>
@@ -163,15 +168,7 @@ export default function ConsultorioContaPage() {
                 className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 focus:outline-none focus:border-[#00A99D] transition-colors"
               />
             </div>
-            <div>
-              <label className="block text-xs text-gray-500 font-medium mb-1.5">Zona de Luanda</label>
-              <input
-                value={zonaLuanda}
-                onChange={(e) => setZonaLuanda(e.target.value)}
-                placeholder="Ex: Talatona, Kilamba, Miramar…"
-                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 focus:outline-none focus:border-[#00A99D] transition-colors"
-              />
-            </div>
+            <LocalizacaoAngolaSelect provincia={provincia} municipio={cidade} onProvinciaChange={setProvincia} onMunicipioChange={setCidade} destaque="verde" />
             <div>
               <label className="block text-xs text-gray-500 font-medium mb-1.5">Morada</label>
               <input
@@ -208,14 +205,14 @@ export default function ConsultorioContaPage() {
           </div>
         ) : (
           <div className="space-y-3 text-sm text-gray-700">
-            {consultorio.zonaLuanda && (
+            {localizacao && (
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-teal-50 rounded-xl flex items-center justify-center shrink-0">
                   <MapPin size={14} strokeWidth={1.75} className="text-[#00A99D]" />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400">Zona</p>
-                  <p className="text-gray-900 font-semibold">{consultorio.zonaLuanda}, Luanda</p>
+                  <p className="text-xs text-gray-400">Localização</p>
+                  <p className="text-gray-900 font-semibold">{localizacao}</p>
                 </div>
               </div>
             )}

@@ -156,7 +156,8 @@ describe("Candidatura — happy path", () => {
       orderBy: { criadoEm: "desc" },
     });
     expect(notif).not.toBeNull();
-    expect(notif!.titulo).toMatch(/assinado/i);
+    expect(notif!.titulo).toMatch(/confirmado/i);
+    expect(notif!.corpo).toMatch(/assinou/i);
   });
 
   it("8. GET /api/medico/candidaturas — candidature now shows ACEITE", async () => {

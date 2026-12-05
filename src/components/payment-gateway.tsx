@@ -1,6 +1,6 @@
 "use client";
 
-import { Landmark, Clock, AlertTriangle } from "lucide-react";
+import { Landmark, Clock } from "lucide-react";
 
 export type MetodoPagamento = "TRANSFERENCIA_BANCARIA" | "MULTICAIXA_EXPRESS" | "TPA";
 
@@ -36,7 +36,6 @@ export function MetodoPagamentoSelector({
     </div>
   );
 }
-
 export function TransferenciaBancariaInfo({
   pagamentoId,
   valor,
@@ -86,31 +85,6 @@ export function TransferenciaBancariaInfo({
       <button onClick={onVerPlantoes} className="w-full bg-[#0B3C74] text-white font-bold py-4 rounded-2xl">
         Ver os meus plantões
       </button>
-    </div>
-  );
-}
-
-// Keeps existing pending records understandable without collecting card data.
-export function SimulatedPaymentGateway({
-  pagamentoId,
-}: {
-  pagamentoId: string;
-  metodo: "MULTICAIXA_EXPRESS" | "TPA";
-  valor: number;
-  onSucesso: (message: string) => void;
-  onErro: (message: string) => void;
-}) {
-  return (
-    <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-900">
-      <div className="flex items-center gap-2 font-bold">
-        <AlertTriangle size={18} /> Pagamento automático indisponível
-      </div>
-      <p className="mt-2">
-        Nenhum valor foi cobrado. Contacte
-        {" "}<a href="mailto:suporte@medfreela.ao" className="underline font-semibold">suporte@medfreela.ao</a>
-        {" "}e indique a referência do pagamento para receber instruções.
-      </p>
-      <p className="mt-2 font-mono text-xs">Referência: {pagamentoId.slice(-10).toUpperCase()}</p>
     </div>
   );
 }

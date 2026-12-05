@@ -103,10 +103,8 @@ export default function ConfirmarCandidatura({ params }: { params: Promise<{ id:
               <li>• Prazo: 24–48h úteis</li>
             </ul>
           </div>
-          <div className="bg-blue-50 rounded-2xl p-4 w-full">
-            <p className="text-xs text-[#0B3C74] font-bold mb-1">Taxa de verificação única</p>
-            <p className="text-3xl font-bold text-[#0B3C74]">2.500 AOA</p>
-            <p className="text-xs text-gray-400 mt-1">Pagamento via Multicaixa Express</p>
+          <div className="bg-blue-50 rounded-2xl p-4 w-full text-sm text-[#0B3C74]">
+            Envie os documentos pelo seu perfil. A equipa apresentará o estado da verificação na plataforma.
           </div>
           <Link
             href="/medico/perfil"

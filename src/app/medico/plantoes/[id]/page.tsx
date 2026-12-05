@@ -70,7 +70,15 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
       where: { plantaoId: id, tipo: "TURNO" },
       select: { id: true, candidaturaId: true, beneficiarioProfissionalId: true, valorLiquidoAoa: true, liberadoEm: true },
     });
+    const pagamentoPorVaga = plantao.pagamentoPorVaga;
+    const repassesMedico = pagamentoPorVaga
+      ? await prisma.repassePlantao.findMany({
+          where: { plantaoId: id },
+          select: { candidaturaId: true, profissionalId: true, valorLiquidoAoa: true, liberadoEm: true },
+        })
+      : [];
     function escrowParaCandidaturaMedico(candId: string, profId: string) {
+      if (pagamentoPorVaga) return repassesMedico.find((e) => e.candidaturaId === candId || e.profissionalId === profId) ?? null;
       return escrowsMedico.find((e) => e.candidaturaId === candId || e.beneficiarioProfissionalId === profId) ?? null;
     }
 
@@ -221,6 +229,8 @@ export default async function DetalhePlantao({ params }: { params: Promise<{ id:
                           <span className="w-full flex items-center justify-center text-xs text-teal-600 font-semibold bg-teal-50 rounded-xl py-2.5">
                             Pagamento já liberado
                           </span>
+                        ) : plantao.pagamentoPorVaga && !escrow ? (
+                          <span className="block rounded-xl bg-amber-50 px-3 py-2.5 text-center text-xs text-amber-800">Valor desta vaga ainda não reservado. Contacte o suporte.</span>
                         ) : (
                           <LiberarPagamentoButton
                             candidaturaId={c.id}

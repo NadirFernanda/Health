@@ -7,6 +7,8 @@ import { prisma } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { validarDocumentoIdentificacao } from "@/lib/validacao-angola";
+import { PROVINCIAS_ANGOLA } from "@/lib/provincias-angola";
+import { municipioPertenceAProvincia } from "@/lib/municipios-angola";
 
 const TIPOS_PROFISSIONAL = ["MEDICO", "ENFERMEIRO", "TECNICO_SAUDE"] as const;
 
@@ -16,27 +18,36 @@ const profissionalSchema = z.object({
   password: z.string().min(8, "Palavra-passe deve ter pelo menos 8 caracteres").max(128),
   tipo: z.enum(TIPOS_PROFISSIONAL).default("MEDICO"),
   especialidade: z.string().min(2, "Especialidade obrigatória").max(100),
-  zonaLuanda: z.string().max(100).optional(),
+  provincia: z.enum(PROVINCIAS_ANGOLA),
+  cidade: z.string().min(2, "Município obrigatório").max(100),
   numeroSinome: z.string().max(50).optional(),
   numeroBi: z.string().max(20).optional(),
+}).refine(({ provincia, cidade }) => municipioPertenceAProvincia(provincia, cidade), {
+  path: ["cidade"], message: "Selecione um município da província escolhida.",
 });
 
 const clinicaSchema = z.object({
   nome: z.string().min(3, "Nome demasiado curto").max(120, "Nome demasiado longo"),
   email: z.email("E-mail inválido"),
   password: z.string().min(8, "Palavra-passe deve ter pelo menos 8 caracteres").max(128),
-  zonaLuanda: z.string().min(1, "Zona obrigatória").max(100),
+  provincia: z.enum(PROVINCIAS_ANGOLA),
+  cidade: z.string().min(2, "Município obrigatório").max(100),
   morada: z.string().max(200).optional(),
   contacto: z.string().max(50).optional(),
+}).refine(({ provincia, cidade }) => municipioPertenceAProvincia(provincia, cidade), {
+  path: ["cidade"], message: "Selecione um município da província escolhida.",
 });
 
 const consultorioSchema = z.object({
   nome: z.string().min(3, "Nome demasiado curto").max(120, "Nome demasiado longo"),
   email: z.email("E-mail inválido"),
   password: z.string().min(8, "Palavra-passe deve ter pelo menos 8 caracteres").max(128),
-  zonaLuanda: z.string().min(1, "Zona obrigatória").max(100),
+  provincia: z.enum(PROVINCIAS_ANGOLA),
+  cidade: z.string().min(2, "Município obrigatório").max(100),
   morada: z.string().max(200).optional(),
   contacto: z.string().max(50).optional(),
+}).refine(({ provincia, cidade }) => municipioPertenceAProvincia(provincia, cidade), {
+  path: ["cidade"], message: "Selecione um município da província escolhida.",
 });
 
 export type RegisterState = { error: string } | null;
@@ -51,7 +62,8 @@ export async function registerProfissionalAction(
     password: formData.get("password")?.toString() ?? "",
     tipo: formData.get("tipo")?.toString() ?? "MEDICO",
     especialidade: formData.get("especialidade")?.toString().trim() ?? "",
-    zonaLuanda: formData.get("zonaLuanda")?.toString().trim() || undefined,
+    provincia: formData.get("provincia")?.toString().trim() ?? "",
+    cidade: formData.get("cidade")?.toString().trim() ?? "",
     numeroSinome: formData.get("numeroSinome")?.toString().trim() || undefined,
     numeroBi: formData.get("numeroBi")?.toString().trim() || undefined,
   };
@@ -60,7 +72,7 @@ export async function registerProfissionalAction(
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Dados inválidos." };
   }
-  const { nome, email, password, tipo, especialidade, zonaLuanda, numeroSinome, numeroBi } = parsed.data;
+  const { nome, email, password, tipo, especialidade, provincia, cidade, numeroSinome, numeroBi } = parsed.data;
 
   if (numeroBi) {
     const biCheck = validarDocumentoIdentificacao(numeroBi);
@@ -84,7 +96,8 @@ export async function registerProfissionalAction(
           nome,
           tipo,
           especialidade,
-          cidade: zonaLuanda ?? null,
+          provincia,
+          cidade,
           numeroSinome: numeroSinome ?? null,
           numeroBi: numeroBi ?? null,
         },
@@ -113,7 +126,8 @@ export async function registerClinicaAction(
     nome: formData.get("nome")?.toString().trim() ?? "",
     email: formData.get("email")?.toString().trim().toLowerCase() ?? "",
     password: formData.get("password")?.toString() ?? "",
-    zonaLuanda: formData.get("zonaLuanda")?.toString().trim() ?? "",
+    provincia: formData.get("provincia")?.toString().trim() ?? "",
+    cidade: formData.get("cidade")?.toString().trim() ?? "",
     morada: formData.get("morada")?.toString().trim() || undefined,
     contacto: formData.get("contacto")?.toString().trim() || undefined,
   };
@@ -122,7 +136,7 @@ export async function registerClinicaAction(
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Dados inválidos." };
   }
-  const { nome, email, password, zonaLuanda, morada, contacto } = parsed.data;
+  const { nome, email, password, provincia, cidade, morada, contacto } = parsed.data;
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
@@ -139,7 +153,8 @@ export async function registerClinicaAction(
       clinica: {
         create: {
           nome,
-          zonaLuanda: zonaLuanda ?? null,
+          provincia,
+          cidade,
           morada: morada ?? null,
           contacto: contacto ?? null,
         },
@@ -168,7 +183,8 @@ export async function registerConsultorioAction(
     nome: formData.get("nome")?.toString().trim() ?? "",
     email: formData.get("email")?.toString().trim().toLowerCase() ?? "",
     password: formData.get("password")?.toString() ?? "",
-    zonaLuanda: formData.get("zonaLuanda")?.toString().trim() ?? "",
+    provincia: formData.get("provincia")?.toString().trim() ?? "",
+    cidade: formData.get("cidade")?.toString().trim() ?? "",
     morada: formData.get("morada")?.toString().trim() || undefined,
     contacto: formData.get("contacto")?.toString().trim() || undefined,
   };
@@ -177,7 +193,7 @@ export async function registerConsultorioAction(
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Dados inválidos." };
   }
-  const { nome, email, password, zonaLuanda, morada, contacto } = parsed.data;
+  const { nome, email, password, provincia, cidade, morada, contacto } = parsed.data;
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
@@ -194,7 +210,8 @@ export async function registerConsultorioAction(
       consultorio: {
         create: {
           nome,
-          zonaLuanda: zonaLuanda ?? null,
+          provincia,
+          cidade,
           morada: morada ?? null,
           contacto: contacto ?? null,
         },

@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { requireSession, getProfissionalFromSession } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
+import { reservarRepasse, RepasseIndisponivel } from "@/lib/plantao-repasses";
 import { criarNotificacaoComPush } from "@/lib/push";
 
 export async function POST(
@@ -72,6 +73,7 @@ export async function POST(
   // ASSINAR — aceitar directamente sem pagamento antecipado (comissão de 10% deduzida no escrow)
   const plantao = candidatura.plantao;
 
+  try {
   await prisma.$transaction(async (tx) => {
     await tx.candidatura.update({
       where: { id: candidaturaId },
@@ -96,15 +98,25 @@ export async function POST(
       });
     }
 
-    // Ligar médico como beneficiário do escrow da clínica
-    const escrow = await tx.pagamento.findFirst({
-      where: { plantaoId: plantao.id, estado: "CONFIRMADO", beneficiarioProfissionalId: null, candidaturaId: null },
-    });
-    if (escrow) {
-      await tx.pagamento.update({
-        where: { id: escrow.id },
-        data: { beneficiarioProfissionalId: prof.id, candidaturaId },
+    if (plantao.pagamentoPorVaga) {
+      await reservarRepasse(tx, {
+        plantaoId: plantao.id,
+        candidaturaId,
+        profissionalId: prof.id,
+        valorPorVaga: plantao.valorKwanzas,
+        vagas: plantao.vagas,
       });
+    } else {
+      // Compatibilidade com plantões criados antes da cobrança por vaga.
+      const escrow = await tx.pagamento.findFirst({
+        where: { plantaoId: plantao.id, estado: "CONFIRMADO", beneficiarioProfissionalId: null, candidaturaId: null },
+      });
+      if (escrow) {
+        await tx.pagamento.update({
+          where: { id: escrow.id },
+          data: { beneficiarioProfissionalId: prof.id, candidaturaId },
+        });
+      }
     }
 
     await criarNotificacaoComPush(tx, {
@@ -125,6 +137,10 @@ export async function POST(
       });
     }
   });
+  } catch (error) {
+    if (error instanceof RepasseIndisponivel) return Response.json({ error: error.message }, { status: 409 });
+    throw error;
+  }
 
   return Response.json({ estado: "ACEITE" });
 }

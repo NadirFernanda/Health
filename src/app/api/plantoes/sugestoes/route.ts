@@ -12,7 +12,7 @@ export async function GET() {
 
   const prof = await prisma.profissional.findUnique({
     where: { userId: session.id },
-    select: { id: true, especialidade: true, cidade: true },
+    select: { id: true, especialidade: true, cidade: true, provincia: true },
   });
   if (!prof) return NextResponse.json({ sugestoes: [] });
 
@@ -29,22 +29,31 @@ export async function GET() {
     ],
   };
 
-  // Tier 1: same specialty + same zone
-  // Tier 2: same specialty only
-  // Tier 3: any open shift
-  const [tier1, tier2, tier3] = await Promise.all([
+  // Priorizar município, depois província, especialidade e restantes vagas.
+  const [tier1, tier2, tier3, tier4] = await Promise.all([
     prof.cidade
       ? prisma.plantao.findMany({
           where: {
             ...baseWhere,
             especialidade: prof.especialidade,
-            clinica: { cidade: { contains: prof.cidade, mode: "insensitive" } },
+            AND: [{ OR: [
+              { clinica: { provincia: prof.provincia, cidade: { contains: prof.cidade, mode: "insensitive" } } },
+              { profissionalPublicador: { provincia: prof.provincia, cidade: { contains: prof.cidade, mode: "insensitive" } } },
+            ] }],
           },
           include: { clinica: true, profissionalPublicador: true },
           orderBy: { dataInicio: "asc" },
           take: MAX_SUGESTOES,
         })
       : [],
+    prisma.plantao.findMany({
+      where: { ...baseWhere, especialidade: prof.especialidade,
+        AND: [{ OR: [{ clinica: { provincia: prof.provincia } }, { profissionalPublicador: { provincia: prof.provincia } }] }],
+      },
+      include: { clinica: true, profissionalPublicador: true },
+      orderBy: { dataInicio: "asc" },
+      take: MAX_SUGESTOES,
+    }),
     prisma.plantao.findMany({
       where: { ...baseWhere, especialidade: prof.especialidade },
       include: { clinica: true, profissionalPublicador: true },
@@ -61,7 +70,7 @@ export async function GET() {
 
   // Merge tiers without duplicates, preserving relevance order
   const seen = new Set<string>();
-  const merged = [...tier1, ...tier2, ...tier3].filter((p) => {
+  const merged = [...tier1, ...tier2, ...tier3, ...tier4].filter((p) => {
     if (seen.has(p.id)) return false;
     seen.add(p.id);
     return true;
@@ -88,6 +97,8 @@ export async function GET() {
           id: p.profissionalPublicador.id,
           nome: p.profissionalPublicador.nome,
           especialidade: p.profissionalPublicador.especialidade,
+          cidade: p.profissionalPublicador.cidade,
+          provincia: p.profissionalPublicador.provincia,
           rating: p.profissionalPublicador.rating,
           verified: p.profissionalPublicador.verified,
         }

@@ -40,14 +40,14 @@ export function PlantaoCard({
   const {
     clinica, tipoProfissional, especialidade, dataInicio, dataFim,
     valorKwanzas, vagas, vagasPreenchidas, estado, equipamentos,
-  } = plantao as Plantao & { publicadoPorMedico?: boolean; profissionalPublicador?: { nome: string; especialidade: string } | null };
+  } = plantao as Plantao & { publicadoPorMedico?: boolean; profissionalPublicador?: { nome: string; especialidade: string; cidade?: string | null; provincia?: string } | null };
 
   const isSubstituto = (plantao as { publicadoPorMedico?: boolean }).publicadoPorMedico;
-  const profPublicador = (plantao as { profissionalPublicador?: { nome: string; especialidade: string } | null }).profissionalPublicador;
+  const profPublicador = (plantao as { profissionalPublicador?: { nome: string; especialidade: string; cidade?: string | null; provincia?: string } | null }).profissionalPublicador;
 
   const headerNome = isSubstituto && profPublicador ? profPublicador.nome : clinica?.nome ?? "";
   const headerSub = isSubstituto && profPublicador
-    ? profPublicador.especialidade
+    ? [profPublicador.cidade, profPublicador.provincia].filter(Boolean).join(", ") || profPublicador.especialidade
     : [clinica?.cidade, clinica?.provincia].filter(Boolean).join(", ");
 
   const vagasLivres = vagas - vagasPreenchidas;

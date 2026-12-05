@@ -1,5 +1,7 @@
 # MedFreela
 
+Plano comercial e financeiro do piloto em Luanda: [docs/PLANO_PILOTO_LUANDA.md](docs/PLANO_PILOTO_LUANDA.md).
+
 Plataforma angolana de profissionais de saúde — liga médicos/enfermeiros a clínicas para plantões e aluguer de salas de consulta.
 
 **Stack:** Next.js 16 · React 19 · PostgreSQL · Prisma 7 · Redis · TailwindCSS 4 · PM2

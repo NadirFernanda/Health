@@ -108,7 +108,7 @@ export default async function ContratoPage({
         <div className="px-4 py-4 space-y-4 text-sm text-gray-700 leading-relaxed">
           <div className="text-center pb-2 border-b border-gray-100">
             <p className="text-xs text-gray-400 uppercase tracking-wide font-semibold">Medfreela — Plataforma de Saúde</p>
-            <p className="text-xs text-gray-400 mt-0.5">Luanda, Angola</p>
+            <p className="text-xs text-gray-400 mt-0.5">{clinica?.cidade ? `${clinica.cidade}, ` : ""}{clinica?.provincia ?? "Angola"}</p>
           </div>
 
           <div>

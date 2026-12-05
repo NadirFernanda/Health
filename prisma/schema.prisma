@@ -8,19 +8,19 @@ datasource db {
 }
 
 model User {
-  id                     String        @id @default(cuid())
-  email                  String        @unique
+  id                     String               @id @default(cuid())
+  email                  String               @unique
   passwordHash           String
   role                   Role
-  criadoEm               DateTime      @default(now())
-  isActive               Boolean       @default(true)
+  criadoEm               DateTime             @default(now())
+  isActive               Boolean              @default(true)
   lastLoginAt            DateTime?
   phone                  String?
-  updatedEm              DateTime      @updatedAt
+  updatedEm              DateTime             @updatedAt
   verifiedAt             DateTime?
   clinica                Clinica?
   consultorio            Consultorio?
-  credenciaisVerificadas Credencial[]  @relation("CredencialVerificadaPor")
+  credenciaisVerificadas Credencial[]         @relation("CredencialVerificadaPor")
   notificacoes           Notificacao[]
   profissional           Profissional?
   mensagens              Mensagem[]
@@ -73,6 +73,7 @@ model Profissional {
   credenciais           Credencial[]
   documentos            Documento[]
   pagamentosRecebidos   Pagamento[]         @relation("PagamentoBeneficiario")
+  repassesPlantoes      RepassePlantao[]
   plantoesPublicados    Plantao[]           @relation("PlantaoPublicadoPorMedico")
   user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   reservas              ReservaSala[]
@@ -89,34 +90,34 @@ model Profissional {
 }
 
 model Clinica {
-  id                  String              @id @default(cuid())
-  userId              String              @unique
+  id                  String             @id @default(cuid())
+  userId              String             @unique
   nome                String
   morada              String?
   cidade              String?
-  provincia           String              @default("Luanda")
+  provincia           String             @default("Luanda")
   logo                String?
-  rating              Float               @default(0)
-  totalAvaliacoes     Int                 @default(0)
-  verified            Boolean             @default(false)
-  estadoVerificacao   String              @default("PENDENTE")
+  rating              Float              @default(0)
+  totalAvaliacoes     Int                @default(0)
+  verified            Boolean            @default(false)
+  estadoVerificacao   String             @default("PENDENTE")
   rejeicaoMotivo      String?
   alvara              String?
   bairro              String?
   contacto            String?
   descricao           String?
-  latitude            Decimal?            @db.Decimal(10, 7)
-  longitude           Decimal?            @db.Decimal(10, 7)
-  updatedEm           DateTime            @updatedAt
+  latitude            Decimal?           @db.Decimal(10, 7)
+  longitude           Decimal?           @db.Decimal(10, 7)
+  updatedEm           DateTime           @updatedAt
   website             String?
   zonaLuanda          String?
-  criadoEm            DateTime            @default(now())
-  avaliacoesRecebidas Avaliacao[]         @relation("AlvoClinicaAvaliacao")
-  user                User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  criadoEm            DateTime           @default(now())
+  avaliacoesRecebidas Avaliacao[]        @relation("AlvoClinicaAvaliacao")
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   plantoes            Plantao[]
   salas               Sala[]
   documentos          ClinicaDocumento[]
-  convitesEnviados    Convite[]           @relation("ConvitesEnviadosClinica")
+  convitesEnviados    Convite[]          @relation("ConvitesEnviadosClinica")
 
   @@index([zonaLuanda])
   @@index([verified])
@@ -139,23 +140,23 @@ model ClinicaDocumento {
 }
 
 model Consultorio {
-  id              String   @id @default(cuid())
-  userId          String   @unique
-  nome            String
-  morada          String?
-  bairro          String?
-  zonaLuanda      String?
-  contacto        String?
-  cidade          String?
-  provincia       String   @default("Luanda")
-  descricao       String?
-  rating          Float    @default(0)
-  totalAvaliacoes Int      @default(0)
-  verified        Boolean  @default(false)
-  criadoEm        DateTime @default(now())
-  updatedEm       DateTime @default(now()) @updatedAt
-  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  salas            Sala[]
+  id                String    @id @default(cuid())
+  userId            String    @unique
+  nome              String
+  morada            String?
+  bairro            String?
+  zonaLuanda        String?
+  contacto          String?
+  cidade            String?
+  provincia         String    @default("Luanda")
+  descricao         String?
+  rating            Float     @default(0)
+  totalAvaliacoes   Int       @default(0)
+  verified          Boolean   @default(false)
+  criadoEm          DateTime  @default(now())
+  updatedEm         DateTime  @default(now()) @updatedAt
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  salas             Sala[]
   convitesRecebidos Convite[] @relation("ConvitesRecebidosConsultorio")
 
   @@index([zonaLuanda])
@@ -190,9 +191,11 @@ model Plantao {
   tipoProfissional         TipoProfissional @default(MEDICO)
   profissionalPublicadorId String?
   publicadoPorMedico       Boolean          @default(false)
+  pagamentoPorVaga         Boolean          @default(false)
   avaliacoes               Avaliacao[]
   candidaturas             Candidatura[]
   pagamentos               Pagamento[]
+  repasses                 RepassePlantao[]
   clinica                  Clinica?         @relation(fields: [clinicaId], references: [id])
   profissionalPublicador   Profissional?    @relation("PlantaoPublicadoPorMedico", fields: [profissionalPublicadorId], references: [id])
   sala                     Sala?            @relation(fields: [salaId], references: [id])
@@ -204,20 +207,21 @@ model Plantao {
 }
 
 model Candidatura {
-  id             String            @id @default(cuid())
-  plantaoId      String
-  profissionalId String
-  estado         EstadoCandidatura @default(PENDENTE)
+  id                 String            @id @default(cuid())
+  plantaoId          String
+  profissionalId     String
+  estado             EstadoCandidatura @default(PENDENTE)
   criadoEm           DateTime          @default(now())
   mensagem           String?
   respondidoEm       DateTime?
   contratoGeradoEm   DateTime?
   contratoAssinadoEm DateTime?
   plantao            Plantao           @relation(fields: [plantaoId], references: [id])
-  profissional   Profissional      @relation(fields: [profissionalId], references: [id])
-  pagamentos     Pagamento[]
-  mensagens      Mensagem[]
-  disputas       Disputa[]
+  profissional       Profissional      @relation(fields: [profissionalId], references: [id])
+  pagamentos         Pagamento[]
+  repasse            RepassePlantao?
+  mensagens          Mensagem[]
+  disputas           Disputa[]
 
   @@unique([plantaoId, profissionalId])
   @@index([plantaoId])
@@ -231,7 +235,7 @@ model Mensagem {
   autorUserId   String
   corpo         String
   lida          Boolean     @default(false)
-  criadoEm     DateTime    @default(now())
+  criadoEm      DateTime    @default(now())
   candidatura   Candidatura @relation(fields: [candidaturaId], references: [id], onDelete: Cascade)
   autor         User        @relation(fields: [autorUserId], references: [id])
 
@@ -284,34 +288,34 @@ model Sala {
 }
 
 model ReservaSala {
-  id                    String        @id @default(cuid())
-  salaId                String
-  profissionalId        String
-  data                  DateTime
-  horaInicio            String
-  duracaoHoras          Int
-  valorTotal            Int
-  estado                EstadoReserva @default(CONFIRMADA)
-  codigoQr              String        @default(cuid())
-  criadoEm              DateTime      @default(now())
-  atualizadoEm          DateTime      @updatedAt
-  canceladoEm           DateTime?
-  comissaoAoa           Int?
-  dataFim               DateTime?
-  motivoCancelamento    String?
-  pagoEm                DateTime?
-  valorClinicaAoa       Int?
-  valorTotalCentavos    BigInt?
-  terminadoEm           DateTime?
-  vistoriaOk            Boolean?
-  vistoriaNotas         String?
-  vistoriaEquipamentos  String?
-  vistoriaEm            DateTime?
-  contratoGeradoEm      DateTime?
-  contratoAssinadoEm    DateTime?
-  pagamentos            Pagamento[]
-  profissional          Profissional  @relation(fields: [profissionalId], references: [id])
-  sala                  Sala          @relation(fields: [salaId], references: [id])
+  id                   String        @id @default(cuid())
+  salaId               String
+  profissionalId       String
+  data                 DateTime
+  horaInicio           String
+  duracaoHoras         Int
+  valorTotal           Int
+  estado               EstadoReserva @default(CONFIRMADA)
+  codigoQr             String        @default(cuid())
+  criadoEm             DateTime      @default(now())
+  atualizadoEm         DateTime      @updatedAt
+  canceladoEm          DateTime?
+  comissaoAoa          Int?
+  dataFim              DateTime?
+  motivoCancelamento   String?
+  pagoEm               DateTime?
+  valorClinicaAoa      Int?
+  valorTotalCentavos   BigInt?
+  terminadoEm          DateTime?
+  vistoriaOk           Boolean?
+  vistoriaNotas        String?
+  vistoriaEquipamentos String?
+  vistoriaEm           DateTime?
+  contratoGeradoEm     DateTime?
+  contratoAssinadoEm   DateTime?
+  pagamentos           Pagamento[]
+  profissional         Profissional  @relation(fields: [profissionalId], references: [id])
+  sala                 Sala          @relation(fields: [salaId], references: [id])
 
   @@index([salaId])
   @@index([profissionalId, criadoEm(sort: Desc)])
@@ -379,7 +383,7 @@ model DisponibilidadeSala {
 }
 
 model Pagamento {
-  id                         String          @id @default(cuid())
+  id                         String           @id @default(cuid())
   tipo                       PagamentoTipo
   plantaoId                  String?
   candidaturaId              String?
@@ -388,7 +392,7 @@ model Pagamento {
   comissaoAoa                Int
   valorLiquidoAoa            Int
   metodo                     PagamentoMetodo
-  estado                     PagamentoEstado @default(PENDENTE)
+  estado                     PagamentoEstado  @default(PENDENTE)
   referenciaExt              String?
   webhookPayload             Json?
   pagoEm                     DateTime?
@@ -396,19 +400,40 @@ model Pagamento {
   retryAttempts              Int              @default(0)
   nextRetryAt                DateTime?
   falhaMotivo                String?
-  criadoEm                   DateTime        @default(now())
-  atualizadoEm               DateTime        @updatedAt
+  criadoEm                   DateTime         @default(now())
+  atualizadoEm               DateTime         @updatedAt
   beneficiarioProfissionalId String?
-  beneficiario               Profissional?   @relation("PagamentoBeneficiario", fields: [beneficiarioProfissionalId], references: [id])
-  candidatura                Candidatura?    @relation(fields: [candidaturaId], references: [id])
-  plantao                    Plantao?        @relation(fields: [plantaoId], references: [id])
-  reservaSala                ReservaSala?    @relation(fields: [reservaSalaId], references: [id])
+  beneficiario               Profissional?    @relation("PagamentoBeneficiario", fields: [beneficiarioProfissionalId], references: [id])
+  candidatura                Candidatura?     @relation(fields: [candidaturaId], references: [id])
+  repasses                   RepassePlantao[]
+  plantao                    Plantao?         @relation(fields: [plantaoId], references: [id])
+  reservaSala                ReservaSala?     @relation(fields: [reservaSalaId], references: [id])
 
   @@index([candidaturaId])
   @@index([reservaSalaId])
   @@index([beneficiarioProfissionalId])
   @@index([estado])
   @@index([referenciaExt])
+}
+
+model RepassePlantao {
+  id                String       @id @default(cuid())
+  plantaoId         String
+  candidaturaId     String       @unique
+  profissionalId    String
+  pagamentoOrigemId String
+  valorBrutoAoa     Int
+  comissaoAoa       Int
+  valorLiquidoAoa   Int
+  liberadoEm        DateTime?
+  criadoEm          DateTime     @default(now())
+  plantao           Plantao      @relation(fields: [plantaoId], references: [id])
+  candidatura       Candidatura  @relation(fields: [candidaturaId], references: [id])
+  profissional      Profissional @relation(fields: [profissionalId], references: [id])
+  pagamentoOrigem   Pagamento    @relation(fields: [pagamentoOrigemId], references: [id])
+
+  @@index([plantaoId, liberadoEm])
+  @@index([pagamentoOrigemId])
 }
 
 model Documento {
@@ -463,12 +488,13 @@ model AuditLog {
   usuario   User?    @relation(fields: [usuarioId], references: [id])
 
   @@index([entity, entityId])
+  @@index([entity, action, criadoEm])
   @@index([usuarioId])
 }
 
 model SupportTicket {
   id               String                  @id @default(cuid())
-  numero           Int                     @default(autoincrement()) @unique
+  numero           Int                     @unique @default(autoincrement())
   userId           String
   categoria        String
   assunto          String
@@ -490,27 +516,27 @@ model SupportTicket {
 }
 
 model SupportTicketReply {
-  id              String    @id @default(cuid())
-  ticketId        String
-  autorUserId     String
-  corpo           String
-  isAdminReply    Boolean   @default(false)
-  criadoEm        DateTime  @default(now())
-  ticket          SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
-  autor           User      @relation(fields: [autorUserId], references: [id])
+  id           String        @id @default(cuid())
+  ticketId     String
+  autorUserId  String
+  corpo        String
+  isAdminReply Boolean       @default(false)
+  criadoEm     DateTime      @default(now())
+  ticket       SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  autor        User          @relation(fields: [autorUserId], references: [id])
 
   @@index([ticketId])
   @@index([autorUserId])
 }
 
 model PushSubscription {
-  id        String   @id @default(cuid())
-  userId    String
-  endpoint  String   @unique
-  p256dh    String
-  auth      String
+  id       String   @id @default(cuid())
+  userId   String
+  endpoint String   @unique
+  p256dh   String
+  auth     String
   criadoEm DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
 }
@@ -643,20 +669,20 @@ enum SupportTicketPrioridade {
 }
 
 model Disputa {
-  id             String        @id @default(cuid())
-  candidaturaId  String
-  iniciadoPorId  String
-  tipo           DisputaTipo
-  descricao      String
-  estado         DisputaEstado @default(ABERTA)
-  resolucaoNota  String?
-  ajusteValorKz  Int?
-  ajusteParaId   String?
-  criadoEm       DateTime      @default(now())
-  resolvidoEm    DateTime?
-  candidatura    Candidatura   @relation(fields: [candidaturaId], references: [id])
-  iniciadoPor    User          @relation("DisputasAbertas", fields: [iniciadoPorId], references: [id])
-  mensagens      DisputaMensagem[]
+  id            String            @id @default(cuid())
+  candidaturaId String
+  iniciadoPorId String
+  tipo          DisputaTipo
+  descricao     String
+  estado        DisputaEstado     @default(ABERTA)
+  resolucaoNota String?
+  ajusteValorKz Int?
+  ajusteParaId  String?
+  criadoEm      DateTime          @default(now())
+  resolvidoEm   DateTime?
+  candidatura   Candidatura       @relation(fields: [candidaturaId], references: [id])
+  iniciadoPor   User              @relation("DisputasAbertas", fields: [iniciadoPorId], references: [id])
+  mensagens     DisputaMensagem[]
 
   @@index([candidaturaId])
   @@index([estado])
@@ -668,7 +694,7 @@ model DisputaMensagem {
   disputaId String
   autorId   String
   corpo     String
-  criadoEm DateTime @default(now())
+  criadoEm  DateTime @default(now())
   disputa   Disputa  @relation(fields: [disputaId], references: [id], onDelete: Cascade)
   autor     User     @relation(fields: [autorId], references: [id])
 
@@ -786,10 +812,10 @@ enum EstadoConvite {
 }
 
 model Convite {
-  id          String        @id @default(cuid())
-  tipo        TipoConvite
-  estado      EstadoConvite @default(PENDENTE)
-  mensagem    String?       @db.Text
+  id       String        @id @default(cuid())
+  tipo     TipoConvite
+  estado   EstadoConvite @default(PENDENTE)
+  mensagem String?       @db.Text
 
   clinicaRemetenteId         String?
   profissionalRemetenteId    String?

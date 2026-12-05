@@ -16,7 +16,7 @@ const publicarSchema = z.object({
   dataInicio: isoDateString,
   dataFim: isoDateString,
   valorKwanzas: z.number().int().min(500).max(5_000_000),
-  vagas: z.number().int().min(1).max(50),
+  vagas: z.number().int().min(1).max(1),
   descricao: z.string().max(2000).optional(),
   metodo: z.enum(METODOS_PAGAMENTO).default("TRANSFERENCIA_BANCARIA"),
   maca: z.boolean().default(false),

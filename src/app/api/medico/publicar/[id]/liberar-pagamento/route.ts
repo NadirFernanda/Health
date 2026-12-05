@@ -38,14 +38,15 @@ export async function POST(
   }
 
   const jaLiberado = await prisma.pagamento.findFirst({
-    where: { plantaoId, liberadoEm: { not: null } },
+    where: { plantaoId, candidaturaId, liberadoEm: { not: null } },
   });
   if (jaLiberado) {
     return Response.json({ error: "Pagamento já foi liberado anteriormente" }, { status: 409 });
   }
 
   const escrow = await prisma.pagamento.findFirst({
-    where: { plantaoId, liberadoEm: null },
+    where: { plantaoId, tipo: "TURNO", estado: "CONFIRMADO", liberadoEm: null,
+      OR: [{ candidaturaId }, { candidaturaId: null, beneficiarioProfissionalId: null }] },
     orderBy: { criadoEm: "desc" },
   });
 
@@ -54,32 +55,21 @@ export async function POST(
   const valorLiquido = escrow?.valorLiquidoAoa ?? (valorBruto - comissao);
   const substitutoId = candidatura.profissional.id;
 
+  if (!escrow) return Response.json({ error: "Pagamento desta vaga não foi confirmado. Contacte o suporte." }, { status: 409 });
+  if (await prisma.disputa.count({ where: { candidaturaId, estado: { in: ["ABERTA", "EM_ANALISE"] } } })) {
+    return Response.json({ error: "Esta vaga tem uma disputa por resolver." }, { status: 409 });
+  }
+
   await prisma.$transaction(async (tx) => {
-    if (escrow) {
-      await tx.pagamento.update({
-        where: { id: escrow.id },
-        data: {
-          liberadoEm: new Date(),
-          beneficiarioProfissionalId: substitutoId,
-          candidaturaId,
-        },
-      });
-    } else {
-      await tx.pagamento.create({
-        data: {
-          tipo: "TURNO",
-          plantaoId,
-          candidaturaId,
-          beneficiarioProfissionalId: substitutoId,
-          valorBrutoAoa: valorBruto,
-          comissaoAoa: comissao,
-          valorLiquidoAoa: valorLiquido,
-          metodo: "TRANSFERENCIA_BANCARIA",
-          estado: "CONFIRMADO",
-          liberadoEm: new Date(),
-        },
-      });
-    }
+    const atualizacao = await tx.pagamento.updateMany({
+      where: { id: escrow.id, estado: "CONFIRMADO", liberadoEm: null },
+      data: {
+        liberadoEm: new Date(),
+        beneficiarioProfissionalId: substitutoId,
+        candidaturaId,
+      },
+    });
+    if (atualizacao.count !== 1) throw new Error("Pagamento já libertado");
 
     // Creditar carteira do médico substituto
     await tx.profissional.update({

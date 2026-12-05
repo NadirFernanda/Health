@@ -13,6 +13,7 @@ import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { sendPushToUser } from "@/lib/push";
 import { recalculateRevenueForProfessional } from "@/lib/payment-service";
+import { liberarRepasse, RepasseIndisponivel } from "@/lib/plantao-repasses";
 
 export async function POST(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
@@ -87,35 +88,50 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // ── 2. EM_ANDAMENTO → CONCLUIDO ─────────────────────────────────────────
-  // Shift end time passed — finalise and release escrow.
+  // ── 2. Concluir plantões e retomar repasses após resolução de disputas ──
   const paraConcluir = await prisma.plantao.findMany({
     where: {
-      estado: "EM_ANDAMENTO",
       dataFim: { lte: agora },
+      OR: [
+        { estado: "EM_ANDAMENTO" },
+        { estado: "CONCLUIDO", OR: [
+          { repasses: { some: { liberadoEm: null } } },
+          { pagamentos: { some: { tipo: "TURNO", estado: "CONFIRMADO", liberadoEm: null, beneficiarioProfissionalId: { not: null } } } },
+        ] },
+      ],
     },
     include: {
       pagamentos: {
-        where: { tipo: "TURNO", estado: "CONFIRMADO" },
+        where: { tipo: "TURNO", estado: "CONFIRMADO", liberadoEm: null },
       },
+      repasses: { where: { liberadoEm: null } },
     },
   });
 
   for (const plantao of paraConcluir) {
     try {
       await prisma.$transaction(async (tx) => {
-        await tx.plantao.update({
-          where: { id: plantao.id },
-          data: { estado: "CONCLUIDO" },
-        });
+        if (plantao.estado === "EM_ANDAMENTO") {
+          await tx.plantao.update({ where: { id: plantao.id }, data: { estado: "CONCLUIDO" } });
+        }
+
+        for (const repasse of plantao.repasses) {
+          try {
+            await liberarRepasse(tx, repasse.id);
+          } catch (error) {
+            if (!(error instanceof RepasseIndisponivel)) throw error;
+          }
+        }
 
         for (const pag of plantao.pagamentos) {
           if (!pag.beneficiarioProfissionalId) continue;
+          if (pag.candidaturaId && await tx.disputa.count({ where: { candidaturaId: pag.candidaturaId, estado: { in: ["ABERTA", "EM_ANALISE"] } } })) continue;
 
-          await tx.pagamento.update({
-            where: { id: pag.id },
+          const atualizacao = await tx.pagamento.updateMany({
+            where: { id: pag.id, estado: "CONFIRMADO", liberadoEm: null },
             data: { liberadoEm: agora },
           });
+          if (atualizacao.count !== 1) continue;
 
           await tx.profissional.update({
             where: { id: pag.beneficiarioProfissionalId },
@@ -164,7 +180,7 @@ export async function POST(request: NextRequest) {
         }
       });
 
-      resultado.concluidos++;
+      if (plantao.estado === "EM_ANDAMENTO") resultado.concluidos++;
     } catch (err) {
       console.error(`[cron] CONCLUIDO failed for plantao ${plantao.id}:`, err);
       resultado.erros++;

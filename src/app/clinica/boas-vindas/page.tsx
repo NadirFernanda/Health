@@ -18,7 +18,7 @@ const passos = [
     itens: [
       "Publicação rápida de vagas de plantão",
       "Base de médicos e enfermeiros verificados",
-      "Contratos e pagamentos automáticos",
+      "Contratos e acompanhamento de pagamentos",
     ],
   },
   {
@@ -38,12 +38,12 @@ const passos = [
     icon: <CreditCard size={40} strokeWidth={1.5} className="text-white" />,
     cor: "from-[#7C3AED] to-[#5b21b6]",
     titulo: "Pagamentos simplificados",
-    subtitulo: "Multicaixa Express, TPA ou transferência",
+    subtitulo: "Transferência bancária com confirmação manual",
     descricao:
       "Os pagamentos são processados de forma segura pela plataforma. Acompanhe toda a faturação e gere recibos com um clique.",
     itens: [
-      "Pagamento seguro via escrow",
-      "Libertação automática após o plantão",
+      "Estado da transferência visível no painel",
+      "Valor por profissional e total claros antes de publicar",
       "Relatórios de faturação mensais",
     ],
   },

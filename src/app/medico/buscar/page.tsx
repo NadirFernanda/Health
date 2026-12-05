@@ -5,6 +5,7 @@ import { TopBar } from "@/components/nav";
 import { EmptyState } from "@/components/empty-state";
 import { Search, AlertCircle, Sparkles, List, CalendarDays, ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { TODAS_ESPECIALIDADES } from "@/lib/especialidades";
+import { PROVINCIAS_ANGOLA } from "@/lib/provincias-angola";
 
 type PlantaoAPI = {
   id: string; tipoProfissional: string; especialidade: string; dataInicio: string; dataFim: string;
@@ -21,11 +22,6 @@ const tiposProfissional = [
 ];
 
 const especialidades = TODAS_ESPECIALIDADES;
-
-const zonas = [
-  "Centralidade Horizonte", "Talatona", "Miramar", "Alvalade", "Kilamba",
-  "Maianga", "Ingombota", "Rangel", "Cazenga", "Viana", "Cacuaco",
-];
 
 const VALOR_MAX: Record<string, number | undefined> = {
   todos: undefined,
@@ -199,7 +195,7 @@ export default function BuscarPlantoes() {
   const [filtroEsp, setFiltroEsp] = useState<string>("Todas");
   const [filtroTipo, setFiltroTipo] = useState<string>("Todos");
   const [filtroValor, setFiltroValor] = useState<string>("todos");
-  const [filtroZona, setFiltroZona] = useState<string>("Todas");
+  const [filtroProvincia, setFiltroProvincia] = useState<string>("Todas");
   const [filtroDuracao, setFiltroDuracao] = useState<string>("todas");
   const [disponivelAgora, setDisponivelAgora] = useState(false);
   const [sugestoes, setSugestoes] = useState<PlantaoAPI[]>([]);
@@ -228,7 +224,7 @@ export default function BuscarPlantoes() {
     const params = new URLSearchParams();
     if (filtroEsp !== "Todas") params.set("especialidade", filtroEsp);
     if (filtroTipo !== "Todos") params.set("tipoProfissional", filtroTipo);
-    if (filtroZona !== "Todas") params.set("zona", filtroZona);
+    if (filtroProvincia !== "Todas") params.set("provincia", filtroProvincia);
     if (disponivelAgora) params.set("disponivelAgora", "true");
 
     const maxValor = VALOR_MAX[filtroValor];
@@ -254,7 +250,7 @@ export default function BuscarPlantoes() {
       });
 
     return () => ctrl.abort();
-  }, [filtroEsp, filtroTipo, filtroZona, disponivelAgora, filtroValor]);
+  }, [filtroEsp, filtroTipo, filtroProvincia, disponivelAgora, filtroValor]);
 
   const plantoesFiltrados = useMemo(() => {
     let lista = plantoes;
@@ -422,16 +418,16 @@ export default function BuscarPlantoes() {
         </div>
       </div>
 
-      {/* Filtro zona */}
+      {/* Filtro província */}
       <div className="px-4 pt-4">
-        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Zona</p>
+        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Província</p>
         <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar lg:flex-wrap lg:overflow-visible">
-          {["Todas", ...zonas].map((z) => (
+          {["Todas", ...PROVINCIAS_ANGOLA].map((z) => (
             <button
               key={z}
-              onClick={() => setFiltroZona(z)}
+              onClick={() => setFiltroProvincia(z)}
               className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                filtroZona === z
+                filtroProvincia === z
                   ? "bg-[#0B3C74] text-white border-[#0B3C74]"
                   : "bg-white text-gray-600 border-gray-200"
               }`}
@@ -538,7 +534,7 @@ export default function BuscarPlantoes() {
                 <EmptyState
                   icon={Search}
                   title="Nenhum plantão encontrado"
-                  description="Nenhum turno na sua zona agora. Novas publicações chegam todos os dias!"
+                  description="Nenhum turno nesta pesquisa agora. Novas publicações chegam todos os dias!"
                   actionLabel="Activar alertas"
                   actionHref="/medico/notificacoes"
                 />

@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { requireSession, getClinicaFromSession } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
+import { calcularCobrancaPlantao } from "@/lib/plantao-cobranca";
 
 const EQUIPMENT_KEYS = [
   "maca", "estetoscopio", "tensiometro", "termometro", "computador",
@@ -115,7 +116,7 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "Pagamento automático indisponível. Escolha transferência bancária." }, { status: 400 });
   }
   const metodoPagamento = "TRANSFERENCIA_BANCARIA";
-  const comissao = Math.round(valorInt * 0.10);
+  const cobranca = calcularCobrancaPlantao(valorInt, vagasInt);
 
   const { plantao, pagamento } = await prisma.$transaction(async (tx) => {
     const p = await tx.plantao.create({
@@ -128,6 +129,7 @@ export async function POST(request: NextRequest) {
         valorKwanzas: valorInt,
         valorCentavos: BigInt(valorInt) * 100n,
         vagas: vagasInt,
+        pagamentoPorVaga: true,
         descricao: typeof descricao === "string" ? descricao : null,
         salaId: typeof salaId === "string" ? salaId : null,
         estado: "AGUARDANDO_PAGAMENTO",
@@ -138,9 +140,9 @@ export async function POST(request: NextRequest) {
       data: {
         tipo: "TURNO",
         plantaoId: p.id,
-        valorBrutoAoa: valorInt,
-        comissaoAoa: comissao,
-        valorLiquidoAoa: valorInt - comissao,
+        valorBrutoAoa: cobranca.valorTotal,
+        comissaoAoa: cobranca.comissaoTotal,
+        valorLiquidoAoa: cobranca.liquidoTotal,
         metodo: metodoPagamento,
         estado: "PENDENTE",
       },
@@ -148,5 +150,5 @@ export async function POST(request: NextRequest) {
     return { plantao: p, pagamento: pag };
   });
 
-  return Response.json({ id: plantao.id, pagamentoId: pagamento.id, valorKwanzas: valorInt, metodo: metodoPagamento }, { status: 201 });
+  return Response.json({ id: plantao.id, pagamentoId: pagamento.id, valorKwanzas: cobranca.valorTotal, valorPorVaga: valorInt, metodo: metodoPagamento }, { status: 201 });
 }

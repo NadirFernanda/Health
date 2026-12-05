@@ -6,7 +6,6 @@ import { Info, ChevronRight, ChevronLeft, CheckSquare, Square, Calendar, Users, 
 import {
   MetodoPagamentoSelector,
   TransferenciaBancariaInfo,
-  SimulatedPaymentGateway,
   type MetodoPagamento,
 } from "@/components/payment-gateway";
 import { ESPECIALIDADES_MEDICAS, ESPECIALIDADES_ENFERMAGEM } from "@/lib/especialidades";
@@ -46,7 +45,6 @@ export default function PublicarPlantao() {
   const [erro, setErro] = useState("");
   const [metodo, setMetodo] = useState<MetodoPagamento>("TRANSFERENCIA_BANCARIA");
   const [pagamentoInfo, setPagamentoInfo] = useState<PagamentoInfo | null>(null);
-  const [pagamentoConcluido, setPagamentoConcluido] = useState(false);
 
   const [form, setForm] = useState({
     tipoProfissional: "MEDICO",
@@ -102,63 +100,17 @@ export default function PublicarPlantao() {
     }
   }
 
-  // Ecrã pós-pagamento simulado com sucesso
-  if (pagamentoConcluido) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#f7f8fa] px-6 text-center">
-        <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-4">
-          <Check size={40} strokeWidth={1.5} className="text-green-500" />
-        </div>
-        <h2 className="text-xl font-bold text-gray-900">Plantão publicado!</h2>
-        <p className="text-gray-500 mt-2 text-sm leading-6">
-          O pagamento foi confirmado e os médicos podem agora candidatar-se.
-        </p>
-        <button
-          onClick={() => router.push("/clinica/plantoes")}
-          className="mt-6 bg-[#0B3C74] text-white font-bold px-8 py-3 rounded-2xl"
-        >
-          Ver plantões publicados
-        </button>
-        {pagamentoInfo && (
-          <a href={`/recibo/${pagamentoInfo.pagamentoId}`} className="mt-3 text-sm text-[#0B3C74] font-semibold underline">
-            Ver comprovativo de pagamento
-          </a>
-        )}
-      </div>
-    );
-  }
-
   // Ecrã de pagamento (pós-criação do plantão)
   if (pagamentoInfo) {
     return (
       <div>
         <TopBar titulo="Pagamento do Plantão" back="/clinica/publicar" />
         <div className="px-4 py-5 space-y-4">
-          {pagamentoInfo.metodo === "TRANSFERENCIA_BANCARIA" ? (
-            <TransferenciaBancariaInfo
-              pagamentoId={pagamentoInfo.pagamentoId}
-              valor={pagamentoInfo.valorKwanzas}
-              onVerPlantoes={() => router.push("/clinica/plantoes")}
-            />
-          ) : (
-            <>
-              <SimulatedPaymentGateway
-                pagamentoId={pagamentoInfo.pagamentoId}
-                metodo={pagamentoInfo.metodo as "MULTICAIXA_EXPRESS" | "TPA"}
-                valor={pagamentoInfo.valorKwanzas}
-                onSucesso={() => setPagamentoConcluido(true)}
-                onErro={() => {}}
-              />
-              {!pagamentoConcluido && (
-                <button
-                  onClick={() => router.push("/clinica/plantoes")}
-                  className="w-full text-gray-400 text-sm py-2 text-center"
-                >
-                  Pagar mais tarde (transferência bancária)
-                </button>
-              )}
-            </>
-          )}
+          <TransferenciaBancariaInfo
+            pagamentoId={pagamentoInfo.pagamentoId}
+            valor={pagamentoInfo.valorKwanzas}
+            onVerPlantoes={() => router.push("/clinica/plantoes")}
+          />
         </div>
       </div>
     );
@@ -242,11 +194,11 @@ export default function PublicarPlantao() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-gray-600 mb-1.5 block">Valor (AOA) *</label>
+            <label className="text-xs font-semibold text-gray-600 mb-1.5 block">Valor por profissional (AOA) *</label>
             <input type="number" placeholder="Ex: 15000" value={form.valor}
               onChange={(e) => setForm({ ...form, valor: e.target.value })}
               className="w-full border border-gray-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-[#0B3C74]" />
-            <p className="text-xs text-gray-400 mt-1">O médico receberá 90% deste valor após comissão de 10%</p>
+            <p className="text-xs text-gray-400 mt-1">Cada profissional receberá 90% deste valor após comissão de 10%.</p>
           </div>
 
           <div>
@@ -312,8 +264,9 @@ export default function PublicarPlantao() {
             <p className="font-bold text-gray-900 text-base">{form.especialidade}</p>
             <p className="text-xs text-gray-500 uppercase tracking-wide">{tiposProfissional.find(t => t.value === form.tipoProfissional)?.label}</p>
             <p className="text-gray-600 inline-flex items-center gap-1"><Calendar size={14} strokeWidth={1.75} /> {form.dataInicio} · {form.horaInicio} – {form.horaFim}</p>
-            <p className="text-[#0B3C74] font-bold text-lg">{parseInt(form.valor || "0").toLocaleString()} AOA</p>
+            <p className="text-[#0B3C74] font-bold text-lg">{parseInt(form.valor || "0").toLocaleString()} AOA por profissional</p>
             <p className="text-gray-500 inline-flex items-center gap-1"><Users size={14} strokeWidth={1.75} /> {form.vagas} vaga(s)</p>
+            <p className="font-bold text-gray-900">Total a transferir: {(parseInt(form.valor || "0") * form.vagas).toLocaleString()} AOA</p>
             <div className="border-t border-gray-100 pt-3">
               <div className="flex flex-wrap gap-1.5">
                 {equipamentosOpcoes.filter((e) => equipamentos[e.key]).map((e) => (
@@ -327,7 +280,7 @@ export default function PublicarPlantao() {
 
           <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 text-xs text-blue-700 flex items-start gap-2">
             <Info size={14} strokeWidth={2} className="shrink-0 mt-0.5" />
-            A plataforma retém <strong>10% de comissão</strong>. O médico receberá <strong>{Math.round(parseInt(form.valor || "0") * 0.90).toLocaleString()} AOA</strong> líquido.
+            A comissão é de <strong>10% por vaga</strong>. Cada profissional receberá <strong>{(parseInt(form.valor || "0") - Math.round(parseInt(form.valor || "0") * 0.10)).toLocaleString()} AOA</strong> líquido após o plantão.
           </div>
 
           {/* Selector de método */}

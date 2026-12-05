@@ -32,6 +32,7 @@ export async function createTestMedico(label = "medico", verified = true) {
           tipo: "MEDICO",
           especialidade: "Medicina Geral",
           verified,
+          estadoVerificacao: verified ? "APROVADO" : "PENDENTE",
         },
       },
     },
@@ -66,20 +67,39 @@ export async function createTestClinica(label = "clinica") {
 
 export async function createTestPlantao(
   clinicaId: string,
-  opts: { vagas?: number; valorKwanzas?: number } = {}
+  opts: { vagas?: number; valorKwanzas?: number; financiado?: boolean } = {}
 ) {
   const dataInicio = new Date(Date.now() + 86_400_000); // tomorrow
   const dataFim = new Date(dataInicio.getTime() + 43_200_000); // +12h
-  return prisma.plantao.create({
+  const vagas = opts.vagas ?? 2;
+  const valorPorVaga = opts.valorKwanzas ?? 20_000;
+  const plantao = await prisma.plantao.create({
     data: {
       clinicaId,
       especialidade: "Medicina Geral",
       dataInicio,
       dataFim,
-      valorKwanzas: opts.valorKwanzas ?? 20_000,
-      vagas: opts.vagas ?? 2,
+      valorKwanzas: valorPorVaga,
+      vagas,
+      pagamentoPorVaga: true,
     },
   });
+  if (opts.financiado !== false) {
+    const comissaoPorVaga = Math.round(valorPorVaga * 0.1);
+    await prisma.pagamento.create({
+      data: {
+        tipo: "TURNO",
+        plantaoId: plantao.id,
+        valorBrutoAoa: valorPorVaga * vagas,
+        comissaoAoa: comissaoPorVaga * vagas,
+        valorLiquidoAoa: (valorPorVaga - comissaoPorVaga) * vagas,
+        metodo: "TRANSFERENCIA_BANCARIA",
+        estado: "CONFIRMADO",
+        pagoEm: new Date(),
+      },
+    });
+  }
+  return plantao;
 }
 
 // ---------------------------------------------------------------------------
@@ -153,6 +173,10 @@ export async function cleanupTestData() {
   const candIds = candidaturas.map((c) => c.id);
 
   // Delete in FK-safe order
+  await prisma.repassePlantao.deleteMany({ where: { plantaoId: { in: plantaoIds } } });
+  await prisma.disputaMensagem.deleteMany({ where: { disputa: { candidaturaId: { in: candIds } } } });
+  await prisma.disputa.deleteMany({ where: { candidaturaId: { in: candIds } } });
+  await prisma.transacaoCarteira.deleteMany({ where: { profissionalId: { in: profIds } } });
   await prisma.pagamento.deleteMany({
     where: { OR: [{ candidaturaId: { in: candIds } }, { plantaoId: { in: plantaoIds } }] },
   });

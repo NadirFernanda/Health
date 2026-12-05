@@ -7,6 +7,7 @@ type TipoSala = typeof TIPOS_SALA_VALIDOS[number];
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const zona = searchParams.get("zona");
+  const provincia = searchParams.get("provincia");
   const tipo = searchParams.get("tipo");
 
   const tipoValido = tipo && (TIPOS_SALA_VALIDOS as readonly string[]).includes(tipo) ? tipo as TipoSala : undefined;
@@ -15,6 +16,7 @@ export async function GET(request: NextRequest) {
     where: {
       disponivel: true,
       ...(zona && { zona }),
+      ...(provincia && { OR: [{ clinica: { provincia } }, { consultorio: { provincia } }] }),
       ...(tipoValido && { tipo: tipoValido }),
     },
     include: { clinica: true, consultorio: true },
@@ -34,15 +36,15 @@ export async function GET(request: NextRequest) {
       avaliacaoMedia: s.avaliacaoMedia,
       totalAvaliacoes: s.totalAvaliacoes,
       clinica: s.clinica
-        ? { id: s.clinica.id, nome: s.clinica.nome, cidade: s.clinica.cidade, verified: s.clinica.verified }
+        ? { id: s.clinica.id, nome: s.clinica.nome, cidade: s.clinica.cidade, provincia: s.clinica.provincia, verified: s.clinica.verified }
         : null,
       consultorio: s.consultorio
-        ? { id: s.consultorio.id, nome: s.consultorio.nome, cidade: s.consultorio.cidade, verified: s.consultorio.verified }
+        ? { id: s.consultorio.id, nome: s.consultorio.nome, cidade: s.consultorio.cidade, provincia: s.consultorio.provincia, verified: s.consultorio.verified }
         : null,
       proprietario: s.clinica
-        ? { id: s.clinica.id, nome: s.clinica.nome, cidade: s.clinica.cidade, verified: s.clinica.verified }
+        ? { id: s.clinica.id, nome: s.clinica.nome, cidade: s.clinica.cidade, provincia: s.clinica.provincia, verified: s.clinica.verified }
         : s.consultorio
-        ? { id: s.consultorio.id, nome: s.consultorio.nome, cidade: s.consultorio.cidade, verified: s.consultorio.verified }
+        ? { id: s.consultorio.id, nome: s.consultorio.nome, cidade: s.consultorio.cidade, provincia: s.consultorio.provincia, verified: s.consultorio.verified }
         : null,
       equipamentos: {
         maca: s.maca, estetoscopio: s.estetoscopio, tensiometro: s.tensiometro,

@@ -133,7 +133,7 @@ export default function AdminPagamentos() {
               filtro === f ? "bg-[#0B3C74] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
-            {f === "PENDENTE" ? `Por confirmar (${pendentes})` : `Em escrow (${confirmados})`}
+            {f === "PENDENTE" ? `Por confirmar (${pendentes})` : `Confirmados (${confirmados})`}
           </button>
         ))}
       </div>
@@ -158,7 +158,7 @@ export default function AdminPagamentos() {
 
       {!loading && filtered.length === 0 && (
         <div className="text-center py-12 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100">
-          {filtro === "PENDENTE" ? "Nenhum pagamento pendente." : "Nenhum pagamento em escrow."}
+          {filtro === "PENDENTE" ? "Nenhum pagamento pendente." : "Nenhum pagamento confirmado."}
         </div>
       )}
 
@@ -285,7 +285,7 @@ export default function AdminPagamentos() {
                 <p className="text-xs text-green-600 bg-green-50 rounded-xl px-3 py-2 text-center font-semibold">
                   {p.subtipo === "TAXA_RESERVA"
                     ? "Taxa de reserva confirmada — médico activo no plantão."
-                    : "Pagamento em escrow — será libertado após conclusão do serviço."}
+                    : "Pagamento confirmado — a parcela do profissional será disponibilizada após conclusão do serviço."}
                   {p.pagoEm && ` Confirmado em ${new Date(p.pagoEm).toLocaleDateString("pt-AO")}.`}
                 </p>
               )}

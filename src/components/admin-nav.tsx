@@ -11,6 +11,7 @@ import type { AdminModule, AccessLevel } from "@/lib/admin-permissions";
 
 const navItems: { href: string; label: string; icon: LucideIcon; module: AdminModule; exact?: boolean }[] = [
   { href: "/admin",                 label: "Dashboard",      icon: BarChart2,    module: "dashboard", exact: true },
+  { href: "/admin/funil",           label: "Funil",          icon: TrendingUp,   module: "dashboard" },
   { href: "/admin/pessoas",          label: "Utilizadores", icon: Contact2,  module: "profissionais" },
   { href: "/admin/medicos",         label: "Profissionais",  icon: Stethoscope, module: "profissionais" },
   { href: "/admin/verificacao",     label: "Verificação",    icon: BadgeCheck, module: "profissionais" },
@@ -19,6 +20,7 @@ const navItems: { href: string; label: string; icon: LucideIcon; module: AdminMo
   { href: "/admin/plantoes",        label: "Plantões",       icon: ClipboardList, module: "plantoes" },
   { href: "/admin/transacoes",      label: "Finanças",      icon: Wallet,          module: "financeiro" },
   { href: "/admin/pagamentos",      label: "Pagamentos",    icon: CreditCard,      module: "financeiro" },
+  { href: "/admin/reconciliacao",    label: "Reconciliação", icon: Wallet,          module: "financeiro" },
   { href: "/admin/carteiras",       label: "Carteiras",     icon: Wallet,          module: "financeiro" },
   { href: "/admin/saques",          label: "Levantamentos", icon: ArrowDownToLine, module: "financeiro" },
   { href: "/admin/fluxo-caixa",    label: "Fluxo de Caixa", icon: TrendingUp,     module: "financeiro" },

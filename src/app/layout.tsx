@@ -4,7 +4,7 @@ import PushPermissionPrompt from "@/components/PushPermissionPrompt";
 
 export const metadata: Metadata = {
   title: "MedFreela — Encontra o teu próximo turno",
-  description: "Marketplace de saúde que conecta médicos, enfermeiros e técnicos a clínicas em Luanda, Angola.",
+  description: "Plataforma angolana que liga médicos, enfermeiros e técnicos de saúde a clínicas e consultórios em todo o país.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,

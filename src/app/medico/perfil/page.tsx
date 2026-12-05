@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { TopBar } from "@/components/nav";
 import { logoutAction } from "@/app/actions/auth";
+import { LocalizacaoAngolaSelect } from "@/components/localizacao-angola-select";
 import {
   BadgeCheck, Star, ClipboardList, Stethoscope, MapPin,
   CheckCircle, Clock, Paperclip, Lock, Check, ChevronRight,
@@ -31,6 +32,7 @@ interface PerfilData {
   numeroOrdem: string;
   numeroSinome: string;
   provincia: string;
+  cidade: string;
   foto: string;
   bio: string;
   rating: number;
@@ -60,6 +62,8 @@ export default function PerfilMedico() {
   const [bio, setBio] = useState("");
   const [subEsp, setSubEsp] = useState("");
   const [anos, setAnos] = useState("");
+  const [provincia, setProvincia] = useState("");
+  const [cidade, setCidade] = useState("");
 
   const [docs, setDocs] = useState<Documento[]>(docTemplate);
   const [cv, setCv] = useState<{ ficheiro?: string; url?: string; estado: DocEstado }>({ estado: "NAO_ENVIADO" });
@@ -93,6 +97,8 @@ export default function PerfilMedico() {
         setBio(profileData.bio ?? "");
         setSubEsp(profileData.subEspecialidade ?? "");
         setAnos(profileData.anosExperiencia ? String(profileData.anosExperiencia) : "");
+        setProvincia(profileData.provincia ?? "");
+        setCidade(profileData.cidade ?? "");
         if (Array.isArray(docsData)) {
           setDocs(mergeDocs(docsData));
           const cvDoc = docsData.find((d) => d.tipo === "CURRICULO");
@@ -189,16 +195,17 @@ export default function PerfilMedico() {
     const res = await fetch("/api/medico/perfil", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nome, bio, subEspecialidade: subEsp, anosExperiencia: anos }),
+      body: JSON.stringify({ nome, bio, subEspecialidade: subEsp, anosExperiencia: parseInt(anos, 10) || 0, provincia, cidade }),
     });
     setSalvando(false);
     if (res.ok) {
       setPerfil((p) =>
-        p ? { ...p, nome, bio, subEspecialidade: subEsp, anosExperiencia: parseInt(anos) || 0 } : p
+        p ? { ...p, nome, bio, subEspecialidade: subEsp, anosExperiencia: parseInt(anos, 10) || 0, provincia, cidade } : p
       );
       setEditando(false);
     } else {
-      setErroSave("Erro ao guardar. Tente novamente.");
+      const erro = await res.json().catch(() => null);
+      setErroSave(erro?.error ?? "Erro ao guardar. Tente novamente.");
     }
   }
 
@@ -345,7 +352,7 @@ export default function PerfilMedico() {
               {perfil.rating.toFixed(1)} ({perfil.totalAvaliacoes})
             </span>
             <span className="inline-flex items-center gap-1 text-blue-200 text-xs">
-              <MapPin size={11} strokeWidth={1.75} /> {perfil.provincia}
+              <MapPin size={11} strokeWidth={1.75} /> {[perfil.cidade, perfil.provincia].filter(Boolean).join(", ")}
             </span>
           </div>
         </div>
@@ -385,6 +392,7 @@ export default function PerfilMedico() {
 
         {editando ? (
           <div className="space-y-3">
+            <LocalizacaoAngolaSelect provincia={provincia} municipio={cidade} onProvinciaChange={setProvincia} onMunicipioChange={setCidade} />
             <div>
               <label className="block text-xs text-gray-500 font-medium mb-1.5">Nome completo</label>
               <input
@@ -485,7 +493,7 @@ export default function PerfilMedico() {
               </div>
               <div>
                 <p className="text-xs text-gray-400">Localização</p>
-                <p className="text-gray-900 font-semibold">{perfil.provincia}</p>
+                <p className="text-gray-900 font-semibold">{[perfil.cidade, perfil.provincia].filter(Boolean).join(", ")}</p>
               </div>
             </div>
             {perfil.bio && (

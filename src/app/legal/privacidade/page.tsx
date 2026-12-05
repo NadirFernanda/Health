@@ -9,7 +9,7 @@ export default function PoliticaPrivacidade() {
           <ArrowLeft size={14} strokeWidth={2} /> Início
         </Link>
         <h1 className="text-white font-black text-2xl">Política de Privacidade</h1>
-        <p className="text-blue-200 text-sm mt-1">Última actualização: Maio de 2025</p>
+        <p className="text-blue-200 text-sm mt-1">Última actualização: Dezembro de 2026</p>
       </div>
 
       <div className="px-5 py-6 space-y-6 max-w-2xl mx-auto pb-16">
@@ -29,8 +29,8 @@ export default function PoliticaPrivacidade() {
             <p><strong>Dados de identificação:</strong> nome completo, número de BI/Passaporte, número de carteira profissional (OMA/SINOME).</p>
             <p><strong>Dados de contacto:</strong> endereço de e-mail, número de telefone.</p>
             <p><strong>Dados profissionais:</strong> especialidade, anos de experiência, documentos de habilitação.</p>
-            <p><strong>Dados de utilização:</strong> histórico de plantões, avaliações recebidas, actividade na plataforma.</p>
-            <p><strong>Dados financeiros:</strong> informações de pagamento para processamento de transacções (não armazenamos dados de cartão completos).</p>
+            <p><strong>Dados de utilização:</strong> histórico de plantões, avaliações recebidas, actividade na plataforma e contagem agregada de visitas às páginas públicas.</p>
+            <p><strong>Dados financeiros:</strong> referências de transferências bancárias e informações necessárias para confirmar pagamentos e processar saques. Não solicitamos dados completos de cartão.</p>
           </div>
         </div>
 
@@ -52,7 +52,7 @@ export default function PoliticaPrivacidade() {
             <p>Os seus dados <strong>não são vendidos</strong> a terceiros. Partilhamos informações apenas nas seguintes circunstâncias:</p>
             <ul className="space-y-1 list-disc pl-4">
               <li>Com clínicas ou médicos para fins de contratação de plantões (apenas dados relevantes para a candidatura)</li>
-              <li>Com prestadores de serviços de pagamento para processar transacções</li>
+              <li>Com prestadores de serviços de pagamento apenas se uma integração for contratada e activada, mediante informação actualizada aos utilizadores</li>
               <li>Com autoridades competentes, quando exigido por lei</li>
             </ul>
           </div>
@@ -62,8 +62,7 @@ export default function PoliticaPrivacidade() {
           <h2 className="font-bold text-[#0B3C74] text-sm mb-3">5. Segurança</h2>
           <p className="text-sm text-gray-600 leading-6">
             Utilizamos encriptação TLS para todas as comunicações, armazenamento seguro de palavras-passe com bcrypt,
-            e autenticação baseada em tokens assinados. Os servidores estão localizados em Angola ou em regiões com
-            adequadas garantias de protecção de dados.
+            e autenticação baseada em tokens assinados. O acesso aos dados é limitado às pessoas autorizadas para operar o serviço.
           </p>
         </div>
 
@@ -93,8 +92,8 @@ export default function PoliticaPrivacidade() {
           <h2 className="font-bold text-[#0B3C74] text-sm mb-3">8. Retenção de dados</h2>
           <p className="text-sm text-gray-600 leading-6">
             Os dados são retidos enquanto a sua conta estiver activa. Após o pedido de eliminação,
-            os dados pessoais são removidos no prazo de 30 dias, excepto onde a retenção seja exigida por lei
-            (por exemplo, registos financeiros retidos por 5 anos conforme legislação fiscal angolana).
+            avaliamos a eliminação dos dados pessoais e a conservação dos registos que sejam necessários
+            para cumprir obrigações legais, financeiras ou resolver disputas.
           </p>
         </div>
 

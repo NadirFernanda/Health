@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { TopBar } from "@/components/nav";
 import Link from "next/link";
 import { Building2, MapPin, Star, ChevronRight, BadgeCheck, Loader2, SlidersHorizontal } from "lucide-react";
+import { PROVINCIAS_ANGOLA } from "@/lib/provincias-angola";
 
 type Sala = {
   id: string;
@@ -13,9 +14,9 @@ type Sala = {
   disponivel: boolean;
   avaliacaoMedia: number;
   totalAvaliacoes: number;
-  clinica: { id: string; nome: string; cidade: string; verified: boolean } | null;
-  consultorio: { id: string; nome: string; cidade: string; verified: boolean } | null;
-  proprietario: { id: string; nome: string; cidade: string; verified: boolean } | null;
+  clinica: { id: string; nome: string; cidade: string; provincia: string; verified: boolean } | null;
+  consultorio: { id: string; nome: string; cidade: string; provincia: string; verified: boolean } | null;
+  proprietario: { id: string; nome: string; cidade: string; provincia: string; verified: boolean } | null;
   equipamentos: Record<string, boolean>;
 };
 
@@ -60,7 +61,7 @@ function SalaCard({ sala }: { sala: Sala }) {
             </div>
             <p className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">
               <MapPin size={10} strokeWidth={1.75} className="shrink-0" />
-              {sala.zona}
+              {[sala.zona, sala.proprietario?.provincia].filter(Boolean).join(", ")}
             </p>
           </div>
         </div>
@@ -104,12 +105,14 @@ export default function BuscarSalas() {
   const [salas, setSalas] = useState<Sala[]>([]);
   const [loading, setLoading] = useState(true);
   const [zona, setZona] = useState("Todas");
+  const [provincia, setProvincia] = useState("Todas");
   const [tipo, setTipo] = useState("TODAS");
   const [apenasEquipadas, setApenasEquipadas] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams();
     if (zona !== "Todas") params.set("zona", zona);
+    if (provincia !== "Todas") params.set("provincia", provincia);
     if (tipo !== "TODAS") params.set("tipo", tipo);
     setLoading(true);
     fetch(`/api/salas?${params}`)
@@ -117,7 +120,7 @@ export default function BuscarSalas() {
       .then((d) => { if (Array.isArray(d)) setSalas(d); })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, [zona, tipo]);
+  }, [zona, provincia, tipo]);
 
   const filtradas = apenasEquipadas
     ? salas.filter((s) => s.equipamentos.maca && s.equipamentos.computador)
@@ -139,6 +142,13 @@ export default function BuscarSalas() {
 
       {/* Filtros */}
       <div className="px-4 pt-4 space-y-3">
+        <div>
+          <label htmlFor="filtro-provincia-salas" className="block text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Província</label>
+          <select id="filtro-provincia-salas" value={provincia} onChange={(event) => { setProvincia(event.target.value); setZona("Todas"); }} className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800">
+            <option value="Todas">Todas as províncias</option>
+            {PROVINCIAS_ANGOLA.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </div>
         {/* Zona */}
         {zonas.length > 0 && (
           <div>

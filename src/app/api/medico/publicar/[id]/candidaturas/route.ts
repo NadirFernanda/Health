@@ -1,11 +1,7 @@
 import { NextRequest } from "next/server";
 import { requireSession, getProfissionalFromSession } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
-import { createEscrowPayment, processPaymentEscrow } from "@/lib/payment-service";
 import { sendPushToUser } from "@/lib/push";
-
-// Comissão da plataforma: 10%
-const COMISSAO_PERCENTAGEM = 0.10;
 
 export async function GET(
   _request: Request,
@@ -144,11 +140,27 @@ export async function PATCH(
   }
 
   // ACEITE direto (legado — mantido para compatibilidade)
+  if (candidatura.estado !== "PENDENTE" && candidatura.estado !== "CONTRATO_PENDENTE") {
+    return Response.json({ error: "Esta candidatura já foi respondida." }, { status: 409 });
+  }
+  try {
   await prisma.$transaction(async (tx) => {
-    await tx.candidatura.update({
-      where: { id: candidaturaId },
+    const pagamento = await tx.pagamento.findFirst({
+      where: {
+        plantaoId,
+        tipo: "TURNO",
+        estado: "CONFIRMADO",
+        candidaturaId: null,
+        beneficiarioProfissionalId: null,
+      },
+    });
+    if (!pagamento) throw new Error("Pagamento do plantão não confirmado");
+
+    const aceite = await tx.candidatura.updateMany({
+      where: { id: candidaturaId, estado: { in: ["PENDENTE", "CONTRATO_PENDENTE"] } },
       data: { estado: "ACEITE", respondidoEm: new Date() },
     });
+    if (aceite.count !== 1) throw new Error("Candidatura já respondida");
     const updatedPlantao = await tx.plantao.update({
       where: { id: plantaoId },
       data: { vagasPreenchidas: { increment: 1 } },
@@ -161,26 +173,18 @@ export async function PATCH(
         data: { estado: "RECUSADO", respondidoEm: new Date() },
       });
     }
+    const atribuido = await tx.pagamento.updateMany({
+      where: { id: pagamento.id, candidaturaId: null, beneficiarioProfissionalId: null, estado: "CONFIRMADO" },
+      data: { candidaturaId, beneficiarioProfissionalId: candidatura.profissionalId },
+    });
+    if (atribuido.count !== 1) throw new Error("Pagamento já atribuído a outra candidatura");
   });
-
-  let pagamento;
-  const valorBruto = candidatura.plantao.valorKwanzas;
-  const comissao = Math.round(valorBruto * COMISSAO_PERCENTAGEM);
-  const valorLiquido = valorBruto - comissao;
-  pagamento = await createEscrowPayment(
-    {
-      tipo: "TURNO",
-      plantaoId,
-      candidaturaId,
-      beneficiarioProfissionalId: candidatura.profissionalId,
-      valorBrutoAoa: valorBruto,
-      comissaoAoa: comissao,
-      valorLiquidoAoa: valorLiquido,
-      metodo: "TRANSFERENCIA_BANCARIA",
-    },
-    prisma
-  );
-  if (pagamento) await processPaymentEscrow(pagamento.id);
+  } catch (error) {
+    if (error instanceof Error && ["Pagamento do plantão não confirmado", "Candidatura já respondida", "Pagamento já atribuído a outra candidatura"].includes(error.message)) {
+      return Response.json({ error: error.message }, { status: 409 });
+    }
+    throw error;
+  }
 
   return Response.json({ id: candidaturaId, estado: "ACEITE" });
 }

@@ -43,8 +43,8 @@ export default async function ConsultorioDashboard() {
           <div>
             <p className="text-teal-100 text-sm">Bem-vindo</p>
             <h1 className="text-white font-bold text-xl">{consultorio.nome}</h1>
-            {consultorio.zonaLuanda && (
-              <p className="text-teal-200 text-xs mt-0.5">{consultorio.zonaLuanda}, Luanda</p>
+            {(consultorio.cidade || consultorio.zonaLuanda) && (
+              <p className="text-teal-200 text-xs mt-0.5">{consultorio.cidade || consultorio.zonaLuanda}, {consultorio.provincia}</p>
             )}
           </div>
           <div className="flex items-center gap-3">

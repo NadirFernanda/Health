@@ -31,9 +31,9 @@ const SUBTIPO_LABEL: Record<string, string> = {
 };
 
 const SUBTIPO_FOOTER: Record<string, string> = {
-  PUBLICACAO: "O pagamento encontra-se retido em escrow e será libertado após conclusão do serviço.",
+  PUBLICACAO: "Após confirmação da transferência, o valor destinado ao profissional será disponibilizado na carteira após a conclusão do serviço.",
   TAXA_RESERVA: "A taxa de reserva garante a participação do médico no plantão.",
-  RESERVA_SALA: "O pagamento encontra-se retido em escrow e será libertado após conclusão da reserva.",
+  RESERVA_SALA: "Após confirmação da transferência, o valor da reserva será tratado conforme a conclusão e a vistoria da sala.",
   TRANSACAO_CARTEIRA: "Este comprovativo confirma o movimento na carteira Medfreela do profissional.",
   LEVANTAMENTO: "Este comprovativo regista o pedido de levantamento de saldo da carteira Medfreela.",
 };

@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { TopBar } from "@/components/nav";
 import { logoutAction } from "@/app/actions/auth";
 import Link from "next/link";
+import { LocalizacaoAngolaSelect } from "@/components/localizacao-angola-select";
 import {
   BadgeCheck, Star, Building2, MapPin, Phone, Globe,
   CheckCircle, Pencil, X, Save, ChevronRight, Lock, Check, Clock, XCircle, Camera,
@@ -35,6 +36,8 @@ export default function ContaClinica() {
   const [erroSave, setErroSave] = useState("");
 
   const [morada, setMorada] = useState("");
+  const [cidade, setCidade] = useState("");
+  const [provincia, setProvincia] = useState("");
   const [contacto, setContacto] = useState("");
   const [website, setWebsite] = useState("");
   const [descricao, setDescricao] = useState("");
@@ -47,6 +50,8 @@ export default function ContaClinica() {
       .then((data: ClinicaData) => {
         setClinica(data);
         setMorada(data.morada ?? "");
+        setCidade(data.cidade ?? "");
+        setProvincia(data.provincia ?? "");
         setContacto(data.contacto ?? "");
         setWebsite(data.website ?? "");
         setDescricao(data.descricao ?? "");
@@ -74,14 +79,15 @@ export default function ContaClinica() {
     const res = await fetch("/api/clinica/perfil", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ morada, contacto, website, descricao }),
+      body: JSON.stringify({ morada, cidade, provincia, contacto, website, descricao }),
     });
     setSalvando(false);
     if (res.ok) {
-      setClinica((c) => c ? { ...c, morada, contacto, website, descricao } : c);
+      setClinica((c) => c ? { ...c, morada, cidade, provincia, contacto, website, descricao } : c);
       setEditando(false);
     } else {
-      setErroSave("Erro ao guardar. Tente novamente.");
+      const erro = await res.json().catch(() => null);
+      setErroSave(erro?.error ?? "Erro ao guardar. Tente novamente.");
     }
   }
 
@@ -112,7 +118,7 @@ export default function ContaClinica() {
   }
 
   const inicial = clinica.nome.trim().charAt(0).toUpperCase();
-  const localizacao = [clinica.zonaLuanda, clinica.cidade, clinica.provincia].filter(Boolean).join(", ");
+  const localizacao = [clinica.cidade || clinica.zonaLuanda, clinica.provincia].filter(Boolean).join(", ");
 
   return (
     <div className="pb-28">
@@ -220,6 +226,7 @@ export default function ContaClinica() {
 
         {editando ? (
           <div className="space-y-3">
+            <LocalizacaoAngolaSelect provincia={provincia} municipio={cidade} onProvinciaChange={setProvincia} onMunicipioChange={setCidade} />
             <div>
               <label className="block text-xs text-gray-500 font-medium mb-1.5">Morada</label>
               <input

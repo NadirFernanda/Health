@@ -4,26 +4,15 @@ import { useActionState, useState } from "react";
 import { registerConsultorioAction, RegisterState } from "@/app/actions/register";
 import Link from "next/link";
 import { Eye, EyeOff, AlertTriangle, ChevronLeft, ChevronRight } from "lucide-react";
-
-const zonas = [
-  "Centralidade Horizonte",
-  "Talatona",
-  "Miramar",
-  "Alvalade",
-  "Kilamba",
-  "Maianga",
-  "Ingombota",
-  "Sambizanga",
-  "Cazenga",
-  "Outro",
-];
+import { LocalizacaoAngolaSelect } from "@/components/localizacao-angola-select";
 
 export default function RegistarConsultorioPage() {
   const [step, setStep] = useState(1);
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({
     nome: "",
-    zonaLuanda: "",
+    provincia: "",
+    cidade: "",
     morada: "",
     contacto: "",
     email: "",
@@ -37,7 +26,7 @@ export default function RegistarConsultorioPage() {
 
   const set = (key: string, val: string) => setForm((f) => ({ ...f, [key]: val }));
 
-  const step1Valid = form.nome.trim().length >= 2 && form.zonaLuanda;
+  const step1Valid = form.nome.trim().length >= 2 && form.provincia && form.cidade.trim().length >= 2;
   const step2Valid = form.email.includes("@") && form.password.length >= 8;
 
   return (
@@ -61,7 +50,8 @@ export default function RegistarConsultorioPage() {
 
       <form action={formAction}>
         <input type="hidden" name="nome" value={form.nome} />
-        <input type="hidden" name="zonaLuanda" value={form.zonaLuanda} />
+        <input type="hidden" name="provincia" value={form.provincia} />
+        <input type="hidden" name="cidade" value={form.cidade} />
         <input type="hidden" name="morada" value={form.morada} />
         <input type="hidden" name="contacto" value={form.contacto} />
         <input type="hidden" name="email" value={form.email} />
@@ -88,21 +78,13 @@ export default function RegistarConsultorioPage() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">
-                    Zona em Luanda *
-                  </label>
-                  <select
-                    value={form.zonaLuanda}
-                    onChange={(e) => set("zonaLuanda", e.target.value)}
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#00A99D] bg-white transition-colors"
-                  >
-                    <option value="">Seleccione a zona...</option>
-                    {zonas.map((z) => (
-                      <option key={z} value={z}>{z}</option>
-                    ))}
-                  </select>
-                </div>
+                <LocalizacaoAngolaSelect
+                  provincia={form.provincia}
+                  municipio={form.cidade}
+                  onProvinciaChange={(value) => set("provincia", value)}
+                  onMunicipioChange={(value) => set("cidade", value)}
+                  destaque="verde"
+                />
 
                 <div>
                   <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide">

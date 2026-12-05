@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
       tipo,
       precoPorHora,
       precoPorHoraCentavos: BigInt(precoPorHora) * 100n,
-      zona: consultorio.zonaLuanda ?? "Outra",
+      zona: consultorio.cidade ?? consultorio.zonaLuanda ?? consultorio.provincia,
       descricao: descricao ?? null,
       maca, estetoscopio, tensiometro, termometro, computador,
       materiaisBasicos, nebulizador, oximetro, glucometro, desfibrilador,

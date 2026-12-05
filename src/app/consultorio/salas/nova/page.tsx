@@ -82,7 +82,7 @@ export default function NovaSalaConsultorio() {
         </div>
         <h2 className="text-xl font-bold text-gray-900">Sala Publicada!</h2>
         <p className="text-gray-500 mt-2 text-sm">
-          A sua sala está visível para médicos em Luanda.<br />
+          A sua sala está visível para médicos em Angola.<br />
           Receberá notificação quando houver uma reserva.
         </p>
         <div className="mt-6 bg-white rounded-2xl border border-gray-100 p-4 text-left w-full max-w-xs space-y-2 text-sm text-gray-700">

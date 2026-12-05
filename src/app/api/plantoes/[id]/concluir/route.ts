@@ -3,6 +3,7 @@ import { getAuthSession, getClinicaFromSession, getProfissionalFromSession } fro
 import { prisma } from "@/lib/db";
 import { sendPushToUser } from "@/lib/push";
 import { recalculateRevenueForProfessional } from "@/lib/payment-service";
+import { liberarRepasse, RepasseIndisponivel } from "@/lib/plantao-repasses";
 
 /**
  * PATCH /api/plantoes/[id]/concluir
@@ -44,8 +45,9 @@ export async function PATCH(
     where: { id: plantaoId },
     include: {
       pagamentos: {
-        where: { tipo: "TURNO", estado: "CONFIRMADO" },
+        where: { tipo: "TURNO", estado: "CONFIRMADO", liberadoEm: null },
       },
+      repasses: { where: { liberadoEm: null } },
     },
   });
 
@@ -53,6 +55,9 @@ export async function PATCH(
   if (plantao.estado === "CONCLUIDO") return Response.json({ error: "Plantão já concluído" }, { status: 409 });
   if (!["ABERTO", "FECHADO", "EM_ANDAMENTO"].includes(plantao.estado)) {
     return Response.json({ error: "Estado inválido para concluir" }, { status: 400 });
+  }
+  if (plantao.dataFim > new Date()) {
+    return Response.json({ error: "O plantão ainda não terminou" }, { status: 409 });
   }
 
   const agora = new Date();
@@ -65,15 +70,26 @@ export async function PATCH(
       data: { estado: "CONCLUIDO" },
     });
 
-    // 2. Para cada pagamento retido, libertar para o médico beneficiário
+    // 2. Libertar as parcelas individuais das vagas financiadas.
+    for (const repasse of plantao.repasses) {
+      try {
+        await liberarRepasse(tx, repasse.id);
+      } catch (error) {
+        if (!(error instanceof RepasseIndisponivel)) throw error;
+      }
+    }
+
+    // 3. Compatibilidade com pagamentos de plantões anteriores.
     for (const pag of plantao.pagamentos) {
       if (!pag.beneficiarioProfissionalId) continue;
+      if (pag.candidaturaId && await tx.disputa.count({ where: { candidaturaId: pag.candidaturaId, estado: { in: ["ABERTA", "EM_ANALISE"] } } })) continue;
 
       // Marcar pagamento como PROCESSADO (libertado)
-      await tx.pagamento.update({
-        where: { id: pag.id },
-        data: { estado: "CONFIRMADO", liberadoEm: agora },
+      const atualizacao = await tx.pagamento.updateMany({
+        where: { id: pag.id, estado: "CONFIRMADO", liberadoEm: null },
+        data: { liberadoEm: agora },
       });
+      if (atualizacao.count !== 1) continue;
 
       // Creditar saldo na carteira do médico
       await tx.profissional.update({

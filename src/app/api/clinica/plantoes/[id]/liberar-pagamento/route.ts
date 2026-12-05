@@ -3,6 +3,7 @@ import { requireSession, getClinicaFromSession } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { criarNotificacaoComPush } from "@/lib/push";
 import { recalculateRevenueForProfessional } from "@/lib/payment-service";
+import { liberarRepasse, RepasseIndisponivel } from "@/lib/plantao-repasses";
 
 export async function POST(
   request: NextRequest,
@@ -37,9 +38,25 @@ export async function POST(
     return Response.json({ error: "O médico ainda não terminou o plantão" }, { status: 409 });
   }
 
+  if (candidatura.plantao.pagamentoPorVaga) {
+    const repasse = await prisma.repassePlantao.findUnique({ where: { candidaturaId } });
+    if (!repasse || repasse.plantaoId !== plantaoId) {
+      return Response.json({ error: "Não há valor reservado para esta vaga." }, { status: 409 });
+    }
+    let liberado: boolean;
+    try {
+      liberado = await prisma.$transaction((tx) => liberarRepasse(tx, repasse.id));
+    } catch (error) {
+      if (error instanceof RepasseIndisponivel) return Response.json({ error: error.message }, { status: 409 });
+      throw error;
+    }
+    if (!liberado) return Response.json({ error: "Pagamento já foi liberado anteriormente" }, { status: 409 });
+    return Response.json({ liberado: true, valorLiquidoAoa: repasse.valorLiquidoAoa });
+  }
+
   // Verificar se já foi liberado
   const jaLiberado = await prisma.pagamento.findFirst({
-    where: { plantaoId, liberadoEm: { not: null } },
+    where: { plantaoId, candidaturaId, liberadoEm: { not: null } },
   });
   if (jaLiberado) {
     return Response.json({ error: "Pagamento já foi liberado anteriormente" }, { status: 409 });
@@ -47,7 +64,8 @@ export async function POST(
 
   // Encontrar pagamento existente ou preparar para criar
   const escrow = await prisma.pagamento.findFirst({
-    where: { plantaoId, liberadoEm: null },
+    where: { plantaoId, tipo: "TURNO", estado: "CONFIRMADO", liberadoEm: null,
+      OR: [{ candidaturaId }, { candidaturaId: null, beneficiarioProfissionalId: null }] },
     orderBy: { criadoEm: "desc" },
   });
 
@@ -56,33 +74,22 @@ export async function POST(
   const valorLiquido = escrow?.valorLiquidoAoa ?? (valorBruto - comissao);
   const profId = candidatura.profissional.id;
 
+  if (!escrow) return Response.json({ error: "Pagamento desta vaga não foi confirmado. Contacte o suporte." }, { status: 409 });
+  if (await prisma.disputa.count({ where: { candidaturaId, estado: { in: ["ABERTA", "EM_ANALISE"] } } })) {
+    return Response.json({ error: "Esta vaga tem uma disputa por resolver." }, { status: 409 });
+  }
+
   await prisma.$transaction(async (tx) => {
     // 1. Criar ou actualizar o pagamento
-    if (escrow) {
-      await tx.pagamento.update({
-        where: { id: escrow.id },
-        data: {
-          liberadoEm: new Date(),
-          beneficiarioProfissionalId: profId,
-          candidaturaId,
-        },
-      });
-    } else {
-      await tx.pagamento.create({
-        data: {
-          tipo: "TURNO",
-          plantaoId,
-          candidaturaId,
-          beneficiarioProfissionalId: profId,
-          valorBrutoAoa: valorBruto,
-          comissaoAoa: comissao,
-          valorLiquidoAoa: valorLiquido,
-          metodo: "TRANSFERENCIA_BANCARIA",
-          estado: "CONFIRMADO",
-          liberadoEm: new Date(),
-        },
-      });
-    }
+    const atualizacao = await tx.pagamento.updateMany({
+      where: { id: escrow.id, estado: "CONFIRMADO", liberadoEm: null },
+      data: {
+        liberadoEm: new Date(),
+        beneficiarioProfissionalId: profId,
+        candidaturaId,
+      },
+    });
+    if (atualizacao.count !== 1) throw new Error("Pagamento já libertado");
 
     // 2. Creditar carteira do médico
     await tx.profissional.update({

@@ -24,15 +24,15 @@ export async function GET(
     avaliacaoMedia: s.avaliacaoMedia,
     totalAvaliacoes: s.totalAvaliacoes,
     clinica: s.clinica
-      ? { id: s.clinica.id, nome: s.clinica.nome, cidade: s.clinica.cidade, morada: s.clinica.morada, verified: s.clinica.verified, rating: s.clinica.rating }
+      ? { id: s.clinica.id, nome: s.clinica.nome, cidade: s.clinica.cidade, provincia: s.clinica.provincia, morada: s.clinica.morada, verified: s.clinica.verified, rating: s.clinica.rating }
       : null,
     consultorio: s.consultorio
-      ? { id: s.consultorio.id, nome: s.consultorio.nome, cidade: s.consultorio.cidade, morada: s.consultorio.morada, verified: s.consultorio.verified, rating: s.consultorio.rating }
+      ? { id: s.consultorio.id, nome: s.consultorio.nome, cidade: s.consultorio.cidade, provincia: s.consultorio.provincia, morada: s.consultorio.morada, verified: s.consultorio.verified, rating: s.consultorio.rating }
       : null,
     proprietario: s.clinica
-      ? { id: s.clinica.id, nome: s.clinica.nome, cidade: s.clinica.cidade, morada: s.clinica.morada, verified: s.clinica.verified, rating: s.clinica.rating }
+      ? { id: s.clinica.id, nome: s.clinica.nome, cidade: s.clinica.cidade, provincia: s.clinica.provincia, morada: s.clinica.morada, verified: s.clinica.verified, rating: s.clinica.rating }
       : s.consultorio
-      ? { id: s.consultorio.id, nome: s.consultorio.nome, cidade: s.consultorio.cidade, morada: s.consultorio.morada, verified: s.consultorio.verified, rating: s.consultorio.rating }
+      ? { id: s.consultorio.id, nome: s.consultorio.nome, cidade: s.consultorio.cidade, provincia: s.consultorio.provincia, morada: s.consultorio.morada, verified: s.consultorio.verified, rating: s.consultorio.rating }
       : null,
     equipamentos: {
       maca: s.maca, estetoscopio: s.estetoscopio, tensiometro: s.tensiometro,

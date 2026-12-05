@@ -2,11 +2,10 @@
 import { useState } from "react";
 import { TopBar } from "@/components/nav";
 import { useRouter } from "next/navigation";
-import { CheckSquare, Square, CheckCircle2 } from "lucide-react";
+import { CheckSquare, Square } from "lucide-react";
 import {
   MetodoPagamentoSelector,
   TransferenciaBancariaInfo,
-  SimulatedPaymentGateway,
   type MetodoPagamento,
 } from "@/components/payment-gateway";
 import { ESPECIALIDADES_MEDICAS } from "@/lib/especialidades";
@@ -35,7 +34,6 @@ export default function PublicarPlantaoMedico() {
     valorKwanzas: number;
     metodo: MetodoPagamento;
   } | null>(null);
-  const [pagamentoSucesso, setPagamentoSucesso] = useState(false);
 
   const [form, setForm] = useState({
     especialidade: "",
@@ -97,59 +95,16 @@ export default function PublicarPlantaoMedico() {
     }
   }
 
-  if (pagamentoSucesso) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#f7f8fa] px-6 text-center">
-        <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-4">
-          <CheckCircle2 size={40} strokeWidth={1.5} className="text-green-500" />
-        </div>
-        <h2 className="text-xl font-bold text-gray-900">Pagamento confirmado!</h2>
-        <p className="text-gray-500 mt-2 text-sm leading-6">
-          A tua vaga está activa. Médicos com especialidade compatível serão notificados.
-        </p>
-        <button
-          onClick={() => router.push("/medico/plantoes")}
-          className="mt-6 bg-[#0B3C74] text-white font-bold px-8 py-3 rounded-2xl"
-        >
-          Ver os meus plantões
-        </button>
-        {pagamentoInfo && (
-          <a href={`/recibo/${pagamentoInfo.pagamentoId}`} className="mt-3 text-sm text-[#0B3C74] font-semibold underline">
-            Ver comprovativo de pagamento
-          </a>
-        )}
-      </div>
-    );
-  }
-
   if (pagamentoInfo) {
     return (
       <div>
         <TopBar titulo="Pagamento da Vaga" back="/medico/publicar-plantao" />
         <div className="px-4 py-5 space-y-4">
-          {pagamentoInfo.metodo === "TRANSFERENCIA_BANCARIA" ? (
-            <TransferenciaBancariaInfo
-              pagamentoId={pagamentoInfo.pagamentoId}
-              valor={pagamentoInfo.valorKwanzas}
-              onVerPlantoes={() => router.push("/medico/plantoes")}
-            />
-          ) : (
-            <>
-              <SimulatedPaymentGateway
-                pagamentoId={pagamentoInfo.pagamentoId}
-                metodo={pagamentoInfo.metodo}
-                valor={pagamentoInfo.valorKwanzas}
-                onSucesso={() => setPagamentoSucesso(true)}
-                onErro={() => {}}
-              />
-              <button
-                onClick={() => router.push("/medico/plantoes")}
-                className="w-full text-center text-sm text-gray-400 py-2"
-              >
-                Pagar mais tarde
-              </button>
-            </>
-          )}
+          <TransferenciaBancariaInfo
+            pagamentoId={pagamentoInfo.pagamentoId}
+            valor={pagamentoInfo.valorKwanzas}
+            onVerPlantoes={() => router.push("/medico/plantoes")}
+          />
         </div>
       </div>
     );

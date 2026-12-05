@@ -11,7 +11,6 @@ import {
 import {
   MetodoPagamentoSelector,
   TransferenciaBancariaInfo,
-  SimulatedPaymentGateway,
   type MetodoPagamento,
 } from "@/components/payment-gateway";
 
@@ -31,7 +30,7 @@ const TIPO_LABEL: Record<TipoSala, string> = {
 
 const SLOTS = ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
 
-type Proprietario = { id: string; nome: string; cidade: string; morada: string | null; verified: boolean; rating: number };
+type Proprietario = { id: string; nome: string; cidade: string; provincia: string; morada: string | null; verified: boolean; rating: number };
 
 type Sala = {
   id: string; nome: string; tipo: TipoSala; precoPorHora: number; zona: string;
@@ -230,29 +229,11 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
         <div>
           <TopBar titulo="Pagamento" onBack={() => setPagamentoInfo(null)} />
           <div className="px-4 py-5 space-y-4">
-            {pagamentoInfo.metodo === "TRANSFERENCIA_BANCARIA" ? (
-              <TransferenciaBancariaInfo
-                pagamentoId={pagamentoInfo.pagamentoId}
-                valor={pagamentoInfo.valorTotal}
-                onVerPlantoes={() => router.push("/medico/minhas-reservas")}
-              />
-            ) : (
-              <>
-                <SimulatedPaymentGateway
-                  pagamentoId={pagamentoInfo.pagamentoId}
-                  metodo={pagamentoInfo.metodo}
-                  valor={pagamentoInfo.valorTotal}
-                  onSucesso={() => setStep("confirmado")}
-                  onErro={() => {}}
-                />
-                <button
-                  onClick={() => router.push("/medico/minhas-reservas")}
-                  className="w-full text-center text-sm text-gray-400 py-2"
-                >
-                  Pagar mais tarde
-                </button>
-              </>
-            )}
+            <TransferenciaBancariaInfo
+              pagamentoId={pagamentoInfo.pagamentoId}
+              valor={pagamentoInfo.valorTotal}
+              onVerPlantoes={() => router.push("/medico/minhas-reservas")}
+            />
           </div>
         </div>
       );
@@ -360,7 +341,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
               <div className="space-y-3 text-xs text-gray-600">
                 <div className="bg-gray-50 rounded-xl px-3 py-3">
                   <p className="font-bold text-gray-800 mb-0.5">Primeira Parte — Cedente</p>
-                  <p>{cedente}, com espaço sito em {moradaCedente}, Luanda, Angola.</p>
+                  <p>{cedente}, com espaço sito em {moradaCedente}, {sala.proprietario?.provincia ?? "Angola"}.</p>
                 </div>
                 <div className="bg-gray-50 rounded-xl px-3 py-3">
                   <p className="font-bold text-gray-800 mb-0.5">Segunda Parte — Cessionário</p>

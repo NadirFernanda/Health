@@ -30,6 +30,7 @@ export async function GET() {
         email: c.user.email,
         morada: c.morada ?? "",
         zonaLuanda: c.zonaLuanda ?? "",
+        cidade: c.cidade ?? "",
         provincia: c.provincia,
         contacto: c.contacto ?? "",
         alvara: c.alvara ?? "",
