@@ -321,7 +321,7 @@ export default function MinhasReservas() {
 
       {/* Filtros */}
       <div className="px-4 pt-4">
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
           {FILTROS.map(({ key, label }) => {
             const count = key === "TODAS" ? null
               : key === "CANCELADA" ? reservas.filter((r) => isCancelada(r.estado)).length
@@ -351,7 +351,7 @@ export default function MinhasReservas() {
       </div>
 
       {/* List */}
-      <div className="px-4 pt-4 space-y-3">
+      <div className="px-4 pt-4 space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {loading ? (
           <div className="flex justify-center py-20">
             <Loader2 size={28} className="animate-spin text-[#0B3C74]" />

@@ -67,11 +67,11 @@ export async function checkRateLimit(config: RateLimitConfig): Promise<{
       resetAt,
     };
   } catch (error) {
-    // Se Redis falhar, permitir a requisição (graceful degradation)
+    // Redis indisponível — bloquear por precaução (fail closed)
     console.error("Rate limiter error:", error);
     return {
-      allowed: true,
-      remaining: config.maxRequests,
+      allowed: false,
+      remaining: 0,
       resetAt: new Date(Date.now() + config.windowSeconds * 1000),
     };
   }

@@ -21,7 +21,7 @@ async function checkRateLimit(email: string): Promise<boolean> {
     if (count === 1) await r.expire(key, 3600);
     return count <= 3;
   } catch {
-    return true; // graceful degradation
+    return false; // Redis indisponível — bloquear por precaução
   }
 }
 

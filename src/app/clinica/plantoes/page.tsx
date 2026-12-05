@@ -25,9 +25,9 @@ export default async function PlantoesDaClinica() {
   return (
     <div>
       <TopBar titulo="Os Meus Plantões" back="/clinica" />
-      <div className="px-4 pt-5 space-y-3">
+      <div className="px-4 pt-5 space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {plantoes.length === 0 && (
-          <div className="text-center py-16 text-gray-400">
+          <div className="text-center py-16 text-gray-400 lg:col-span-2">
             <ClipboardList size={40} strokeWidth={1.25} className="mx-auto mb-3 text-gray-300" />
             <p className="text-sm">Ainda não publicou nenhum plantão.</p>
             <Link href="/clinica/publicar" className="mt-4 inline-block bg-brand-500 text-white text-sm font-bold px-6 py-3 rounded-xl">

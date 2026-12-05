@@ -234,9 +234,9 @@ export default function AdminPessoas() {
 
       {/* Lista */}
       {!loading && (
-        <div className="space-y-3">
+        <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
           {filtrada.length === 0 && (
-            <div className="text-center py-12 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100">
+            <div className="text-center py-12 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100 lg:col-span-2">
               Nenhum utilizador encontrado com estes filtros.
             </div>
           )}

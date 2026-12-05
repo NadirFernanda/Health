@@ -50,9 +50,6 @@ export async function GET() {
     const errorMsg = error instanceof Error ? error.message : String(error);
     const stack = error instanceof Error ? error.stack : undefined;
     console.error("[GET /api/admin/clinicas] Erro interno:", { errorMsg, stack });
-    return Response.json(
-      { error: "Falha interna ao carregar clínicas.", details: errorMsg },
-      { status: 500 }
-    );
+    return Response.json({ error: "Erro interno." }, { status: 500 });
   }
 }

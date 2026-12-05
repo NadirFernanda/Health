@@ -37,21 +37,33 @@ const consultorioNav: NavItem[] = [
   { href: "/consultorio/conta",      label: "Conta",    icon: User },
 ];
 
-export function BottomNav({ role }: { role: "medico" | "clinica" | "consultorio" }) {
+type Role = "medico" | "clinica" | "consultorio";
+
+function getNavItems(role: Role) {
+  return role === "medico" ? medicoNav : role === "clinica" ? clinicaNav : consultorioNav;
+}
+
+function isActive(pathname: string, href: string) {
+  if (href.split("/").filter(Boolean).length === 1) return pathname === href;
+  return pathname === href || pathname.startsWith(href + "/");
+}
+
+export function BottomNav({ role }: { role: Role }) {
   const pathname = usePathname();
-  const navItems = role === "medico" ? medicoNav : role === "clinica" ? clinicaNav : consultorioNav;
+  const navItems = getNavItems(role);
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 max-w-md mx-auto">
-      <div className="flex justify-around items-center py-2">
+    <nav aria-label="Navegação principal" className="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 z-50 lg:hidden pb-[env(safe-area-inset-bottom)]">
+      <div className="flex items-center py-2">
         {navItems.map((item) => {
-          const active = pathname === item.href || pathname.startsWith(item.href + "/");
+          const active = isActive(pathname, item.href);
           const Icon = item.icon;
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center gap-0.5 px-4 py-1 rounded-xl transition-colors ${
+              aria-current={active ? "page" : undefined}
+              className={`flex flex-1 min-w-0 flex-col items-center gap-0.5 px-1 py-1 rounded-xl transition-colors ${
                 active ? "text-[#0B3C74]" : "text-gray-400"
               }`}
             >
@@ -64,6 +76,38 @@ export function BottomNav({ role }: { role: "medico" | "clinica" | "consultorio"
         })}
       </div>
     </nav>
+  );
+}
+
+export function SideNav({ role }: { role: Role }) {
+  const pathname = usePathname();
+  const title = role === "medico" ? "do Profissional" : role === "clinica" ? "da Clínica" : "do Consultório";
+
+  return (
+    <aside className="hidden lg:flex lg:w-60 xl:w-64 shrink-0 sticky top-0 h-screen flex-col border-r border-gray-200 bg-white">
+      <Link href="/" className="px-6 py-7 border-b border-gray-100">
+        <span className="block text-xl font-bold text-[#0B3C74]">MedFreela</span>
+        <span className="block mt-1 text-xs font-medium text-gray-500">Área {title}</span>
+      </Link>
+      <nav aria-label="Navegação principal" className="flex-1 px-3 py-5 space-y-1">
+        {getNavItems(role).map((item) => {
+          const active = isActive(pathname, item.href);
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${active ? "bg-blue-50 text-[#0B3C74]" : "text-gray-600 hover:bg-gray-50 hover:text-[#0B3C74]"}`}
+            >
+              <Icon size={19} strokeWidth={active ? 2 : 1.75} />
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
+      <Link href="/support" className="mx-3 mb-5 rounded-xl px-4 py-3 text-sm text-gray-500 hover:bg-gray-50 hover:text-[#0B3C74]">Ajuda e suporte</Link>
+    </aside>
   );
 }
 
@@ -82,11 +126,11 @@ export function TopBar({
     <header className="sticky top-0 z-40 bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3">
       {(back || onBack) && (
         onBack ? (
-          <button onClick={onBack} className="text-gray-500 hover:text-[#0B3C74] transition-colors">
+          <button type="button" onClick={onBack} aria-label="Voltar" className="flex h-11 w-11 items-center justify-center -ml-2 text-gray-500 hover:text-[#0B3C74] transition-colors">
             <ChevronLeft size={20} strokeWidth={2} />
           </button>
         ) : (
-          <Link href={back!} className="text-gray-500 hover:text-[#0B3C74] transition-colors">
+          <Link href={back!} aria-label="Voltar" className="flex h-11 w-11 items-center justify-center -ml-2 text-gray-500 hover:text-[#0B3C74] transition-colors">
             <ChevronLeft size={20} strokeWidth={2} />
           </Link>
         )

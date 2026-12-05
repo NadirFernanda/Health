@@ -1,0 +1,7 @@
+export const TIPOS_CLINICA = [
+  "ALVARA",
+  "REGISTO_COMERCIAL",
+  "NIF",
+  "CARTEIRA_DIRETOR",
+  "TERMO_RESPONSABILIDADE",
+] as const;

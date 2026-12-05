@@ -76,7 +76,7 @@ export default function AdminClinicas() {
   );
 
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-2xl mx-auto">
+    <div className="p-4 space-y-4 pb-10 max-w-5xl mx-auto">
       {/* Header */}
       <div className="flex items-center justify-between">
         <h1 className="text-base font-bold text-gray-900">Gestão de Clínicas</h1>
@@ -84,7 +84,7 @@ export default function AdminClinicas() {
       </div>
 
       {/* Filtros */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
         {(["TODOS", "PENDENTE", "APROVADO", "REJEITADO", "SUSPENSO"] as Filtro[]).map((f) => (
           <button
             key={f}
@@ -111,7 +111,7 @@ export default function AdminClinicas() {
       </div>
 
       {/* Lista */}
-      <div className="space-y-3">
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {filtered.map((c) => (
           <div key={c.id} className="bg-white rounded-2xl border border-gray-100 p-4">
             <div className="flex items-start gap-3">
@@ -190,7 +190,7 @@ export default function AdminClinicas() {
         ))}
 
         {filtered.length === 0 && (
-          <div className="text-center py-12 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100">
+          <div className="text-center py-12 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100 lg:col-span-2">
             Nenhuma clínica com este filtro.
           </div>
         )}

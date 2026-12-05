@@ -102,7 +102,7 @@ function ReciboContent({ id }: { id: string }) {
   const rejeitado  = ["REJEITADO", "CANCELADO", "FALHOU"].includes(recibo.estado);
 
   return (
-    <div className="min-h-screen bg-[#f0f4f8] pb-12 print:bg-white print:pb-0">
+    <div className="min-h-screen bg-[#f0f4f8] pb-12 lg:mx-auto lg:max-w-3xl print:bg-white print:pb-0 print:max-w-none">
       {/* Action bar */}
       <div className="print:hidden flex items-center justify-between px-4 pt-5 pb-3">
         <button

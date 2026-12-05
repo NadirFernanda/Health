@@ -38,10 +38,7 @@ export async function GET() {
       }))
     );
   } catch (error) {
-    const errorMsg = error instanceof Error ? error.message : String(error);
-    return Response.json(
-      { error: "Falha interna ao carregar consultórios.", details: errorMsg },
-      { status: 500 }
-    );
+    console.error("[GET /api/admin/consultorios]", error);
+    return Response.json({ error: "Erro interno." }, { status: 500 });
   }
 }

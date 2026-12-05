@@ -118,7 +118,7 @@ export default function AdminPagamentos() {
   const confirmados = lista.filter((p) => p.estado === "CONFIRMADO").length;
 
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-3xl mx-auto">
+    <div className="p-4 space-y-4 pb-10 max-w-5xl mx-auto">
       <div className="flex items-center justify-between">
         <h1 className="text-base font-bold text-gray-900">Pagamentos em Escrow</h1>
       </div>
@@ -162,7 +162,7 @@ export default function AdminPagamentos() {
         </div>
       )}
 
-      <div className="space-y-3">
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {filtered.map((p) => {
           const subtipoConfig = SUBTIPO_CONFIG[p.subtipo] ?? SUBTIPO_CONFIG.PUBLICACAO;
           return (

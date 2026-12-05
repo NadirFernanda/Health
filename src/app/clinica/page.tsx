@@ -64,7 +64,7 @@ export default async function ClinicaDashboard() {
   return (
     <div>
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-6">
+      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-6 lg:rounded-3xl lg:px-8">
         {/* Logo centrada no topo */}
         <div className="flex justify-center mb-4">
           <div className="bg-white rounded-xl px-4 py-2 shadow-lg shadow-black/20">
@@ -114,7 +114,7 @@ export default async function ClinicaDashboard() {
       </div>
 
       {/* Publicar novo + Ver plantões */}
-      <div className="px-4 pt-5 flex gap-3">
+      <div className="px-4 pt-5 flex gap-3 lg:px-0 lg:pt-6">
         <Link
           href="/clinica/publicar"
           className="flex-1 flex items-center justify-center gap-2 bg-[#00A99D] hover:bg-[#009082] text-white font-bold py-4 rounded-2xl transition-colors"
@@ -130,7 +130,7 @@ export default async function ClinicaDashboard() {
       </div>
 
       {/* Médicos + Suporte */}
-      <div className="px-4 pt-3 space-y-2">
+      <div className="px-4 pt-3 space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0 lg:px-0 lg:pt-4">
         <Link href="/clinica/analytics" className="flex items-center gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
           <BarChart2 size={18} strokeWidth={1.75} className="text-emerald-600 shrink-0" />
           <div>
@@ -169,12 +169,12 @@ export default async function ClinicaDashboard() {
       </div>
 
       {/* Plantões ativos */}
-      <div className="px-4 pt-5">
+      <div className="px-4 pt-5 lg:px-0 lg:pt-8">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-sm font-bold text-gray-700 uppercase tracking-wide">Plantões Ativos</h2>
           <Link href="/clinica/plantoes" className="text-xs text-[#0B3C74] font-semibold">Ver todos</Link>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
           {plantoesCard.map((p) => (
             <PlantaoCard
               key={p.id}

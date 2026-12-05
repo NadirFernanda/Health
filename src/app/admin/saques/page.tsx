@@ -86,7 +86,7 @@ export default function AdminSaques() {
   });
 
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-3xl mx-auto">
+    <div className="p-4 space-y-4 pb-10 max-w-5xl mx-auto">
       <h1 className="text-base font-bold text-gray-900">Pedidos de Levantamento</h1>
 
       {/* Filtros de estado */}
@@ -126,7 +126,7 @@ export default function AdminSaques() {
           {filtro === "PENDENTE" ? "Nenhum pedido pendente." : "Nenhum pedido registado."}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
           {filtered.map((s) => {
             const cfg = ESTADO_CFG[s.estado] ?? ESTADO_CFG.PENDENTE;
             return (
@@ -208,9 +208,9 @@ export default function AdminSaques() {
 
       {/* Reject modal */}
       {rejectModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-end">
-          <div className="bg-white w-full rounded-t-3xl p-5 space-y-4">
-            <h2 className="font-bold text-gray-900">Motivo de rejeição</h2>
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-end lg:items-center lg:justify-center lg:p-6">
+          <div role="dialog" aria-modal="true" aria-labelledby="rejeicao-title" className="bg-white w-full rounded-t-3xl p-5 space-y-4 lg:max-w-lg lg:rounded-3xl">
+            <h2 id="rejeicao-title" className="font-bold text-gray-900">Motivo de rejeição</h2>
             <textarea
               value={rejectMotivo}
               onChange={(e) => setRejectMotivo(e.target.value)}

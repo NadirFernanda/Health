@@ -101,7 +101,15 @@ bash deploy.sh
 
 git pull origin main
 bash deploy.sh
+ Falta implementar mensagens
 
+B1: Reset de password atómico com getdel()
+
+B2: Content-Disposition com encoding RFC 5987
+
+B3: Remover unsafe-inline da CSP
+
+B4: Unificar instâncias Redis
 
 ```
 

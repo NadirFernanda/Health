@@ -44,3 +44,9 @@ yarn-error.log*
 next-env.d.ts
 
 /src/generated/prisma
+
+# Documentos privados dos utilizadores (fora de public/ para não serem servidos estaticamente)
+/private-uploads/
+
+# Cópias locais de ficheiros substituídos durante manutenção
+/.local-backups/

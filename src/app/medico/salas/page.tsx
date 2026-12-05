@@ -143,7 +143,7 @@ export default function BuscarSalas() {
         {zonas.length > 0 && (
           <div>
             <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Zona</p>
-            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
               {["Todas", ...zonas].map((z) => (
                 <button
                   key={z}
@@ -216,7 +216,7 @@ export default function BuscarSalas() {
         ) : (
           <>
             <p className="text-xs text-gray-400 mb-3">{filtradas.length} sala{filtradas.length !== 1 ? "s" : ""} encontrada{filtradas.length !== 1 ? "s" : ""}</p>
-            <div className="space-y-3">
+            <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
               {filtradas.map((s) => <SalaCard key={s.id} sala={s} />)}
             </div>
           </>

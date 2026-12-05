@@ -38,7 +38,7 @@ export default async function ConsultorioDashboard() {
   return (
     <div>
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#00A99D] to-[#0B3C74] px-5 pt-10 pb-6">
+      <div className="bg-gradient-to-br from-[#00A99D] to-[#0B3C74] px-5 pt-10 pb-6 lg:rounded-3xl lg:px-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <p className="text-teal-100 text-sm">Bem-vindo</p>
@@ -70,7 +70,7 @@ export default async function ConsultorioDashboard() {
         </div>
       </div>
 
-      <div className="px-4 py-5 space-y-5">
+      <div className="px-4 py-5 space-y-5 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0 lg:px-0">
 
         {/* Acção rápida */}
         <Link

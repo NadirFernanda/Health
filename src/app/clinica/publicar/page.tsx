@@ -165,7 +165,7 @@ export default function PublicarPlantao() {
   }
 
   return (
-    <div>
+    <div className="lg:mx-auto lg:max-w-3xl">
       <TopBar titulo="Publicar Plantão" back="/clinica" />
 
       {/* Progress */}

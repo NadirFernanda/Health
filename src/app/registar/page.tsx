@@ -3,7 +3,7 @@ import { Stethoscope, Building2, DoorOpen, ChevronRight } from "lucide-react";
 
 export default function RegistarPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-white lg:mx-auto lg:my-8 lg:min-h-0 lg:max-w-6xl lg:overflow-hidden lg:rounded-3xl lg:shadow-sm">
       {/* Hero */}
       <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-6 pt-12 pb-10 flex flex-col items-center text-center">
         <div className="bg-white rounded-2xl px-5 py-3 shadow-2xl shadow-black/25 mb-4">
@@ -19,8 +19,8 @@ export default function RegistarPage() {
         </p>
       </div>
 
-      <div className="flex-1 px-6 py-8 flex flex-col gap-4">
-        <p className="text-center text-gray-500 text-sm mb-2">O que descreve melhor a sua situação?</p>
+      <div className="flex-1 px-6 py-8 flex flex-col gap-4 lg:grid lg:grid-cols-3 lg:items-start lg:gap-5 lg:px-10 lg:py-10">
+        <p className="text-center text-gray-500 text-sm mb-2 lg:col-span-3">O que descreve melhor a sua situação?</p>
 
         <Link
           href="/registar/profissional"
@@ -70,7 +70,7 @@ export default function RegistarPage() {
           </div>
         </Link>
 
-        <p className="text-center text-gray-400 text-sm mt-4">
+        <p className="text-center text-gray-400 text-sm mt-4 lg:col-span-3">
           Já tem conta?{" "}
           <Link href="/login" className="text-[#0B3C74] font-semibold hover:underline">
             Entrar

@@ -305,7 +305,7 @@ export default function AdminVerificacaoPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa]">
+    <div className="min-h-screen bg-[#f7f8fa] lg:mx-auto lg:max-w-5xl">
       {/* Header */}
       <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-10 pb-6">
         <div className="flex items-center gap-3 mb-2">
@@ -358,7 +358,7 @@ export default function AdminVerificacaoPage() {
                 Express (48h) — {filtrarMedicos(medicosPendentes).filter((m) => m.tipoVerificacao === "EXPRESS").length} pendentes
               </h2>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
               {filtrarMedicos(medicosPendentes)
                 .filter((m) => m.tipoVerificacao === "EXPRESS")
                 .map((m) => (
@@ -382,7 +382,7 @@ export default function AdminVerificacaoPage() {
                   />
                 ))}
               {filtrarMedicos(medicosPendentes).filter((m) => m.tipoVerificacao === "EXPRESS").length === 0 && (
-                <div className="bg-white rounded-2xl border border-gray-100 px-4 py-6 text-center">
+                <div className="bg-white rounded-2xl border border-gray-100 px-4 py-6 text-center lg:col-span-2">
                   <p className="text-gray-400 text-sm">Nenhuma verificação express pendente ✓</p>
                 </div>
               )}
@@ -402,7 +402,7 @@ export default function AdminVerificacaoPage() {
                 } pendentes
               </h2>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
               {filtrarMedicos(medicosPendentes)
                 .filter((m) => m.tipoVerificacao !== "EXPRESS")
                 .map((m) => (

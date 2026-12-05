@@ -73,7 +73,7 @@ export default function MeusPlantoes() {
 
       {/* Filtros */}
       <div className="px-4 pt-4">
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
           {(["TODOS", "AGUARDANDO_PAGAMENTO", "ABERTO", "FECHADO", "CONCLUIDO", "CANCELADO"] as FiltroEstado[]).map((f) => (
             <button
               key={f}
@@ -89,7 +89,7 @@ export default function MeusPlantoes() {
       </div>
 
       {/* Lista */}
-      <div className="px-4 pt-4 pb-24 space-y-3">
+      <div className="px-4 pt-4 pb-24 space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {loading ? (
           <div className="space-y-3">
             {[1, 2, 3].map((i) => (

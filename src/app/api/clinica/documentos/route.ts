@@ -2,17 +2,10 @@ import { NextRequest } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 import { privateDocumentPath } from "@/lib/private-files";
+import { TIPOS_CLINICA } from "@/lib/clinica-documentos";
 import { requireSession, getClinicaFromSession } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { validateFileMagicBytes, sanitizeFilename, ALLOWED_DOC_MIMES, ALLOWED_DOC_EXTS } from "@/lib/file-validation";
-
-export const TIPOS_CLINICA = [
-  "ALVARA",
-  "REGISTO_COMERCIAL",
-  "NIF",
-  "CARTEIRA_DIRETOR",
-  "TERMO_RESPONSABILIDADE",
-] as const;
 
 type TipoDocClinica = (typeof TIPOS_CLINICA)[number];
 

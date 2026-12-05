@@ -56,7 +56,7 @@ export default function FluxoCaixa() {
   const maxVal = dados ? Math.max(...dados.grafico.map((b) => Math.max(b.entrada, b.saida)), 1) : 1;
 
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-3xl mx-auto">
+    <div className="p-4 space-y-4 pb-10 max-w-5xl mx-auto">
       {/* Header */}
       <div className="flex items-center justify-between">
         <h1 className="text-base font-bold text-gray-900">Fluxo de Caixa</h1>
@@ -113,7 +113,7 @@ export default function FluxoCaixa() {
       {!loading && dados && (
         <>
           {/* KPI cards */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
             <div className="bg-white rounded-2xl border border-gray-100 p-4">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-7 h-7 rounded-lg bg-[#00A99D]/10 flex items-center justify-center">

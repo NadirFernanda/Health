@@ -100,7 +100,7 @@ export default function NovaSalaConsultorio() {
   }
 
   return (
-    <div>
+    <div className="lg:mx-auto lg:max-w-3xl">
       <TopBar titulo="Nova Sala" back="/consultorio/salas" />
 
       {/* Progress */}

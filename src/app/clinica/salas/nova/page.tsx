@@ -63,7 +63,7 @@ export default function NovaSalaClinica() {
   }
 
   return (
-    <div>
+    <div className="lg:mx-auto lg:max-w-3xl">
       <TopBar titulo="Nova sala" back="/clinica/salas" />
       <form onSubmit={submit} className="mx-auto max-w-xl space-y-5 px-4 py-5">
         <div className="space-y-2">

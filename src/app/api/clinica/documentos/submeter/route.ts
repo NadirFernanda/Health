@@ -1,6 +1,6 @@
 import { requireSession, getClinicaFromSession } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
-import { TIPOS_CLINICA } from "../route";
+import { TIPOS_CLINICA } from "@/lib/clinica-documentos";
 
 export async function POST() {
   const auth = await requireSession("CLINICA");

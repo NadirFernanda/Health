@@ -63,12 +63,12 @@ export async function loginAction(
   }
 
   if (!user) {
-    return { error: "Não existe nenhuma conta com este e-mail. Verifique ou crie uma conta." };
+    return { error: "E-mail ou palavra-passe incorrectos." };
   }
 
   const passwordOk = await bcrypt.compare(password, user.passwordHash);
   if (!passwordOk) {
-    return { error: "Palavra-passe incorrecta. Tente novamente ou recupere a sua password." };
+    return { error: "E-mail ou palavra-passe incorrectos." };
   }
 
   // Login bem-sucedido — limpar rate limit

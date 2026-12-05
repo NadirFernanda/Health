@@ -66,7 +66,7 @@ export default function MinhasCandidaturas() {
       <div className="px-4 pt-4 space-y-4 pb-10">
 
         {/* Filtros */}
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
           {(["TODOS", "PENDENTE", "ACEITE", "RECUSADO"] as Filtro[]).map((f) => (
             <button
               key={f}
@@ -94,7 +94,7 @@ export default function MinhasCandidaturas() {
 
         {/* List */}
         {!loading && !error && (
-          <div className="space-y-3">
+          <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
             {filtered.map((c) => {
               const badge = estadoBadge[c.estado] ?? { cls: "bg-gray-100 text-gray-500", label: c.estado };
               const entidade = c.plantao.clinica?.nome ?? c.plantao.profissionalPublicador?.nome ?? "Plantão";

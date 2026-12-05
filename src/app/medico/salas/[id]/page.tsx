@@ -608,7 +608,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
 
   /* ── DETALHE ── */
   return (
-    <div className="pb-36">
+    <div className="pb-36 lg:pb-8">
       <TopBar titulo="" back="/medico/salas" />
 
       {/* Hero */}
@@ -710,7 +710,7 @@ export default function DetalheSala({ params }: { params: Promise<{ id: string }
       </div>
 
       {/* CTA fixo — posicionado acima do BottomNav */}
-      <div className="fixed bottom-16 left-0 right-0 max-w-md mx-auto bg-white border-t border-gray-100 px-4 py-3 z-[60]">
+      <div className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] left-0 right-0 mx-auto bg-white border-t border-gray-100 px-4 py-3 z-[60] lg:static lg:mt-6 lg:max-w-xl lg:rounded-2xl lg:border">
         <button
           onClick={() => setStep("horario")}
           className="w-full bg-gradient-to-r from-[#0B3C74] to-[#00A99D] text-white font-bold py-4 rounded-2xl text-base active:scale-[0.99] transition-transform shadow-lg shadow-[#0B3C74]/20"

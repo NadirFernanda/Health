@@ -35,7 +35,8 @@ export async function POST(req: NextRequest) {
 
   try {
     const r = getRedis();
-    userId = await r.get(key);
+    // getdel é atómico: lê e apaga numa operação — impede que dois pedidos simultâneos usem o mesmo token
+    userId = await r.getdel(key);
   } catch {
     return NextResponse.json({ error: "Erro interno. Tente novamente." }, { status: 500 });
   }
@@ -58,14 +59,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Erro ao actualizar password." }, { status: 500 });
   }
 
-  // Invalidar token de reset e marcar timestamp para forçar logout de sessões antigas
+  // Marcar timestamp para forçar logout de sessões antigas
   try {
     const r = getRedis();
-    await r.del(key);
-    // Sessões com iat anterior a este timestamp serão rejeitadas em getAuthSession()
     await r.setex(`pwchanged:${userId}`, 8 * 3600, String(Date.now()));
   } catch {
-    // Non-fatal: o utilizador pode ainda ter sessões antigas activas até expirarem naturalmente
+    // Non-fatal
   }
 
   return NextResponse.json({ ok: true });

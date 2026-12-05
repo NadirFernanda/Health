@@ -14,8 +14,7 @@ body {
   font-family: "Inter", "Roboto", sans-serif;
   background: var(--background);
   color: var(--foreground);
-  max-width: 430px;
-  margin: 0 auto;
+  width: 100%;
   min-height: 100vh;
 }
 
@@ -26,11 +25,10 @@ body {
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+:focus-visible {
+  outline: 2px solid #00a99d;
+  outline-offset: 2px;
 }
 
 /* Esconder scrollbar mantendo funcionalidade */

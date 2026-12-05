@@ -64,7 +64,7 @@ export default function ConsultorioConvites() {
 
       {/* Filtros */}
       <div className="px-4 pt-4">
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
           {(["TODOS", "PENDENTE", "ACEITE", "RECUSADO"] as const).map((f) => (
             <button key={f} onClick={() => setFiltro(f)}
               className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${filtro === f ? "bg-[#0B3C74] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
@@ -75,7 +75,7 @@ export default function ConsultorioConvites() {
         </div>
       </div>
 
-      <div className="px-4 pt-4 pb-24 space-y-3">
+      <div className="px-4 pt-4 pb-24 space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {loading ? (
           <div className="flex justify-center pt-10"><div className="w-7 h-7 border-2 border-[#0B3C74] border-t-transparent rounded-full animate-spin" /></div>
         ) : filtrados.length === 0 ? (

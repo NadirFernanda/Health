@@ -45,7 +45,7 @@ export default async function PerfilPublicoMedico({ params }: { params: Promise<
   const iniciais = prof.nome.trim().split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa] pb-12">
+    <div className="min-h-screen bg-[#f7f8fa] pb-12 lg:mx-auto lg:my-8 lg:min-h-0 lg:max-w-3xl lg:overflow-hidden lg:rounded-3xl lg:shadow-sm">
       {/* Header */}
       <div className="bg-gradient-to-br from-[#0B3C74] to-[#1a5fba] px-5 pt-10 pb-12">
         <Link href="/" className="inline-flex items-center gap-1.5 text-white/70 text-sm mb-6 hover:text-white transition-colors">

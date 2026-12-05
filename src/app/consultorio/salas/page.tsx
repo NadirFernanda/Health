@@ -57,7 +57,7 @@ export default async function ConsultorioSalasPage() {
             <p className="text-xs font-bold text-gray-400 uppercase tracking-wide">
               {consultorio.salas.length} sala(s) registada(s)
             </p>
-            <div className="space-y-3">
+            <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
               {consultorio.salas.map((sala) => (
                 <Link key={sala.id} href={`/consultorio/salas/${sala.id}`} className="block bg-white rounded-2xl border border-gray-100 p-4">
                   <div className="flex items-center justify-between gap-3">

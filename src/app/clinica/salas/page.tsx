@@ -22,10 +22,10 @@ export default async function SalasDaClinica() {
   });
 
   return (
-    <div>
+    <div className="lg:mx-auto lg:max-w-5xl">
       <TopBar titulo="Salas da clínica" back="/clinica" />
-      <div className="mx-auto max-w-xl space-y-4 px-4 py-5">
-        <Link href="/clinica/salas/nova" className="block rounded-xl bg-[#0B3C74] px-4 py-3 text-center text-sm font-bold text-white">
+      <div className="mx-auto max-w-5xl space-y-4 px-4 py-5 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
+        <Link href="/clinica/salas/nova" className="block rounded-xl bg-[#0B3C74] px-4 py-3 text-center text-sm font-bold text-white lg:col-span-2">
           Publicar nova sala
         </Link>
         {salas.map((sala) => (
@@ -44,7 +44,7 @@ export default async function SalasDaClinica() {
           </Link>
         ))}
         {salas.length === 0 && (
-          <p className="rounded-2xl border border-gray-100 bg-white p-8 text-center text-sm text-gray-500">
+          <p className="rounded-2xl border border-gray-100 bg-white p-8 text-center text-sm text-gray-500 lg:col-span-2">
             Ainda não há salas publicadas pela clínica.
           </p>
         )}

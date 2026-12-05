@@ -22,9 +22,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const accessibleModules = await getAccessibleModules(auth.id, user.adminRole ?? null);
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
+    <div className="min-h-screen bg-gray-100 flex flex-col lg:flex-row">
       <AdminNav accessibleModules={accessibleModules} />
-      <main className="flex-1">
+      <main className="min-w-0 flex-1 w-full max-w-7xl mx-auto lg:px-4 lg:py-6">
         {children}
       </main>
     </div>

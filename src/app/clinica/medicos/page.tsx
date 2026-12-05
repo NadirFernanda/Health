@@ -321,7 +321,7 @@ export default function ClinicaMedicos() {
 
         {/* Lista */}
         {!loading && (
-          <div className="space-y-3">
+          <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
             {lista.map((m) => {
               const iniciais = m.nome.trim().split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
               const tipoLabel = m.tipo === "MEDICO" ? "Médico" : m.tipo === "ENFERMEIRO" ? "Enfermeiro" : "Técnico";

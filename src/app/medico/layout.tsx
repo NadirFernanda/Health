@@ -1,12 +1,15 @@
-import { BottomNav } from "@/components/nav";
+import { BottomNav, SideNav } from "@/components/nav";
 import ImpersonationBanner from "@/components/impersonation-banner";
 
 export default function MedicoLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#f7f8fa]">
-      <ImpersonationBanner />
-      {children}
-      <div className="h-20" />
+    <div className="min-h-screen bg-[#f7f8fa] lg:flex">
+      <SideNav role="medico" />
+      <div className="min-w-0 flex-1">
+        <ImpersonationBanner />
+        <main className="mx-auto w-full max-w-6xl lg:py-6">{children}</main>
+        <div className="h-[calc(4rem+env(safe-area-inset-bottom))] lg:hidden" />
+      </div>
       <BottomNav role="medico" />
     </div>
   );

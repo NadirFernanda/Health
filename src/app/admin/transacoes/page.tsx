@@ -46,11 +46,11 @@ export default function AdminTransacoes() {
   );
 
   return (
-    <div className="p-4 space-y-5 pb-10 max-w-2xl mx-auto">
+    <div className="p-4 space-y-5 pb-10 max-w-5xl mx-auto">
       <h1 className="text-base font-bold text-gray-900">Finanças & Transações</h1>
 
       {/* Cards resumo */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
         <div className="bg-white rounded-2xl border border-gray-100 p-4">
           <p className="text-xs text-gray-400 mb-1">Receita total</p>
           <p className="text-lg font-bold text-gray-900">{formatAOA(totalCredito)}</p>
@@ -95,7 +95,7 @@ export default function AdminTransacoes() {
       {/* Lista de transações */}
       <div className="space-y-3">
         {/* Filtros */}
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
           {(["TODOS", "CONFIRMADO", "PENDENTE"] as const).map((f) => (
             <button
               key={f}
@@ -130,7 +130,7 @@ export default function AdminTransacoes() {
             {pesquisa ? `Nenhum resultado para "${pesquisa}".` : "Nenhuma transação registada."}
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
             {filtered.map((t) => (
               <div key={t.id} className="bg-white rounded-2xl border border-gray-100 px-4 py-3 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-green-50">

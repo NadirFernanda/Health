@@ -192,9 +192,9 @@ export default function AdminContaDetalhe({ params }: { params: Promise<{ profis
 
       {/* Modal de ajuste */}
       {showAjuste && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-end">
-          <div className="bg-white w-full rounded-t-3xl p-5 space-y-4 max-h-[80vh] overflow-y-auto">
-            <h2 className="font-bold text-gray-900">{ajusteTipo === "CREDITO" ? "Creditar" : "Debitar"} conta</h2>
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-end lg:items-center lg:justify-center lg:p-6">
+          <div role="dialog" aria-modal="true" aria-labelledby="ajuste-title" className="bg-white w-full rounded-t-3xl p-5 space-y-4 max-h-[80vh] overflow-y-auto lg:max-w-lg lg:rounded-3xl">
+            <h2 id="ajuste-title" className="font-bold text-gray-900">{ajusteTipo === "CREDITO" ? "Creditar" : "Debitar"} conta</h2>
             {ajusteSucesso ? (
               <div className="flex flex-col items-center py-4 gap-2 text-center">
                 <CheckCircle2 size={32} className="text-green-500" strokeWidth={1.5} />

@@ -73,14 +73,14 @@ export default function AdminDisputasPage() {
   });
 
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-2xl mx-auto">
+    <div className="p-4 space-y-4 pb-10 max-w-5xl mx-auto">
       <div className="flex items-center justify-between pt-1">
         <h1 className="text-base font-bold text-gray-900">Disputas</h1>
         <span className="bg-red-50 text-red-600 text-xs font-bold px-2.5 py-1 rounded-full">{disputas.length} total</span>
       </div>
 
       {/* Filtros de estado */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
         {filtros.map((f) => (
           <button
             key={f.value}
@@ -119,7 +119,7 @@ export default function AdminDisputasPage() {
         </div>
       )}
 
-      <div className="space-y-3">
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {filtered.map((d) => {
           const est = ESTADO_MAP[d.estado] ?? ESTADO_MAP.ABERTA;
           return (

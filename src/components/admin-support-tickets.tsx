@@ -244,7 +244,7 @@ export function AdminSupportTickets() {
 
   // ── List view ─────────────────────────────────────────────────────────────
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-2xl mx-auto">
+    <div className="p-4 space-y-4 pb-10 max-w-5xl mx-auto">
 
       {/* Header */}
       <div className="flex items-center justify-between pt-1">

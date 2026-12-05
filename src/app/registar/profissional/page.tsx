@@ -49,7 +49,7 @@ export default function RegistarProfissionalPage() {
   const step2Valid = form.email.includes("@") && form.password.length >= 8;
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa]">
+    <div className="min-h-screen bg-[#f7f8fa] lg:mx-auto lg:my-8 lg:min-h-0 lg:max-w-2xl lg:overflow-hidden lg:rounded-3xl lg:shadow-sm">
       {/* Header */}
       <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-10 pb-6">
         <div className="flex items-center gap-3 mb-4">

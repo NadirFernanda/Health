@@ -162,7 +162,7 @@ export default function AdminMedicos() {
   );
 
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-2xl mx-auto">
+    <div className="p-4 space-y-4 pb-10 max-w-5xl mx-auto">
       {/* Header */}
       <div className="flex items-center justify-between">
         <h1 className="text-base font-bold text-gray-900">Gestão de Profissionais</h1>
@@ -170,7 +170,7 @@ export default function AdminMedicos() {
       </div>
 
       {/* Filtros */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
         {(["TODOS", "EM_ANALISE", "PENDENTE", "APROVADO", "REJEITADO", "SUSPENSO"] as Filtro[]).map((f) => (
           <button
             key={f}
@@ -197,7 +197,7 @@ export default function AdminMedicos() {
       </div>
 
       {/* Lista */}
-      <div className="space-y-3">
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {filtered.map((m) => {
           const allDocsApproved = m.documentos.length > 0 && m.documentos.every((d) => d.estado === "APROVADO");
           const noPendingDocs   = m.documentos.length > 0 && m.documentos.every((d) => d.estado !== "PENDENTE");
@@ -378,7 +378,7 @@ export default function AdminMedicos() {
         })}
 
         {filtered.length === 0 && (
-          <div className="text-center py-12 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100">
+          <div className="text-center py-12 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100 lg:col-span-2">
             Nenhum médico com este filtro.
           </div>
         )}

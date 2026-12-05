@@ -67,7 +67,7 @@ export default async function AdminPlantoes({
   });
 
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-3xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-4 p-4 pb-10">
       <div className="flex items-center justify-between">
         <h1 className="text-base font-bold text-gray-900">Gestão de plantões</h1>
         <span className="bg-teal-50 text-teal-700 text-xs font-bold px-2.5 py-1 rounded-full">
@@ -101,7 +101,7 @@ export default async function AdminPlantoes({
       </form>
 
       <p className="text-xs text-gray-500">Mostram-se até 100 plantões recentes por pesquisa. Os valores apresentados são valores previstos, não pagamentos recebidos.</p>
-      <div className="space-y-2">
+      <div className="space-y-2 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {plantoes.map((plantao) => (
           <article key={plantao.id} className="rounded-2xl border border-gray-100 bg-white p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -131,7 +131,7 @@ export default async function AdminPlantoes({
           </article>
         ))}
         {plantoes.length === 0 && (
-          <p className="rounded-2xl border border-gray-100 bg-white py-12 text-center text-sm text-gray-500">
+          <p className="rounded-2xl border border-gray-100 bg-white py-12 text-center text-sm text-gray-500 lg:col-span-2">
             Nenhum plantão encontrado.
           </p>
         )}

@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { requireSession, getClinicaFromSession, getProfissionalFromSession } from "@/lib/api-auth";
 import { prisma } from "@/lib/db";
 import { sendPushToUser } from "@/lib/push";
+import { checkRateLimit } from "@/lib/rate-limiter";
 
 async function getCandidaturaAndVerifyAccess(candidaturaId: string, session: { id: string; role: string }) {
   const candidatura = await prisma.candidatura.findUnique({
@@ -83,6 +84,11 @@ export async function POST(
   if (auth instanceof Response) return auth;
   const { session } = auth;
   const { candidaturaId } = await params;
+
+  const rl = await checkRateLimit({ key: `msg:${session.id}`, maxRequests: 30, windowSeconds: 60 });
+  if (!rl.allowed) {
+    return Response.json({ error: "Demasiadas mensagens. Aguarde um momento." }, { status: 429 });
+  }
 
   const candidatura = await getCandidaturaAndVerifyAccess(candidaturaId, session);
   if (!candidatura) return Response.json({ error: "Não encontrado" }, { status: 404 });

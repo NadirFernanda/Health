@@ -154,10 +154,10 @@ export default function GanhosMedico() {
 
       {/* Withdrawal form modal */}
       {showForm && (
-        <div className="fixed inset-0 z-[200] bg-black/50 flex items-end">
-          <div className="bg-white w-full rounded-t-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto pb-8">
+        <div className="fixed inset-0 z-[200] bg-black/50 flex items-end lg:items-center lg:justify-center lg:p-6">
+          <div role="dialog" aria-modal="true" aria-labelledby="levantamento-title" className="bg-white w-full rounded-t-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto pb-8 lg:max-w-lg lg:rounded-3xl">
             <div className="flex items-center justify-between">
-              <h2 className="font-bold text-gray-900">Levantar Saldo</h2>
+              <h2 id="levantamento-title" className="font-bold text-gray-900">Levantar Saldo</h2>
               <button onClick={resetForm} className="p-1 text-gray-400 hover:text-gray-600">
                 <X size={20} strokeWidth={2} />
               </button>

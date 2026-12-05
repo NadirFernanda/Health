@@ -97,7 +97,7 @@ export default function AdminDashboard() {
   const pendenteClinicas = stats.clinicasPendentes;
 
   return (
-    <div className="p-4 space-y-5 pb-10 max-w-2xl mx-auto">
+    <div className="p-4 space-y-5 pb-10 max-w-5xl mx-auto">
       {/* Saudação */}
       <div className="pt-1">
         <h1 className="text-lg font-bold text-gray-900">Dashboard</h1>
@@ -125,7 +125,7 @@ export default function AdminDashboard() {
       )}
 
       {/* KPIs */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
         <KpiCard icon={Stethoscope} title="Profissionais" value={stats.totalMedicos}
           sub={`${stats.medicosVerificados} verificados · ${stats.medicosPendentes} pendentes`} color="blue" />
         <KpiCard icon={Building2} title="Clínicas" value={stats.totalClinicas}
@@ -198,7 +198,7 @@ export default function AdminDashboard() {
       )}
 
       {/* Links rápidos */}
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
         {[
           { href: "/admin/medicos",       label: "Profissionais", color: "bg-blue-50 text-[#0B3C74]" },
           { href: "/admin/clinicas",      label: "Clínicas",      color: "bg-green-50 text-green-700" },

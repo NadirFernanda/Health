@@ -94,7 +94,7 @@ export default function AdminConsultorios() {
   );
 
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-2xl mx-auto">
+    <div className="p-4 space-y-4 pb-10 max-w-5xl mx-auto">
 
       {/* Header */}
       <div className="flex items-center justify-between pt-1">
@@ -105,7 +105,7 @@ export default function AdminConsultorios() {
       </div>
 
       {/* Filtros */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
         {(["TODOS", "PENDENTE", "APROVADO", "REJEITADO", "SUSPENSO"] as Filtro[]).map((f) => (
           <button
             key={f}
@@ -132,7 +132,7 @@ export default function AdminConsultorios() {
       </div>
 
       {/* Lista */}
-      <div className="space-y-3">
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {filtered.map((c) => {
           const loc = localizacao(c);
           const hasStats = c.totalSalas > 0 || c.totalAvaliacoes > 0;
@@ -246,7 +246,7 @@ export default function AdminConsultorios() {
         })}
 
         {filtered.length === 0 && (
-          <div className="text-center py-14 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100">
+          <div className="text-center py-14 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100 lg:col-span-2">
             Nenhum consultório com este filtro.
           </div>
         )}

@@ -138,7 +138,7 @@ export default function AdminAdmins() {
   );
 
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-2xl mx-auto">
+    <div className="p-4 space-y-4 pb-10 max-w-5xl mx-auto">
 
       {/* Header */}
       <div className="flex items-center justify-between pt-1">
@@ -156,7 +156,7 @@ export default function AdminAdmins() {
         <form onSubmit={submitCreate} className="bg-white rounded-2xl border border-gray-100 p-4 space-y-3">
           <p className="text-sm font-semibold text-gray-800">Criar novo sub-admin</p>
 
-          <div className="grid grid-cols-1 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <input
               required type="email" placeholder="Email"
               value={fEmail} onChange={(e) => setFEmail(e.target.value)}
@@ -208,7 +208,7 @@ export default function AdminAdmins() {
       )}
 
       {/* Filtro por role */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-wrap lg:overflow-visible">
         {roleOpcoes.map((r) => (
           <button
             key={r.value}
@@ -235,7 +235,7 @@ export default function AdminAdmins() {
       </div>
 
       {/* List */}
-      <div className="space-y-3">
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {filteredAdmins.map((admin) => {
           const badge = getRoleBadge(admin.adminRole);
           const isMaster = admin.adminRole === null;
@@ -296,7 +296,7 @@ export default function AdminAdmins() {
         })}
 
         {filteredAdmins.length === 0 && (
-          <div className="text-center py-14 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100">
+          <div className="text-center py-14 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100 lg:col-span-2">
             Nenhum admin encontrado.
           </div>
         )}

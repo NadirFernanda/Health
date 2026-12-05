@@ -31,9 +31,9 @@ export default async function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-white lg:mx-auto lg:my-8 lg:min-h-0 lg:max-w-6xl lg:overflow-hidden lg:rounded-3xl lg:shadow-sm">
       {/* Hero */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-6 pt-14 pb-10 flex flex-col items-center text-center">
+      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-6 pt-14 pb-10 flex flex-col items-center text-center lg:pt-16 lg:pb-14">
         <div className="bg-white rounded-2xl px-6 py-4 shadow-2xl shadow-black/25 mb-4">
           <img
             src="/Imagens/LOGO_MED_FREELA.png"
@@ -41,7 +41,7 @@ export default async function Home() {
             className="object-contain h-20 w-auto"
           />
         </div>
-        <p className="text-blue-100 text-sm leading-6 max-w-xs">
+        <p className="text-blue-100 text-sm leading-6 max-w-xs lg:max-w-xl lg:text-base">
           A plataforma que transforma profissionais
           disponíveis e consultórios vazios em
           serviços de saúde activos.
@@ -57,8 +57,9 @@ export default async function Home() {
       </section>
 
       {/* Conteúdo principal */}
-      <div className="flex-1 px-6 py-8 flex flex-col gap-4">
+      <div className="flex-1 px-6 py-8 flex flex-col gap-4 lg:px-10 lg:py-10">
 
+        <div className={session ? "space-y-4 lg:max-w-xl lg:mx-auto lg:w-full" : "space-y-4 lg:grid lg:grid-cols-3 lg:gap-4 lg:space-y-0"}>
         {session ? (
           /* ── Utilizador já autenticado ── */
           <>
@@ -97,7 +98,7 @@ export default async function Home() {
         ) : (
           /* ── Sem sessão — escolher papel ── */
           <>
-            <p className="text-center text-gray-500 text-sm mb-2">Como quer entrar?</p>
+            <p className="text-center text-gray-500 text-sm mb-2 lg:col-span-3">Como quer entrar?</p>
 
             <Link
               href="/medico"
@@ -148,9 +149,10 @@ export default async function Home() {
             </Link>
           </>
         )}
+        </div>
 
         {/* Diferenciais */}
-        <div className="mt-4 space-y-3">
+        <div className="mt-4 space-y-3 lg:grid lg:grid-cols-3 lg:gap-4 lg:space-y-0">
           {[
             { icon: BadgeCheck, title: "Verificação de profissionais", desc: "Documentos profissionais submetidos para análise da equipa" },
             { icon: Banknote, title: "Acompanhamento do pagamento", desc: "Consulte o estado da confirmação no seu painel" },

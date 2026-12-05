@@ -32,16 +32,21 @@ export async function PATCH(request: NextRequest) {
   const { session } = auth;
 
   const body = await request.json();
-  const { ids, all } = body as { ids?: string[]; all?: boolean };
+  const { ids, all } = body as { ids?: unknown; all?: boolean };
+
+  if (ids !== undefined && (!Array.isArray(ids) || ids.length > 100)) {
+    return Response.json({ error: "ids deve ser um array com no máximo 100 entradas" }, { status: 400 });
+  }
+  const idsValidados = Array.isArray(ids) ? (ids as string[]).filter((id) => typeof id === "string") : undefined;
 
   if (all) {
     await prisma.notificacao.updateMany({
       where: { userId: session.id },
       data: { lida: true },
     });
-  } else if (ids && ids.length > 0) {
+  } else if (idsValidados && idsValidados.length > 0) {
     await prisma.notificacao.updateMany({
-      where: { userId: session.id, id: { in: ids } },
+      where: { userId: session.id, id: { in: idsValidados } },
       data: { lida: true },
     });
   }

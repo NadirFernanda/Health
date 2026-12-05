@@ -33,13 +33,11 @@ export async function PATCH(
   }
 
   if (body.acao === "APROVAR") {
-    // Mark the debit transaction as PROCESSADO (already deducted at request time)
     await prisma.$transaction(async (tx) => {
       await tx.pedidoSaque.update({
         where: { id },
         data: { estado: "APROVADO", adminId: session.id, processadoEm: new Date() },
       });
-      // Update matching pending debit transaction
       const transacao = await tx.transacaoCarteira.findFirst({
         where: {
           profissionalId: saque.profissionalId,
@@ -57,7 +55,6 @@ export async function PATCH(
       }
     });
   } else {
-    // REJEITAR — refund the deducted balance
     await prisma.$transaction(async (tx) => {
       const prof = saque.profissional;
       const currentCentavos = prof.saldoCarteiraCentavos ?? 0n;
@@ -76,7 +73,6 @@ export async function PATCH(
         data: { estado: "REJEITADO", adminId: session.id, motivoRejeicao: body.motivo, processadoEm: new Date() },
       });
 
-      // Refund credit transaction
       await tx.transacaoCarteira.create({
         data: {
           profissionalId: saque.profissionalId,
@@ -88,7 +84,6 @@ export async function PATCH(
         },
       });
 
-      // Cancel the original pending debit
       const transacao = await tx.transacaoCarteira.findFirst({
         where: {
           profissionalId: saque.profissionalId,

@@ -79,7 +79,7 @@ export default async function MedicoDashboard() {
   return (
     <div>
       {/* Header */}
-      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-6">
+      <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-6 lg:rounded-3xl lg:px-8">
         <div className="flex justify-center mb-4">
           <div className="bg-white rounded-xl px-4 py-2 shadow-lg shadow-black/20">
             <img src="/Imagens/LOGO_MED_FREELA.png" alt="MedFreela" className="object-contain h-11 w-auto" />
@@ -136,7 +136,7 @@ export default async function MedicoDashboard() {
       </div>
 
       {/* Acções rápidas */}
-      <div className="px-4 pt-4 space-y-2">
+      <div className="px-4 pt-4 space-y-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0 lg:px-0 lg:pt-6">
         <Link href="/medico/candidaturas" className="flex items-center justify-between bg-[#0B3C74]/5 border border-[#0B3C74]/20 rounded-2xl px-4 py-3.5 active:opacity-80 transition-opacity">
           <div>
             <p className="font-bold text-sm text-[#0B3C74]">As minhas candidaturas</p>
@@ -185,12 +185,12 @@ export default async function MedicoDashboard() {
       </div>
 
       {/* Plantões disponíveis */}
-      <div className="px-4 pt-5">
+      <div className="px-4 pt-5 lg:px-0 lg:pt-8">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-sm font-bold text-gray-700 uppercase tracking-wide">Plantões para si</h2>
           <Link href="/medico/buscar" className="text-xs text-[#0B3C74] font-semibold">Ver todos</Link>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
           {plantoesCard.map((p) => (
             <PlantaoCard key={p.id} plantao={p as never} showCandidatarBtn />
           ))}

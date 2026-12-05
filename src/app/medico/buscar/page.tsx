@@ -330,7 +330,7 @@ export default function BuscarPlantoes() {
                   description="Não há turnos disponíveis nesta data."
                 />
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
                   {plantoesFiltrados.map((p) => (
                     <div key={p.id} className="flex items-start gap-2">
                       <div className="shrink-0 mt-3 flex flex-col items-center">
@@ -405,7 +405,7 @@ export default function BuscarPlantoes() {
       {/* Filtro tipo profissional */}
       <div className="px-4 pt-4">
         <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Tipo de Profissional</p>
-        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar lg:flex-wrap lg:overflow-visible">
           {tiposProfissional.map((t) => (
             <button
               key={t.value}
@@ -425,7 +425,7 @@ export default function BuscarPlantoes() {
       {/* Filtro zona */}
       <div className="px-4 pt-4">
         <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Zona</p>
-        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar lg:flex-wrap lg:overflow-visible">
           {["Todas", ...zonas].map((z) => (
             <button
               key={z}
@@ -445,7 +445,7 @@ export default function BuscarPlantoes() {
       {/* Filtro especialidade */}
       <div className="px-4 pt-3">
         <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Especialidade</p>
-        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar lg:flex-wrap lg:overflow-visible">
           {["Todas", ...especialidades].map((e) => (
             <button
               key={e}
@@ -533,7 +533,7 @@ export default function BuscarPlantoes() {
         ) : (
           <>
             <p className="text-xs text-gray-500 mb-3">{plantoesFiltrados.length} plantão(ões) encontrado(s)</p>
-            <div className="space-y-3">
+            <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
               {plantoesFiltrados.length === 0 ? (
                 <EmptyState
                   icon={Search}

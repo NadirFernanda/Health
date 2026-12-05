@@ -149,7 +149,7 @@ export default function EquipaPage() {
   );
 
   return (
-    <div className="p-4 space-y-4 pb-10 max-w-3xl mx-auto">
+    <div className="p-4 space-y-4 pb-10 max-w-5xl mx-auto">
 
       {/* Header */}
       <div className="pt-1">
@@ -158,7 +158,7 @@ export default function EquipaPage() {
       </div>
 
       {/* Summary bar */}
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {[
           { label: "Acções (7d)",    value: totalAcoes7d,     icon: Activity,         cls: "text-[#0B3C74]" },
           { label: "Verificações",   value: totalVerificacoes, icon: CheckCircle2,     cls: "text-green-600" },
@@ -199,7 +199,7 @@ export default function EquipaPage() {
       </div>
 
       {/* Member cards */}
-      <div className="space-y-3">
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
         {filtrados.map((m) => {
           const nivel   = nivelAtividade(m.lastLoginAt, m.totalAcoes7d);
           const badge   = getRoleBadge(m.adminRole);
@@ -339,7 +339,7 @@ export default function EquipaPage() {
         })}
 
         {filtrados.length === 0 && (
-          <div className="text-center py-14 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100">
+          <div className="text-center py-14 text-gray-400 text-sm bg-white rounded-2xl border border-gray-100 lg:col-span-2">
             Nenhum membro encontrado.
           </div>
         )}

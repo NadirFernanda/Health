@@ -16,7 +16,7 @@ export default function SupportClient() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 lg:mx-auto lg:my-8 lg:min-h-0 lg:max-w-4xl lg:overflow-hidden lg:rounded-3xl lg:shadow-sm">
       {/* Header */}
       <div className="bg-gradient-to-br from-[#0B3C74] to-[#00A99D] px-5 pt-6 pb-6">
         <div className="flex justify-center mb-4">
@@ -29,7 +29,7 @@ export default function SupportClient() {
           </div>
         </div>
         <div className="flex items-center gap-3 mt-1">
-          <Link href="/" className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
+          <Link href="/" aria-label="Voltar ao início" className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
             <ChevronLeft size={16} strokeWidth={2} />
           </Link>
           <div>
