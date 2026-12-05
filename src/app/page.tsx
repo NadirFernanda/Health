@@ -47,7 +47,7 @@ export default async function Home() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
           <Link href="/" className="flex items-center gap-2.5" aria-label="MedFreela, página inicial">
             <img src="/icon-192.png" alt="" className="h-10 w-10 rounded-lg border border-slate-100 object-contain" />
             <span className="text-lg font-extrabold tracking-tight text-[#0B3C74]">MedFreela</span>
@@ -72,18 +72,18 @@ export default async function Home() {
 
       <main>
         <section className="border-b border-slate-200 bg-white">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8 lg:py-16">
             <div>
               <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#0B3C74]">
                 <span className="h-2 w-2 rounded-full bg-[#00A99D]" /> Saúde em toda Angola
               </p>
-              <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#092d54] sm:text-5xl lg:text-[3.6rem]">
+              <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#092d54] sm:text-5xl lg:text-[3.25rem]">
                 O próximo plantão começa aqui.
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 lg:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 lg:text-lg">
                 Um lugar para clínicas publicarem vagas e profissionais de saúde encontrarem oportunidades. Da candidatura à confirmação do serviço, cada etapa fica organizada.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Link href={painel ?? "/oportunidades"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#0B3C74] px-6 py-3 text-sm font-bold text-white hover:bg-[#082e59]">
                   {painel ? "Continuar no meu painel" : "Explorar plantões"} <ArrowRight size={18} aria-hidden="true" />
                 </Link>
@@ -91,15 +91,15 @@ export default async function Home() {
                   Publicar uma vaga <ChevronRight size={17} aria-hidden="true" />
                 </Link>
               </div>
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600">
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
                 <li className="inline-flex items-center gap-2"><Check size={16} className="text-[#008b80]" aria-hidden="true" /> Vagas em Angola</li>
                 <li className="inline-flex items-center gap-2"><Check size={16} className="text-[#008b80]" aria-hidden="true" /> Credenciais analisadas</li>
                 <li className="inline-flex items-center gap-2"><Check size={16} className="text-[#008b80]" aria-hidden="true" /> Acompanhamento no painel</li>
               </ul>
             </div>
 
-            <div className="rounded-[28px] border border-slate-200 bg-[#f7f9fb] p-4 shadow-[0_24px_70px_-40px_rgba(11,60,116,0.35)] sm:p-6" aria-label="Exemplo do percurso de um plantão">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:p-4" aria-label="Exemplo do percurso de um plantão">
+              <div className="rounded-xl border border-slate-200 bg-white p-5">
                 <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-5">
                   <div className="flex items-center gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf5f5] text-[#008b80]"><CalendarDays size={20} aria-hidden="true" /></span>
@@ -139,36 +139,36 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="para-quem" className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+        <section id="para-quem" className="mx-auto max-w-6xl px-5 py-12 lg:px-8 lg:py-14">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#008b80]">Para cada lado do cuidado</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#092d54] lg:text-4xl">A mesma plataforma. Caminhos claros para cada pessoa.</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Escolha o seu perfil e veja apenas as ferramentas de que precisa.</p>
           </div>
-          <div className="mt-9 grid gap-4 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
             {[
               { icon: Stethoscope, title: "Profissionais de saúde", text: "Encontre plantões por especialidade e localização, candidate-se e acompanhe a sua agenda.", href: "/registar/profissional", action: "Criar perfil profissional" },
               { icon: Building2, title: "Clínicas", text: "Publique vagas, analise candidaturas e acompanhe a contratação até à conclusão do plantão.", href: "/registar/clinica", action: "Registar clínica" },
               { icon: DoorOpen, title: "Consultórios", text: "Disponibilize salas e horários para profissionais que procuram espaços clínicos.", href: "/registar/consultorio", action: "Registar consultório" },
             ].map((item) => (
-              <article key={item.title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 hover:border-slate-300">
+              <article key={item.title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 hover:border-slate-300">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-[#0B3C74]"><item.icon size={22} aria-hidden="true" /></span>
-                <h3 className="mt-5 text-lg font-bold text-[#0B3C74]">{item.title}</h3>
+                <h3 className="mt-4 text-lg font-bold text-[#0B3C74]">{item.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-7 text-slate-600">{item.text}</p>
-                <Link href={item.href} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#0B3C74] hover:underline">{item.action} <ArrowRight size={16} aria-hidden="true" /></Link>
+                <Link href={item.href} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#0B3C74] hover:underline">{item.action} <ArrowRight size={16} aria-hidden="true" /></Link>
               </article>
             ))}
           </div>
         </section>
 
         <section className="border-y border-slate-200 bg-[#f8fafc]">
-          <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+          <div className="mx-auto max-w-6xl px-5 py-12 lg:px-8 lg:py-14">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#008b80]">Veja antes de se registar</p><h2 className="mt-3 text-3xl font-bold text-[#092d54]">Plantões disponíveis</h2></div>
               <Link href="/oportunidades" className="inline-flex items-center gap-2 text-sm font-bold text-[#0B3C74] hover:underline">Ver todas as oportunidades <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
             {oportunidades.length > 0 ? (
-              <div className="mt-8 grid gap-4 lg:grid-cols-3">
+              <div className="mt-6 grid gap-4 lg:grid-cols-3">
                 {oportunidades.map((plantao) => (
                   <article key={plantao.id} className="rounded-2xl border border-slate-200 bg-white p-5">
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#008b80]">{Math.max(0, plantao.vagas - plantao.vagasPreenchidas)} vaga(s) livre(s)</p>
@@ -181,14 +181,14 @@ export default async function Home() {
                 ))}
               </div>
             ) : (
-              <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8"><p className="font-semibold text-slate-800">Ainda não há plantões abertos.</p><p className="mt-2 text-sm text-slate-600">Novas oportunidades aparecerão aqui à medida que forem publicadas e confirmadas.</p></div>
+              <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6"><p className="font-semibold text-slate-800">Ainda não há plantões abertos.</p><p className="mt-2 text-sm text-slate-600">Novas oportunidades aparecerão aqui à medida que forem publicadas e confirmadas.</p></div>
             )}
           </div>
         </section>
 
-        <section id="como-funciona" className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
+        <section id="como-funciona" className="mx-auto max-w-6xl px-5 py-12 lg:px-8 lg:py-14">
           <div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#008b80]">Como funciona</p><h2 className="mt-3 text-3xl font-bold text-[#092d54]">Passos simples, do início ao fim.</h2></div>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+          <div className="mt-7 grid gap-5 md:grid-cols-3">
             {[
               { icon: ClipboardCheck, number: "01", title: "Publique ou procure", text: "A clínica informa os detalhes do plantão. O profissional encontra vagas por área e província." },
               { icon: ShieldCheck, number: "02", title: "Analise e confirme", text: "A equipa analisa as credenciais. As partes revêem a candidatura e o contrato antes de avançar." },
@@ -196,7 +196,7 @@ export default async function Home() {
             ].map((item) => (
               <div key={item.number} className="border-t-2 border-[#0B3C74] pt-5">
                 <div className="flex items-center justify-between"><item.icon size={22} className="text-[#0B3C74]" aria-hidden="true" /><span className="text-sm font-bold text-slate-400">{item.number}</span></div>
-                <h3 className="mt-5 text-lg font-bold text-[#0B3C74]">{item.title}</h3>
+                <h3 className="mt-4 text-lg font-bold text-[#0B3C74]">{item.title}</h3>
                 <p className="mt-2 text-sm leading-7 text-slate-600">{item.text}</p>
               </div>
             ))}
@@ -204,7 +204,7 @@ export default async function Home() {
         </section>
 
         <section className="border-t border-slate-200 bg-[#f8fafc]">
-          <div className="mx-auto flex max-w-7xl flex-col gap-7 px-5 py-12 md:flex-row md:items-center md:justify-between lg:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-10 md:flex-row md:items-center md:justify-between lg:px-8">
             <div className="max-w-xl"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#008b80]">MedFreela no seu dispositivo</p><h2 className="mt-2 text-2xl font-bold text-[#092d54]">Aceda como uma aplicação.</h2><p className="mt-2 text-sm leading-6 text-slate-600">Instale no ecrã inicial para abrir mais depressa. Plantões e pagamentos continuam a exigir internet para apresentar dados atualizados.</p></div>
             <InstallAppButton />
           </div>
@@ -212,7 +212,7 @@ export default async function Home() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-9 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-7 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <p><span className="font-bold text-[#0B3C74]">MedFreela</span> · Saúde conectada em Angola</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2"><Link href="/legal/privacidade" className="hover:text-[#0B3C74]">Privacidade</Link><Link href="/legal/termos" className="hover:text-[#0B3C74]">Termos</Link><Link href="/support" className="hover:text-[#0B3C74]">Suporte</Link></div>
         </div>
